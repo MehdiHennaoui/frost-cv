@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
 		marginBottom: space[3],
 	},
 	entryGap: {
-		height: space[3],
+		height: space[1],
 	},
 	entryRow: {
 		flexDirection: "row",
@@ -102,6 +102,13 @@ const styles = StyleSheet.create({
 	empty: {
 		...text("xs"),
 		color: "#737373",
+	},
+	row: {
+		flexDirection: "row",
+		alignItems: "flex-start",
+	},
+	bold: {
+		fontWeight: "bold",
 	},
 });
 
@@ -258,7 +265,7 @@ export function ReactPdfCanadianDocument({
 
 						if (key === "languages") {
 							return (
-								<View key={key} style={styles.section} break>
+								<View key={key} style={styles.section}>
 									<Text style={styles.sectionTitle}>
 										{cvT(`cvEditor.section.${key}`)}
 									</Text>
@@ -268,11 +275,12 @@ export function ReactPdfCanadianDocument({
 										</Text>
 									) : (
 										languages.map((entry) => (
-											<Text key={entry.id} style={{ marginBottom: 1 }}>
-												{[entry.language, entry.level]
-													.filter(Boolean)
-													.join(": ") || cvT("cvEditor.languages.untitled")}
-											</Text>
+											<View key={entry.id} style={styles.row}>
+												<Text style={styles.bold}>
+													{entry.language ? `${entry.language}: ` : ""}
+												</Text>
+												<Text>{entry.level ? `${entry.level}` : ""}</Text>
+											</View>
 										))
 									)}
 								</View>
