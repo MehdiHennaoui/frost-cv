@@ -291,7 +291,7 @@ describe("ExperiencesSectionForm", () => {
 		});
 	});
 
-	it("adds an experience and persists after the debounce", async () => {
+	it("adds an experience, persists after the debounce, and focuses its first field", async () => {
 		const cv = sampleCv();
 		saveCvMock.mockImplementation(async (next: Cv) => ({
 			...next,
@@ -300,6 +300,7 @@ describe("ExperiencesSectionForm", () => {
 		vi.useFakeTimers({
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
+		vi.mocked(Element.prototype.scrollIntoView).mockClear();
 
 		renderExperiences(cv);
 
@@ -307,6 +308,16 @@ describe("ExperiencesSectionForm", () => {
 			fireEvent.click(
 				screen.getByRole("button", { name: "cvEditor.experiences.add" }),
 			);
+		});
+		const jobTitle = screen.getByLabelText(
+			"cvEditor.experiences.field.jobTitle",
+		);
+		expect(document.activeElement).toBe(jobTitle);
+		const entry = jobTitle.closest('[data-slot="collapsible"]');
+		expect(entry).not.toBeNull();
+		expect(entry?.scrollIntoView).toHaveBeenCalledWith({
+			block: "center",
+			behavior: "smooth",
 		});
 		expect(saveCvMock).not.toHaveBeenCalled();
 		await act(async () => {

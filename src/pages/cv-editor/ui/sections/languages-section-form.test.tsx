@@ -130,7 +130,7 @@ describe("LanguagesSectionForm", () => {
 		expect(onPersisted).toHaveBeenCalled();
 	});
 
-	it("adds a language entry and persists after the debounce", async () => {
+	it("adds a language entry, persists after the debounce, and focuses its first field", async () => {
 		const cv = sampleCv();
 		saveCvMock.mockImplementation(async (next: Cv) => ({
 			...next,
@@ -139,6 +139,7 @@ describe("LanguagesSectionForm", () => {
 		vi.useFakeTimers({
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
+		vi.mocked(Element.prototype.scrollIntoView).mockClear();
 
 		renderLanguages(cv);
 
@@ -146,6 +147,14 @@ describe("LanguagesSectionForm", () => {
 			fireEvent.click(
 				screen.getByRole("button", { name: "cvEditor.languages.add" }),
 			);
+		});
+		const language = screen.getByLabelText("cvEditor.languages.field.language");
+		expect(document.activeElement).toBe(language);
+		const entry = language.closest('[data-slot="collapsible"]');
+		expect(entry).not.toBeNull();
+		expect(entry?.scrollIntoView).toHaveBeenCalledWith({
+			block: "center",
+			behavior: "smooth",
 		});
 		expect(saveCvMock).not.toHaveBeenCalled();
 		await act(async () => {

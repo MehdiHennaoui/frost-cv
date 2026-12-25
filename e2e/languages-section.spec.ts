@@ -20,7 +20,6 @@ test.describe("languages section", () => {
 
 		const sidebar = page.getByTestId("app-sidebar-portal");
 		await sidebar.getByRole("button", { name: "Add language" }).click();
-		await expandLastEntry(sidebar);
 
 		await sidebar.getByLabel("Language").last().fill("French");
 		await sidebar.getByLabel("Level").last().fill("Fluent");
@@ -49,11 +48,9 @@ test.describe("languages section", () => {
 		});
 		const level = sidebar.getByRole("textbox", { name: "Level", exact: true });
 		await sidebar.getByRole("button", { name: "Add language" }).click();
-		await expandLastEntry(sidebar);
 		await language.fill("French");
 		await level.fill("Fluent");
 		await sidebar.getByRole("button", { name: "Add language" }).click();
-		await expandLastEntry(sidebar);
 		await language.last().fill("English");
 		await level.last().fill("Native");
 		await flushEditorPersist(page);

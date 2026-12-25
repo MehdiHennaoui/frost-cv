@@ -130,7 +130,7 @@ describe("EducationSectionForm", () => {
 		expect(onPersisted).toHaveBeenCalled();
 	});
 
-	it("adds an education entry and persists after the debounce", async () => {
+	it("adds an education entry, persists after the debounce, and focuses its first field", async () => {
 		const cv = sampleCv();
 		saveCvMock.mockImplementation(async (next: Cv) => ({
 			...next,
@@ -139,6 +139,7 @@ describe("EducationSectionForm", () => {
 		vi.useFakeTimers({
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
+		vi.mocked(Element.prototype.scrollIntoView).mockClear();
 
 		renderEducation(cv);
 
@@ -146,6 +147,14 @@ describe("EducationSectionForm", () => {
 			fireEvent.click(
 				screen.getByRole("button", { name: "cvEditor.education.add" }),
 			);
+		});
+		const school = screen.getByLabelText("cvEditor.education.field.school");
+		expect(document.activeElement).toBe(school);
+		const entry = school.closest('[data-slot="collapsible"]');
+		expect(entry).not.toBeNull();
+		expect(entry?.scrollIntoView).toHaveBeenCalledWith({
+			block: "center",
+			behavior: "smooth",
 		});
 		expect(saveCvMock).not.toHaveBeenCalled();
 		await act(async () => {

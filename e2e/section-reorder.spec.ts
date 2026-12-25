@@ -1,11 +1,11 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
 import {
-	expandLastEntry,
 	expectReactPdfPreview,
 	flushEditorPersist,
 	reloadEditor,
 	sidebarSectionTitles,
+	waitForSidebarScrollSettle,
 } from "./helpers/preview";
 
 test.describe("section reorder", () => {
@@ -86,9 +86,8 @@ test.describe("section reorder", () => {
 
 		const sidebar = page.getByTestId("app-sidebar-portal");
 		await sidebar.getByRole("button", { name: "Add experience" }).click();
-		await expandLastEntry(sidebar);
 		await sidebar.getByRole("button", { name: "Add education" }).click();
-		await expandLastEntry(sidebar);
+		await waitForSidebarScrollSettle(sidebar);
 
 		const experiences = sectionDrag(sidebar, "Experiences");
 		const education = sectionDrag(sidebar, "Education");
@@ -119,9 +118,8 @@ test.describe("section reorder", () => {
 
 		const sidebar = page.getByTestId("app-sidebar-portal");
 		await sidebar.getByRole("button", { name: "Add experience" }).click();
-		await expandLastEntry(sidebar);
 		await sidebar.getByRole("button", { name: "Add experience" }).click();
-		await expandLastEntry(sidebar);
+		await waitForSidebarScrollSettle(sidebar);
 		const experiencesCard = sidebar
 			.locator("[data-slot=card]")
 			.filter({ hasText: "Experiences" });

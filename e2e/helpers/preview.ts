@@ -13,6 +13,34 @@ export async function expandLastEntry(scope: Page | Locator) {
 	await scope.getByRole("button", { name: "Expand entry" }).last().click();
 }
 
+/** Wait until smooth scrolling in the sidebar scroll container has stopped. */
+export async function waitForSidebarScrollSettle(sidebar: Locator) {
+	await sidebar
+		.locator(".overflow-y-auto")
+		.first()
+		.evaluate(
+			(scroller) =>
+				new Promise<void>((resolve) => {
+					let lastTop = scroller.scrollTop;
+					let stableFrames = 0;
+					function check() {
+						if (scroller.scrollTop === lastTop) {
+							stableFrames += 1;
+						} else {
+							lastTop = scroller.scrollTop;
+							stableFrames = 0;
+						}
+						if (stableFrames >= 5) {
+							resolve();
+							return;
+						}
+						requestAnimationFrame(check);
+					}
+					requestAnimationFrame(check);
+				}),
+		);
+}
+
 /** Leave the focused field so form-leave flush runs, then wait for IndexedDB persist. */
 export async function flushEditorPersist(page: Page) {
 	await page.evaluate(() => {

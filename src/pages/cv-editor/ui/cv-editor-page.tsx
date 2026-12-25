@@ -9,6 +9,7 @@ import {
 	PlusIcon,
 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 import {
 	type Cv,
@@ -27,6 +28,7 @@ import { SidebarPortal } from "@/shared/lib/sidebar-portal";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Link } from "@/shared/ui/link";
 import { Spinner } from "@/shared/ui/spinner";
+import { focusFirstInput } from "../model/focus/focus-first-input";
 import {
 	EditorForm,
 	EditorFormProvider,
@@ -155,9 +157,12 @@ function EditorSidebarSections() {
 	}
 
 	function handleAddCustomSection() {
-		const { content } = addCustomSection(form.state.values);
-		form.setFieldValue("customSections", customSectionsOf(content));
-		form.setFieldValue("sectionOrder", sectionOrderOf(content));
+		const { content, section } = addCustomSection(form.state.values);
+		flushSync(() => {
+			form.setFieldValue("customSections", customSectionsOf(content));
+			form.setFieldValue("sectionOrder", sectionOrderOf(content));
+		});
+		focusFirstInput(section.id);
 	}
 
 	return (

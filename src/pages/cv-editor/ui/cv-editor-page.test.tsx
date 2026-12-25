@@ -147,6 +147,24 @@ describe("CvEditorPage", () => {
 		).toBeNull();
 	});
 
+	it("focuses the title input of a newly added custom section", () => {
+		const { host } = renderEditor(sampleCv());
+		vi.mocked(Element.prototype.scrollIntoView).mockClear();
+
+		fireEvent.click(
+			within(host).getByRole("button", { name: "cvEditor.customs.add" }),
+		);
+
+		const title = within(host).getByLabelText("cvEditor.customs.field.title");
+		expect(document.activeElement).toBe(title);
+		const section = title.closest('[data-slot="card"]');
+		expect(section).not.toBeNull();
+		expect(section?.scrollIntoView).toHaveBeenCalledWith({
+			block: "center",
+			behavior: "smooth",
+		});
+	});
+
 	it("preview hosts the React PDF document (stubbed in tests)", () => {
 		renderEditor(sampleCv());
 
@@ -693,11 +711,11 @@ describe("CvEditorPage", () => {
 
 		expect(saveCvMock).not.toHaveBeenCalled();
 		expect(
-			within(host).getAllByRole("button", { name: "cvEditor.entry.expand" }),
-		).toHaveLength(1);
+			within(host).queryAllByRole("button", { name: "cvEditor.entry.expand" }),
+		).toHaveLength(0);
 		expect(
 			within(host).getAllByRole("button", { name: "cvEditor.entry.collapse" }),
-		).toHaveLength(1);
+		).toHaveLength(2);
 		expect(
 			screen
 				.getByLabelText("cvEditor.preview.label")
@@ -705,7 +723,7 @@ describe("CvEditorPage", () => {
 		).toBe("1");
 
 		fireEvent.change(
-			within(host).getByLabelText("cvEditor.experiences.field.endMonth"),
+			within(host).getAllByLabelText("cvEditor.experiences.field.endMonth")[0],
 			{ target: { value: "2021-06" } },
 		);
 		await act(async () => {

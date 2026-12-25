@@ -11,6 +11,7 @@ import type { ReactNode } from "react";
 import { useAppTranslation } from "@/shared/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { FieldGroup } from "@/shared/ui/field";
+import { appendEntry } from "../../model/entries/append-entry";
 import { entryScanLabel } from "../../model/entries/entry-scan-label";
 import { useEntryCollapse } from "../../model/entries/use-entry-collapse";
 import { useExpandEntryForHash } from "../../model/entries/use-expand-entry-for-hash";
@@ -62,7 +63,7 @@ export function LanguagesSectionForm({ reorder }: LanguagesSectionFormProps) {
 							<IconTooltipButton
 								label={t("cvEditor.languages.add")}
 								onClick={() => {
-									field.pushValue(createEmptyLanguage());
+									appendEntry(field, createEmptyLanguage(), expand);
 								}}
 							>
 								<PlusIcon />
