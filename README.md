@@ -41,6 +41,7 @@ Use it as the foundation for a new project, then grow features inside the FSD la
 - [Vite](https://vite.dev/)
 - [TypeScript](https://www.typescriptlang.org/docs/)
 - [pnpm](https://pnpm.io/)
+- [mise](https://mise.jdx.dev/) (pins Node and pnpm for local dev and CI)
 
 ### UI
 
@@ -65,12 +66,20 @@ Use it as the foundation for a new project, then grow features inside the FSD la
 
 ## Getting started
 
+Node and pnpm versions are pinned in `mise.toml`, used both locally and in CI. [Install mise](https://mise.jdx.dev/getting-started.html) and [activate it in your shell](https://mise.jdx.dev/getting-started.html#activate-mise), then:
+
 ```bash
+mise trust
+mise install
 pnpm install
 pnpm dev
 ```
 
 App runs at [http://localhost:3000](http://localhost:3000).
+
+### Run CI locally
+
+With Docker running, `mise run ci` executes `.github/workflows/ci.yml` through [act](https://nektosact.com/), which mise installs on first use.
 
 ## Scripts
 

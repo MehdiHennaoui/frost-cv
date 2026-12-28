@@ -1,0 +1,9 @@
+[tools]
+node = "24"
+pnpm = "12.23.0"
+
+[tasks.ci]
+description = "Run the CI workflow locally in Docker (requires Docker running)"
+tools = { act = "0.2.99" }
+# Full path: an older global act would otherwise win. Empty token: public actions need none, and a stale one breaks cloning.
+run = '"$(mise where act@0.2.99)/act" pull_request --workflows .github/workflows/ci.yml --secret GITHUB_TOKEN='

@@ -1,13 +1,17 @@
 name: Setup
-description: Install pnpm, Node, and project dependencies
+description: Install Node and pnpm from mise.toml, then project dependencies
 
 runs:
   using: composite
   steps:
-    - uses: pnpm/action-setup@v6
-    - uses: actions/setup-node@v7
+    - uses: jdx/mise-action@v5
+    - id: pnpm-store
+      run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+      shell: bash
+    - uses: actions/cache@v6
       with:
-        node-version: 24
-        cache: pnpm
-    - run: pnpm install
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-${{ runner.os }}-
+    - run: pnpm install --frozen-lockfile
       shell: bash
