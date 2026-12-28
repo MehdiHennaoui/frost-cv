@@ -165,48 +165,53 @@ function EditorSidebarSections() {
 		focusFirstInput(section.id);
 	}
 
+	// The form autosave listener only fires for a mounted field.
 	return (
-		<div className="flex flex-col gap-4">
-			<ReorderList
-				items={order.map((id) => ({ id }))}
-				onMove={(id, toIndex) => {
-					const key = order.find((item) => item === id);
-					if (!key) {
-						return;
-					}
-					void persistSectionOrder(key, toIndex);
-				}}
-				renderItem={(item, index, drag) => (
-					<SectionBlock
-						sectionKey={item.id}
-						reorder={
-							<SectionReorderControls
-								index={index}
-								count={order.length}
-								disabled={isCvSavePending}
-								onMove={(toIndex) => {
-									void persistSectionOrder(item.id, toIndex);
-								}}
-								dragAttributes={drag.attributes}
-								dragListeners={drag.listeners}
+		<form.Field name="sectionOrder">
+			{() => (
+				<div className="flex flex-col gap-4">
+					<ReorderList
+						items={order.map((id) => ({ id }))}
+						onMove={(id, toIndex) => {
+							const key = order.find((item) => item === id);
+							if (!key) {
+								return;
+							}
+							void persistSectionOrder(key, toIndex);
+						}}
+						renderItem={(item, index, drag) => (
+							<SectionBlock
+								sectionKey={item.id}
+								reorder={
+									<SectionReorderControls
+										index={index}
+										count={order.length}
+										disabled={isCvSavePending}
+										onMove={(toIndex) => {
+											void persistSectionOrder(item.id, toIndex);
+										}}
+										dragAttributes={drag.attributes}
+										dragListeners={drag.listeners}
+									/>
+								}
 							/>
-						}
+						)}
 					/>
-				)}
-			/>
-			<Button
-				type="button"
-				size="sm"
-				variant="outline"
-				disabled={isCvSavePending}
-				onClick={() => {
-					void handleAddCustomSection();
-				}}
-			>
-				<PlusIcon data-icon="inline-start" />
-				{t("cvEditor.customs.add")}
-			</Button>
-		</div>
+					<Button
+						type="button"
+						size="sm"
+						variant="outline"
+						disabled={isCvSavePending}
+						onClick={() => {
+							void handleAddCustomSection();
+						}}
+					>
+						<PlusIcon data-icon="inline-start" />
+						{t("cvEditor.customs.add")}
+					</Button>
+				</div>
+			)}
+		</form.Field>
 	);
 }
 
