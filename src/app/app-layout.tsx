@@ -6,6 +6,7 @@ import {
 	useAppTranslation,
 	useStoredUiLocale,
 } from "@/shared/i18n";
+import { cn } from "@/shared/lib/cn";
 import {
 	SidebarPortalProvider,
 	useSidebarPortalHost,
@@ -68,7 +69,9 @@ function AppShell({ children }: { children: React.ReactNode }) {
 			<SidebarProvider
 				key={isCvEditor ? "cv-editor" : "default"}
 				defaultOpen={isCvEditor}
-				className="min-h-dvh"
+				className={cn("min-h-dvh", {
+					"h-dvh overflow-hidden": isCvEditor,
+				})}
 				style={
 					{
 						"--sidebar-width": isCvEditor ? "50vw" : "24rem",
@@ -101,7 +104,14 @@ function AppShell({ children }: { children: React.ReactNode }) {
 						<ModeToggle />
 						<UiLocaleSwitch />
 					</header>
-					<div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+					<div
+						className={cn("min-h-0 flex-1", {
+							"flex flex-col overflow-hidden": isCvEditor,
+							"overflow-y-auto": !isCvEditor,
+						})}
+					>
+						{children}
+					</div>
 				</SidebarInset>
 			</SidebarProvider>
 		</TooltipProvider>

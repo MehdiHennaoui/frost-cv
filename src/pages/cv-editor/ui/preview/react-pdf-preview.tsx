@@ -35,12 +35,11 @@ export function ReactPdfPreview({ cv }: ReactPdfPreviewProps) {
 			{showViewer ? (
 				<PDFViewer
 					showToolbar
-					className="min-h-[11in] w-full flex-1 rounded-sm border border-black/10 bg-white shadow-sm"
+					className="min-h-0 w-full flex-1 rounded-sm border border-black/10 bg-white shadow-sm"
 					style={{
 						border: "none",
 						width: "100%",
 						height: "100%",
-						minHeight: "11in",
 					}}
 				>
 					{document}
@@ -48,7 +47,7 @@ export function ReactPdfPreview({ cv }: ReactPdfPreviewProps) {
 			) : (
 				<div
 					className={cn(
-						"flex min-h-[11in] w-full items-center justify-center bg-white text-muted-foreground text-sm shadow-sm ring-1 ring-black/10",
+						"flex h-full w-full items-center justify-center bg-white text-muted-foreground text-sm shadow-sm ring-1 ring-black/10",
 					)}
 					data-react-pdf-stub={isVitest ? "test" : "loading"}
 				>

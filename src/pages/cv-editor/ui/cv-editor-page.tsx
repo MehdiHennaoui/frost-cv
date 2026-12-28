@@ -359,7 +359,7 @@ function CvEditorLoadedForm({
 					isImportOpen={isImportOpen}
 				/>
 			</SidebarPortal>
-			<main className="flex flex-1 justify-center bg-muted/40 p-4 md:p-8">
+			<main className="flex min-h-0 flex-1 justify-center bg-muted/40 p-4 md:p-8">
 				<ReactPdfPreview cv={persistedCv} />
 			</main>
 			<ReplaceCvImportDialog
