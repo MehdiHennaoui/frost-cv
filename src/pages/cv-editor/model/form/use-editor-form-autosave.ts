@@ -22,7 +22,7 @@ type SaveFormApi = {
 export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 	const { t } = useAppTranslation();
 	const withCvSavePending = useWithCvSavePending();
-	const prevFormValue = useRef(JSON.stringify(editorFormValuesOf(cv.content)));
+	const prevFormValue = useRef(JSON.stringify(editorFormValuesOf(cv)));
 	const invalidToastShown = useRef(false);
 	const saveChain = useRef(Promise.resolve());
 
@@ -56,6 +56,7 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 					await withCvSavePending(async () => {
 						const saved = await saveCv({
 							...cv,
+							title: values.title.trim(),
 							content: editorContentFromValues(cv.content, values),
 						});
 						if (saved) {
@@ -74,7 +75,7 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 	}
 
 	const form = useForm({
-		defaultValues: editorFormValuesOf(cv.content),
+		defaultValues: editorFormValuesOf(cv),
 		validators: {
 			onChange: editorFormSchema,
 		},
@@ -91,7 +92,7 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 	});
 
 	function hydrateFromCv(next: Cv) {
-		const values = editorFormValuesOf(next.content);
+		const values = editorFormValuesOf(next);
 		prevFormValue.current = JSON.stringify(values);
 		form.reset(values);
 	}

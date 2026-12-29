@@ -119,6 +119,9 @@ export const en = {
 	cvEditor: {
 		loading: "Loading CV…",
 		saving: "Saving CV…",
+		cvTitle: {
+			label: "CV title",
+		},
 		save: {
 			invalid: "Could not save this CV. Fix the highlighted fields.",
 			failed: "Could not save this CV. Try again.",

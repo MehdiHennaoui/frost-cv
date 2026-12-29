@@ -1,4 +1,5 @@
 import {
+	type Cv,
 	type CvContent,
 	customSectionIdFromKey,
 	customSectionKey,
@@ -19,6 +20,7 @@ import type { LanguageEntry } from "../sections/language-fields";
 import { languagesOf } from "../sections/language-fields";
 
 export type EditorFormValues = {
+	title: string;
 	identity: IdentityFields;
 	experiences: ExperienceEntry[];
 	education: EducationEntry[];
@@ -27,9 +29,13 @@ export type EditorFormValues = {
 	sectionOrder: SectionKey[];
 };
 
-export function editorFormValuesOf(content: CvContent): EditorFormValues {
+export function editorFormValuesOf({
+	title,
+	content,
+}: Pick<Cv, "title" | "content">): EditorFormValues {
 	const customSections = customSectionsOf(content);
 	return {
+		title,
 		identity: identityFieldsOf(content),
 		experiences: experiencesOf(content),
 		education: educationOf(content),

@@ -45,6 +45,7 @@ import {
 	useIsCvSavePending,
 	useWithCvSavePending,
 } from "../model/save/cv-save-pending";
+import { useRefreshOnTitleChange } from "../model/save/use-refresh-on-title-change";
 import {
 	addCustomSection,
 	customSectionsOf,
@@ -63,6 +64,7 @@ import { BackToListLink } from "./shell/back-to-list-link";
 import { GoToCommand } from "./shell/go-to-command";
 import { IconTooltipButton } from "./shell/icon-tooltip-button";
 import { ReplaceCvImportDialog } from "./shell/replace-cv-import-dialog";
+import { CvTitleForm } from "./title/cv-title-form";
 
 type MovableSectionKey = Exclude<SectionKey, "identity">;
 
@@ -282,6 +284,7 @@ function EditorSidebarContent({
 			>
 				<p className="font-medium text-xs">{t("cvEditor.edit.label")}</p>
 				<EditorForm>
+					<CvTitleForm />
 					<IdentityHeaderForm />
 					<EditorSidebarSections />
 				</EditorForm>
@@ -302,6 +305,12 @@ function CvEditorLoaded({
 	const [persistedCv, setPersistedCv] = useState(cv);
 	const [isImportOpen, setIsImportOpen] = useState(false);
 	const withCvSavePending = useWithCvSavePending();
+	const refreshOnTitleChange = useRefreshOnTitleChange(cv);
+
+	function handlePersisted(next: Cv) {
+		setPersistedCv(next);
+		refreshOnTitleChange(next);
+	}
 
 	if (persistedCv.id !== cv.id) {
 		setPersistedCv(cv);
@@ -311,12 +320,12 @@ function CvEditorLoaded({
 		<EditorFormProvider
 			key={cv.id}
 			cv={persistedCv.id === cv.id ? persistedCv : cv}
-			onPersisted={setPersistedCv}
+			onPersisted={handlePersisted}
 		>
 			<EntryDeleteConfirmProvider>
 				<CvEditorLoadedForm
 					persistedCv={persistedCv}
-					setPersistedCv={setPersistedCv}
+					onPersisted={handlePersisted}
 					isImportOpen={isImportOpen}
 					setIsImportOpen={setIsImportOpen}
 					replaceCvFromImport={replaceCvFromImport}
@@ -330,7 +339,7 @@ function CvEditorLoaded({
 
 function CvEditorLoadedForm({
 	persistedCv,
-	setPersistedCv,
+	onPersisted,
 	isImportOpen,
 	setIsImportOpen,
 	replaceCvFromImport,
@@ -338,7 +347,7 @@ function CvEditorLoadedForm({
 	withCvSavePending,
 }: {
 	persistedCv: Cv;
-	setPersistedCv: (cv: Cv) => void;
+	onPersisted: (cv: Cv) => void;
 	isImportOpen: boolean;
 	setIsImportOpen: (open: boolean) => void;
 	replaceCvFromImport: (id: string, payload: CvImportPayload) => Promise<Cv>;
@@ -376,7 +385,7 @@ function CvEditorLoadedForm({
 				}
 				onReplaced={(next) => {
 					hydrateFromCv(next);
-					setPersistedCv(next);
+					onPersisted(next);
 				}}
 			/>
 		</>

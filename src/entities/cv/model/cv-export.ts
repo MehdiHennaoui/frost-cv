@@ -39,17 +39,6 @@ export function toCvExportDocument(cv: Cv): CvExportDocument {
 	};
 }
 
-function readIdentityString(
-	identity: unknown,
-	key: "firstName" | "lastName" | "jobTitle",
-): string {
-	if (!identity || typeof identity !== "object" || Array.isArray(identity)) {
-		return "";
-	}
-	const value = (identity as Record<string, unknown>)[key];
-	return typeof value === "string" ? value : "";
-}
-
 /** Lowercase ASCII slug; empty input yields "". */
 export function slugifyCvFilenamePart(value: string): string {
 	return value
@@ -60,26 +49,8 @@ export function slugifyCvFilenamePart(value: string): string {
 		.replace(/^-+|-+$/g, "");
 }
 
-/**
- * Download / print basename from identity + locale.
- * Omits empty name parts; falls back to frost-cv when first/last/job are all empty.
- */
 export function cvDownloadStem(cv: Cv): string {
-	const identity = cv.content.identity;
-	const nameParts = [
-		readIdentityString(identity, "firstName"),
-		readIdentityString(identity, "lastName"),
-		readIdentityString(identity, "jobTitle"),
-	]
-		.map(slugifyCvFilenamePart)
-		.filter(Boolean);
-
-	if (nameParts.length === 0) {
-		return "frost-cv";
-	}
-
-	const localePart = slugifyCvFilenamePart(cv.locale);
-	return [...nameParts, localePart].filter(Boolean).join("-");
+	return slugifyCvFilenamePart(cv.title) || "frost-cv";
 }
 
 export function cvExportFilename(cv: Cv): string {

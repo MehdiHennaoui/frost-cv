@@ -123,6 +123,9 @@ export const fr = {
 	cvEditor: {
 		loading: "Chargement du CV…",
 		saving: "Enregistrement du CV…",
+		cvTitle: {
+			label: "Titre du CV",
+		},
 		save: {
 			invalid: "Impossible d'enregistrer ce CV. Corrigez les champs indiqués.",
 			failed: "Impossible d'enregistrer ce CV. Réessayez.",

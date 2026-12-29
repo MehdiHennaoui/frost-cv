@@ -20,6 +20,16 @@ import { toast } from "@/shared/ui/toast";
 import { CvEditorPage } from "./cv-editor-page";
 
 const saveCvMock = vi.fn();
+const invalidateMock = vi.fn();
+
+vi.mock("@tanstack/react-router", async (importOriginal) => {
+	const actual =
+		await importOriginal<typeof import("@tanstack/react-router")>();
+	return {
+		...actual,
+		useRouter: () => ({ invalidate: invalidateMock }),
+	};
+});
 
 vi.mock("@/entities/cv", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("@/entities/cv")>();
@@ -61,6 +71,7 @@ afterEach(() => {
 	cleanup();
 	vi.useRealTimers();
 	saveCvMock.mockReset();
+	invalidateMock.mockReset();
 	vi.mocked(toast.add).mockClear();
 });
 
@@ -250,9 +261,7 @@ describe("CvEditorPage", () => {
 		);
 
 		expect(downloadFile).toHaveBeenCalledTimes(1);
-		expect(downloadFile.mock.calls[0]?.[0]).toBe(
-			"ada-lovelace-analyst-en.json",
-		);
+		expect(downloadFile.mock.calls[0]?.[0]).toBe("frontend-cv.json");
 		expect(JSON.parse(downloadFile.mock.calls[0]?.[1] as string)).toEqual(
 			expect.objectContaining({
 				schemaVersion: 1,
@@ -883,10 +892,106 @@ describe("CvEditorPage", () => {
 			).value,
 		).toBe("Grace");
 		expect(
+			(
+				within(host).getByLabelText(
+					"cvEditor.cvTitle.label",
+				) as HTMLInputElement
+			).value,
+		).toBe("Replacement");
+		expect(invalidateMock).toHaveBeenCalledTimes(1);
+		expect(
 			screen
 				.getByLabelText("cvEditor.preview.label")
 				.getAttribute("data-updated-at"),
 		).toBe("9");
+	});
+
+	it("saves the CV title trimmed, outside the content, keeping the typed text", async () => {
+		saveCvMock.mockImplementation(async (next: Cv) => next);
+		vi.useFakeTimers({
+			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+		});
+		const { host } = renderEditor(sampleCv());
+		const title = within(host).getByLabelText(
+			"cvEditor.cvTitle.label",
+		) as HTMLInputElement;
+		expect(title.value).toBe("Frontend CV");
+
+		fireEvent.change(title, { target: { value: "  Backend CV " } });
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(1000);
+		});
+
+		expect(saveCvMock).toHaveBeenCalledTimes(1);
+		expect(saveCvMock.mock.calls[0]?.[0].title).toBe("Backend CV");
+		expect(saveCvMock.mock.calls[0]?.[0].content).not.toHaveProperty("title");
+		expect(title.value).toBe("  Backend CV ");
+	});
+
+	it.each([
+		"",
+		"   ",
+	])("shows a required error for the title %j and blocks the whole save", async (blank) => {
+		vi.useFakeTimers({
+			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+		});
+		const { host } = renderEditor(sampleCv());
+
+		fireEvent.change(within(host).getByLabelText("cvEditor.cvTitle.label"), {
+			target: { value: blank },
+		});
+		fireEvent.change(
+			within(host).getByLabelText("cvEditor.identity.field.firstName"),
+			{ target: { value: "Grace" } },
+		);
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(1000);
+		});
+
+		expect(within(host).getByText("createCv.titleRequired")).toBeTruthy();
+		expect(saveCvMock).not.toHaveBeenCalled();
+	});
+
+	it("refreshes the route only when a save changes the title", async () => {
+		saveCvMock.mockImplementation(async (next: Cv) => next);
+		vi.useFakeTimers({
+			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+		});
+		const { host } = renderEditor(sampleCv());
+		const change = async (label: string, value: string) => {
+			fireEvent.change(within(host).getByLabelText(label), {
+				target: { value },
+			});
+			await act(async () => {
+				await vi.advanceTimersByTimeAsync(1000);
+			});
+		};
+
+		await change("cvEditor.identity.field.firstName", "Grace");
+		await change("cvEditor.cvTitle.label", "Frontend CV ");
+		expect(saveCvMock).toHaveBeenCalledTimes(2);
+		expect(invalidateMock).not.toHaveBeenCalled();
+
+		await change("cvEditor.cvTitle.label", "Backend CV");
+		expect(invalidateMock).toHaveBeenCalledTimes(1);
+
+		await change("cvEditor.identity.field.firstName", "Ada");
+		expect(invalidateMock).toHaveBeenCalledTimes(1);
+	});
+
+	it("refreshes the route when the title is saved by the unmount flush", async () => {
+		saveCvMock.mockImplementation(async (next: Cv) => next);
+		const { host, unmount } = renderEditor(sampleCv());
+
+		fireEvent.change(within(host).getByLabelText("cvEditor.cvTitle.label"), {
+			target: { value: "Backend CV" },
+		});
+		await act(async () => {
+			unmount();
+		});
+
+		expect(saveCvMock).toHaveBeenCalledTimes(1);
+		expect(invalidateMock).toHaveBeenCalledTimes(1);
 	});
 
 	it("keeps a description on its experience when that entry is reordered", async () => {

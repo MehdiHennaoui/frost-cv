@@ -4,18 +4,18 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] A "CV title" / "Titre du CV" card with one text input sits above Identity
-- [ ] The card is not a Section: not reorderable, absent from Go to, not drawn in the CV preview pages
-- [ ] A title change autosaves like other fields (about 1s after typing, and when leaving the editor), trimmed on save
-- [ ] An empty or whitespace-only title shows a required error under the field and blocks the whole save, like any other invalid field
-- [ ] After a save, the page header shows the new title without a reload, and so does the Library list
-- [ ] Replacing the CV from a JSON import updates the title input
-- [ ] The single-CV JSON export is named `<title slug>.json` (editor and Library list): lowercase ASCII, no accents or special characters, no CV locale suffix. `CV Québec 2026` gives `cv-quebec-2026.json`
-- [ ] A title with no usable character falls back to `frost-cv`
-- [ ] The PDF document metadata title uses the same slug
-- [ ] The Library export filename stays `frost-cv-library.json`
+- [x] A "CV title" / "Titre du CV" card with one text input sits above Identity
+- [x] The card is not a Section: not reorderable, absent from Go to, not drawn in the CV preview pages
+- [x] A title change autosaves like other fields (about 1s after typing, and when leaving the editor), trimmed on save
+- [x] An empty or whitespace-only title shows a required error under the field and blocks the whole save, like any other invalid field
+- [x] After a save, the page header shows the new title without a reload, and so does the Library list
+- [x] Replacing the CV from a JSON import updates the title input
+- [x] The single-CV JSON export is named `<title slug>.json` (editor and Library list): lowercase ASCII, no accents or special characters, no CV locale suffix. `CV Québec 2026` gives `cv-quebec-2026.json`
+- [x] A title with no usable character falls back to `frost-cv`
+- [x] The PDF document metadata title uses the same slug
+- [x] The Library export filename stays `frost-cv-library.json`
 
 ## Notes
 

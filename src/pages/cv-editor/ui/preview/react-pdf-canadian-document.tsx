@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import type { Cv } from "@/entities/cv";
 import {
 	customSectionIdFromKey,
+	cvDownloadStem,
 	isCustomSectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
@@ -176,7 +177,7 @@ export function ReactPdfCanadianDocument({
 	return (
 		<Document
 			key={documentKey}
-			title={fullName || "CV"}
+			title={cvDownloadStem(cv)}
 			author={fullName || undefined}
 		>
 			<Page size="LETTER" style={styles.page}>

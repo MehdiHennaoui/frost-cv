@@ -25,7 +25,7 @@ describe("editorContentFromValues", () => {
 				},
 			],
 		};
-		const values = editorFormValuesOf(content);
+		const values = editorFormValuesOf({ title: "CV", content });
 		values.identity.firstName = "Grace";
 		values.experiences[0] = {
 			...values.experiences[0],
@@ -56,9 +56,12 @@ describe("editorContentFromValues", () => {
 describe("editorFormValuesOf", () => {
 	it("fills a section order that is missing a builtin and drops a dangling custom key", () => {
 		const values = editorFormValuesOf({
-			...createEmptyCvContent(),
-			customSections: [{ id: "c-1", title: "Talks", description: "" }],
-			sectionOrder: ["identity", "experiences", "languages", "custom:gone"],
+			title: "CV",
+			content: {
+				...createEmptyCvContent(),
+				customSections: [{ id: "c-1", title: "Talks", description: "" }],
+				sectionOrder: ["identity", "experiences", "languages", "custom:gone"],
+			},
 		});
 
 		expect(values.sectionOrder).toEqual([

@@ -204,6 +204,23 @@ describe("ReactPdfCanadianDocument", () => {
 		expect(titles).toEqual(["Languages", "Experiences", "Education"]);
 	});
 
+	it("names the PDF metadata after the CV title, including after a title-only update", async () => {
+		const instance = pdf(documentOf(sampleCv({ title: "CV Québec 2026" })));
+		const metadataTitle = async () => {
+			const source = Buffer.from(
+				await (await instance.toBlob()).arrayBuffer(),
+			).toString("latin1");
+			const ref = source.match(/\/Title (\d+) 0 R/)?.[1];
+			return source.match(new RegExp(`\n${ref} 0 obj\n\\((.*)\\)\n`))?.[1];
+		};
+
+		expect(await metadataTitle()).toBe("cv-quebec-2026");
+
+		instance.updateContainer(documentOf(sampleCv({ title: "Backend CV" })));
+
+		expect(await metadataTitle()).toBe("backend-cv");
+	});
+
 	it("keeps entry order after an in-place preview update", () => {
 		const experiences = [
 			{

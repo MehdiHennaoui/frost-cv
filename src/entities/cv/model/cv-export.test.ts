@@ -103,51 +103,25 @@ describe("toCvExportDocument", () => {
 });
 
 describe("cvDownloadStem", () => {
-	it("joins slugified identity parts and locale in lowercase", () => {
-		expect(cvDownloadStem(SAMPLE_CV)).toBe("ada-lovelace-analyst-en");
+	it("slugifies the CV title without identity fields or locale", () => {
+		expect(
+			cvDownloadStem({ ...SAMPLE_CV, title: "CV Québec 2026", locale: "fr" }),
+		).toBe("cv-quebec-2026");
 	});
 
-	it("omits empty identity parts and slugifies job titles", () => {
-		expect(
-			cvDownloadStem({
-				...SAMPLE_CV,
-				locale: "fr",
-				content: {
-					...SAMPLE_CV.content,
-					identity: {
-						firstName: "José",
-						lastName: "",
-						jobTitle: "Staff Software Engineer",
-						email: "",
-						phone: "",
-						postalCode: "",
-						linkedin: "",
-						github: "",
-						website: "",
-						description: "",
-					},
-				},
-			}),
-		).toBe("jose-staff-software-engineer-fr");
-	});
-
-	it("falls back to frost-cv when identity name fields are empty", () => {
-		expect(
-			cvDownloadStem({
-				...SAMPLE_CV,
-				locale: "en",
-				content: createEmptyCvContent(),
-			}),
-		).toBe("frost-cv");
+	it("falls back to frost-cv when the title has no usable character", () => {
+		expect(cvDownloadStem({ ...SAMPLE_CV, title: "--- 履歴書 !" })).toBe(
+			"frost-cv",
+		);
 	});
 });
 
 describe("cvExportFile", () => {
-	it("builds a downloadable filename and JSON text from identity", () => {
-		expect(cvExportFilename(SAMPLE_CV)).toBe("ada-lovelace-analyst-en.json");
+	it("builds a downloadable filename from the title and JSON text", () => {
+		expect(cvExportFilename(SAMPLE_CV)).toBe("software-engineer.json");
 
 		const file = cvExportFile(SAMPLE_CV);
-		expect(file.filename).toBe("ada-lovelace-analyst-en.json");
+		expect(file.filename).toBe("software-engineer.json");
 		expect(JSON.parse(file.text)).toEqual(toCvExportDocument(SAMPLE_CV));
 	});
 });

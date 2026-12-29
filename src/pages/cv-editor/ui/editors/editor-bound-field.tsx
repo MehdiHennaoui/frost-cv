@@ -65,6 +65,7 @@ export function EditorBoundField({
 									{
 										message: t(
 											message as
+												| "createCv.titleRequired"
 												| "cvEditor.month.invalid"
 												| "cvEditor.experiences.errors.endBeforeStart"
 												| "cvEditor.education.errors.endBeforeStart",
