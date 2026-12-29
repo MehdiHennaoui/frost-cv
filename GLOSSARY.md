@@ -8,6 +8,10 @@ Domain language for the Canadian CV builder: local documents the user creates, e
 A single résumé document the user creates, edits, stores locally, and can export. It has a title, a CV locale, ordered sections, and saved content.
 _Avoid_: Resume, curriculum, document (when meaning this entity)
 
+**CV title**:
+The name the user gives a CV to recognize it in the Library; it also names that CV's downloads. Required, not necessarily unique, not a Section, and never printed on the CV's pages.
+_Avoid_: Title (alone), job title (an Identity field), CV name
+
 **UI locale**:
 The language of the application chrome (`en` or `fr`). Independent of any CV’s content language.
 _Avoid_: Language (alone), app language (prefer this term)
