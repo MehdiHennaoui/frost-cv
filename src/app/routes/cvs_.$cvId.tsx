@@ -8,6 +8,8 @@ import { Skeleton } from "@/shared/ui/skeleton";
 
 export const Route = createFileRoute("/cvs_/$cvId")({
 	ssr: false,
+	// The editor keeps the first CV it gets, so a cached one would overwrite newer saves.
+	gcTime: 0,
 	loader: async ({ params }) => {
 		const cv = await getCv(params.cvId);
 		return { cv, pageTitle: cv?.title };
