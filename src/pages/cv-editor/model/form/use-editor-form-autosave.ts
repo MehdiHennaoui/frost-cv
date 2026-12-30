@@ -29,10 +29,8 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 	function saveIfChanged(formApi: SaveFormApi) {
 		const values = formApi.state.values;
 		const next = JSON.stringify(values);
-		if (next === prevFormValue.current) {
-			return;
-		}
 
+		// Compare inside the chain: prevFormValue is stale while a save is in flight.
 		saveChain.current = saveChain.current
 			.catch(() => undefined)
 			.then(async () => {
