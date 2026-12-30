@@ -197,6 +197,44 @@ describe("LanguagesSectionForm", () => {
 		expect(saveCvMock.mock.calls[0]?.[0].content.languages).toEqual([]);
 	});
 
+	it("deletes only the chosen language entry", async () => {
+		const cv = sampleCv();
+		cv.content.languages = ["French", "English", "Spanish"].map((language) => ({
+			id: language,
+			language,
+			level: "",
+		}));
+		saveCvMock.mockImplementation(async (next: Cv) => ({
+			...next,
+			updatedAt: 2,
+		}));
+		vi.useFakeTimers({
+			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+		});
+
+		renderLanguages(cv);
+
+		fireEvent.click(
+			screen.getAllByRole("button", { name: "cvEditor.languages.delete" })[1],
+		);
+		const dialog = screen.getByRole("dialog");
+		await act(async () => {
+			fireEvent.click(
+				within(dialog).getByRole("button", {
+					name: "cvEditor.languages.deleteConfirm",
+				}),
+			);
+		});
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(1000);
+		});
+
+		expect(saveCvMock.mock.calls[0]?.[0].content.languages).toMatchObject([
+			{ id: "French" },
+			{ id: "Spanish" },
+		]);
+	});
+
 	it("moves a language entry via the position select", async () => {
 		const cv = sampleCv();
 		cv.content.languages = [

@@ -112,13 +112,13 @@ describe("education dates", () => {
 	});
 });
 
-function validate(entries: Partial<EditorFormValues>) {
+function validate(overrides: Partial<EditorFormValues>) {
 	return editorFormSchema.safeParse({
 		...editorFormValuesOf({
 			title: "CV",
 			locale: "en",
 			content: createEmptyCvContent(),
 		}),
-		...entries,
+		...overrides,
 	});
 }
