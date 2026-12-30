@@ -1,6 +1,6 @@
 # Testing debounced autosave (editor forms)
 
-Pattern used by the CV editor header (ticket 06) and expected for later section forms.
+Test autosave rules without the page: extend the harness in `src/pages/cv-editor/model/form/use-editor-form-autosave.test.tsx`.
 
 ## What to mock
 
@@ -15,5 +15,5 @@ Pattern used by the CV editor header (ticket 06) and expected for later section 
 
 ## Assertions
 
-- Debounce: change → advance 999ms → save not called; advance 1ms → save called once with latest value.
-- Blur flush: change → `act(() => blur)` → save called without waiting the full debounce.
+- Debounce: change → advance 999ms → save not called; advance 1ms → latest value stored.
+- Blur flush: change → `act(() => blur)` → save called without waiting the full debounce (focus staying inside the form keeps the debounce).

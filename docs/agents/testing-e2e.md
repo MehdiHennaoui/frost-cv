@@ -1,5 +1,11 @@
 # When to add E2E vs unit tests
 
+## Three levels
+
+- Unit: business rules, without the page.
+- Page integration (`*.integration.test.tsx`): only wiring between several components.
+- E2E: user journeys, not variants.
+
 ## Unit (Vitest / jsdom)
 
 - Debounce timing, Zod validation, field mappers, pure preview formatting

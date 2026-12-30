@@ -21,6 +21,10 @@ Read during **code review**, not as always-on implementation context. Mechanical
 - Button labels name the **action and object** (e.g. “Delete this CV”, “Create new CV”), not bare verbs (“Delete”, “Continue”). Follow [web-design-guidelines](.agents/skills/web-design-guidelines/SKILL.md) when reviewing copy.
 - Icon-only controls need `aria-label`. Decorative icons next to visible text use `aria-hidden`.
 
+## Tests
+
+- Tests assert behavior, not implementation. Litmus test: if the code is rewritten with the same result, the test still passes.
+
 ## FSD public APIs
 
 - Cross-slice imports go through each slice’s `index.ts` public API (e.g. `@/entities/cv`, `@/pages/cv-list`), not deep segment paths.

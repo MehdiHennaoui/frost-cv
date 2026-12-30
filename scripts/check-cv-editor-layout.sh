@@ -21,9 +21,9 @@ fi
 while IFS= read -r -d '' file; do
 	base="$(basename "$file")"
 	case "$base" in
-	cv-editor-page.tsx | cv-editor-page.test.tsx) ;;
+	cv-editor-page.tsx | cv-editor-page.integration.test.tsx) ;;
 	*)
-		fail "Orphan under ui/: $file (only cv-editor-page(+.test) at segment root; put other UI in ui/<concern>/)."
+		fail "Orphan under ui/: $file (only cv-editor-page(+.integration.test) at segment root; put other UI in ui/<concern>/)."
 		;;
 	esac
 done < <(find "$ui" -maxdepth 1 -type f -print0)

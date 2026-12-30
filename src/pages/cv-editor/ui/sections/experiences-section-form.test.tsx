@@ -439,6 +439,46 @@ describe("ExperiencesSectionForm", () => {
 		).toEqual(["exp-2", "exp-1"]);
 	});
 
+	it("keeps a description on its experience when that entry is reordered", async () => {
+		saveCvMock.mockImplementation(async (next: Cv) => next);
+		vi.useFakeTimers({
+			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+		});
+		renderExperiences(twoExperiencesCv());
+		fireEvent.click(
+			screen.getByRole("button", { name: "cvEditor.entry.expandAll" }),
+		);
+		const descriptions = () =>
+			screen
+				.getAllByLabelText<HTMLTextAreaElement>(
+					"cvEditor.experiences.field.description",
+				)
+				.map((field) => field.value);
+
+		fireEvent.change(
+			screen.getAllByLabelText("cvEditor.experiences.field.description")[0],
+			{ target: { value: "<p>Still first</p>" } },
+		);
+		fireEvent.click(
+			screen.getAllByRole("button", {
+				name: "cvEditor.experiences.position",
+			})[0],
+		);
+		await act(async () => {
+			fireEvent.click(screen.getAllByRole("menuitem")[1]);
+		});
+
+		expect(descriptions()).toEqual(["", "<p>Still first</p>"]);
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(1000);
+		});
+		expect(saveCvMock).toHaveBeenCalledTimes(1);
+		expect(saveCvMock.mock.calls[0]?.[0].content.experiences).toMatchObject([
+			{ id: "exp-2", description: "" },
+			{ id: "exp-1", description: "<p>Still first</p>" },
+		]);
+	});
+
 	it("shows an explicit delete label on the delete control", () => {
 		renderExperiences(sampleCv());
 
