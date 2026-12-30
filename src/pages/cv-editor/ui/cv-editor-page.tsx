@@ -45,7 +45,7 @@ import {
 	useIsCvSavePending,
 	useWithCvSavePending,
 } from "../model/save/cv-save-pending";
-import { useRefreshOnTitleChange } from "../model/save/use-refresh-on-title-change";
+import { useRefreshOnRouteDataChange } from "../model/save/use-refresh-on-route-data-change";
 import {
 	addCustomSection,
 	customSectionsOf,
@@ -60,11 +60,11 @@ import { EducationSectionForm } from "./sections/education-section-form";
 import { ExperiencesSectionForm } from "./sections/experiences-section-form";
 import { IdentityHeaderForm } from "./sections/identity-header-form";
 import { LanguagesSectionForm } from "./sections/languages-section-form";
+import { CvSettingsForm } from "./settings/cv-settings-form";
 import { BackToListLink } from "./shell/back-to-list-link";
 import { GoToCommand } from "./shell/go-to-command";
 import { IconTooltipButton } from "./shell/icon-tooltip-button";
 import { ReplaceCvImportDialog } from "./shell/replace-cv-import-dialog";
-import { CvTitleForm } from "./title/cv-title-form";
 
 type MovableSectionKey = Exclude<SectionKey, "identity">;
 
@@ -244,10 +244,7 @@ function EditorSidebarContent({
 		<div className="flex h-full flex-col gap-3 p-2">
 			<div className="flex items-start justify-between gap-2 px-2">
 				<div className="min-w-0">
-					<p className="text-muted-foreground text-xs">
-						{t("cvEditor.meta", { locale: cv.locale })}
-					</p>
-					<div className="mt-1 flex h-4 items-center gap-1.5 text-muted-foreground text-xs">
+					<div className="flex h-4 items-center gap-1.5 text-muted-foreground text-xs">
 						{isCvSavePending && (
 							<output className="flex items-center gap-1.5">
 								<Spinner aria-hidden className="size-3" role="presentation" />
@@ -284,7 +281,7 @@ function EditorSidebarContent({
 			>
 				<p className="font-medium text-xs">{t("cvEditor.edit.label")}</p>
 				<EditorForm>
-					<CvTitleForm />
+					<CvSettingsForm />
 					<IdentityHeaderForm />
 					<EditorSidebarSections />
 				</EditorForm>
@@ -305,11 +302,11 @@ function CvEditorLoaded({
 	const [persistedCv, setPersistedCv] = useState(cv);
 	const [isImportOpen, setIsImportOpen] = useState(false);
 	const withCvSavePending = useWithCvSavePending();
-	const refreshOnTitleChange = useRefreshOnTitleChange(cv);
+	const refreshOnRouteDataChange = useRefreshOnRouteDataChange(cv);
 
 	function handlePersisted(next: Cv) {
 		setPersistedCv(next);
-		refreshOnTitleChange(next);
+		refreshOnRouteDataChange(next);
 	}
 
 	if (persistedCv.id !== cv.id) {

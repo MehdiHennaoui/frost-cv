@@ -4,7 +4,9 @@ import { createEmptyCvContent, customSectionKey } from "@/entities/cv";
 import { buildGoToTargets } from "./go-to-targets";
 
 const labels = {
+	cvSettings: "CV settings",
 	cvTitle: "CV title",
+	cvLocale: "CV locale",
 	identity: "Identity",
 	experiences: "Experiences",
 	education: "Education",
@@ -13,7 +15,7 @@ const labels = {
 };
 
 describe("buildGoToTargets", () => {
-	it("lists the CV title, identity, sections in order, and entry scan labels under list sections", () => {
+	it("lists CV settings with its two fields, identity, sections in order, and entry scan labels under list sections", () => {
 		const content = {
 			...createEmptyCvContent(),
 			experiences: [
@@ -55,11 +57,25 @@ describe("buildGoToTargets", () => {
 
 		expect(buildGoToTargets(content, labels)).toEqual([
 			{
-				id: "cv-title",
-				label: "CV title",
+				id: "cv-settings",
+				label: "CV settings",
 				kind: "section",
-				groupId: "cv-title",
-				groupLabel: "CV title",
+				groupId: "cv-settings",
+				groupLabel: "CV settings",
+			},
+			{
+				id: "cv-title-input",
+				label: "CV title",
+				kind: "entry",
+				groupId: "cv-settings",
+				groupLabel: "CV settings",
+			},
+			{
+				id: "cv-locale-select",
+				label: "CV locale",
+				kind: "entry",
+				groupId: "cv-settings",
+				groupLabel: "CV settings",
 			},
 			{
 				id: "identity",

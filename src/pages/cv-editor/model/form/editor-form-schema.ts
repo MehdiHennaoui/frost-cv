@@ -47,7 +47,10 @@ function addUnorderedMonthIssues(
 }
 
 export const editorFormSchema = cvContentSchema
-	.safeExtend({ title: createCvInputSchema.shape.title })
+	.safeExtend({
+		title: createCvInputSchema.shape.title,
+		locale: createCvInputSchema.shape.locale,
+	})
 	.superRefine((values, ctx) => {
 		for (const [index, entry] of values.experiences.entries()) {
 			const path = ["experiences", index] as const;

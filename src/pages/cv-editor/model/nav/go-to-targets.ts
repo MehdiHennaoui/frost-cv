@@ -19,7 +19,9 @@ export type GoToTarget = {
 };
 
 export type GoToSectionLabels = {
+	cvSettings: string;
 	cvTitle: string;
+	cvLocale: string;
 	identity: string;
 	experiences: string;
 	education: string;
@@ -32,13 +34,20 @@ export function buildGoToTargets(
 	content: CvContent,
 	labels: GoToSectionLabels,
 ): GoToTarget[] {
+	const settings = { groupId: "cv-settings", groupLabel: labels.cvSettings };
 	const targets: GoToTarget[] = [
 		{
-			id: "cv-title",
-			label: labels.cvTitle,
+			id: "cv-settings",
+			label: labels.cvSettings,
 			kind: "section",
-			groupId: "cv-title",
-			groupLabel: labels.cvTitle,
+			...settings,
+		},
+		{ id: "cv-title-input", label: labels.cvTitle, kind: "entry", ...settings },
+		{
+			id: "cv-locale-select",
+			label: labels.cvLocale,
+			kind: "entry",
+			...settings,
 		},
 	];
 

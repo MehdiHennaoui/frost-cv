@@ -119,8 +119,12 @@ export const en = {
 	cvEditor: {
 		loading: "Loading CV…",
 		saving: "Saving CV…",
-		cvTitle: {
-			label: "CV title",
+		settings: {
+			heading: "CV settings",
+			title: "CV title",
+			locale: "CV locale",
+			localeHint:
+				"Changes section headings and dates. Your text is not translated.",
 		},
 		save: {
 			invalid: "Could not save this CV. Fix the highlighted fields.",
@@ -132,7 +136,6 @@ export const en = {
 		notFound: "CV not found",
 		notFoundHint: "This CV is missing or was deleted.",
 		backToList: "Back to CV list",
-		meta: "CV locale: {{locale}}",
 		edit: {
 			label: "CV editor",
 		},

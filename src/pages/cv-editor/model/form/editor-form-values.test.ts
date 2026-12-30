@@ -25,7 +25,7 @@ describe("editorContentFromValues", () => {
 				},
 			],
 		};
-		const values = editorFormValuesOf({ title: "CV", content });
+		const values = editorFormValuesOf({ title: "CV", locale: "en", content });
 		values.identity.firstName = "Grace";
 		values.experiences[0] = {
 			...values.experiences[0],
@@ -57,6 +57,7 @@ describe("editorFormValuesOf", () => {
 	it("fills a section order that is missing a builtin and drops a dangling custom key", () => {
 		const values = editorFormValuesOf({
 			title: "CV",
+			locale: "en",
 			content: {
 				...createEmptyCvContent(),
 				customSections: [{ id: "c-1", title: "Talks", description: "" }],

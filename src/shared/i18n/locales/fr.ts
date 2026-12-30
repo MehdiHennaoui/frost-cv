@@ -123,8 +123,12 @@ export const fr = {
 	cvEditor: {
 		loading: "Chargement du CV…",
 		saving: "Enregistrement du CV…",
-		cvTitle: {
-			label: "Titre du CV",
+		settings: {
+			heading: "Réglages du CV",
+			title: "Titre du CV",
+			locale: "Langue du CV",
+			localeHint:
+				"Change les titres de section et les dates. Votre texte n'est pas traduit.",
 		},
 		save: {
 			invalid: "Impossible d'enregistrer ce CV. Corrigez les champs indiqués.",
@@ -136,7 +140,6 @@ export const fr = {
 		notFound: "CV introuvable",
 		notFoundHint: "Ce CV est absent ou a été supprimé.",
 		backToList: "Retour à la liste des CV",
-		meta: "Langue du CV : {{locale}}",
 		edit: {
 			label: "Éditeur de CV",
 		},

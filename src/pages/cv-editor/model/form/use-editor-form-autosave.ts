@@ -57,6 +57,7 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 						const saved = await saveCv({
 							...cv,
 							title: values.title.trim(),
+							locale: values.locale,
 							content: editorContentFromValues(cv.content, values),
 						});
 						if (saved) {

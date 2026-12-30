@@ -1,11 +1,11 @@
 import {
 	BriefcaseIcon,
-	FileTextIcon,
 	GraduationCapIcon,
 	LanguagesIcon,
 	LayoutListIcon,
 	LocateFixedIcon,
 	type LucideIcon,
+	SettingsIcon,
 	UserIcon,
 } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
@@ -37,8 +37,8 @@ type GoToCommandProps = {
 };
 
 function sectionIcon(groupId: string): LucideIcon {
-	if (groupId === "cv-title") {
-		return FileTextIcon;
+	if (groupId === "cv-settings") {
+		return SettingsIcon;
 	}
 	if (groupId === "identity") {
 		return UserIcon;
@@ -62,7 +62,9 @@ export function GoToCommand({ content, disabled = false }: GoToCommandProps) {
 	const targets = useMemo(
 		() =>
 			buildGoToTargets(content, {
-				cvTitle: t("cvEditor.cvTitle.label"),
+				cvSettings: t("cvEditor.settings.heading"),
+				cvTitle: t("cvEditor.settings.title"),
+				cvLocale: t("cvEditor.settings.locale"),
 				identity: t("cvEditor.section.identity"),
 				experiences: t("cvEditor.section.experiences"),
 				education: t("cvEditor.section.education"),

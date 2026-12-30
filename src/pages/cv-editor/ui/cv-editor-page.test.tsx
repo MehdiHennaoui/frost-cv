@@ -894,10 +894,17 @@ describe("CvEditorPage", () => {
 		expect(
 			(
 				within(host).getByLabelText(
-					"cvEditor.cvTitle.label",
+					"cvEditor.settings.title",
 				) as HTMLInputElement
 			).value,
 		).toBe("Replacement");
+		expect(
+			(
+				within(host).getByLabelText(
+					"cvEditor.settings.locale",
+				) as HTMLSelectElement
+			).value,
+		).toBe("fr");
 		expect(invalidateMock).toHaveBeenCalledTimes(1);
 		expect(
 			screen
@@ -913,7 +920,7 @@ describe("CvEditorPage", () => {
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
 		const title = within(host).getByLabelText(
-			"cvEditor.cvTitle.label",
+			"cvEditor.settings.title",
 		) as HTMLInputElement;
 		expect(title.value).toBe("Frontend CV");
 
@@ -937,7 +944,7 @@ describe("CvEditorPage", () => {
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
 
-		fireEvent.change(within(host).getByLabelText("cvEditor.cvTitle.label"), {
+		fireEvent.change(within(host).getByLabelText("cvEditor.settings.title"), {
 			target: { value: blank },
 		});
 		fireEvent.change(
@@ -968,11 +975,11 @@ describe("CvEditorPage", () => {
 		};
 
 		await change("cvEditor.identity.field.firstName", "Grace");
-		await change("cvEditor.cvTitle.label", "Frontend CV ");
+		await change("cvEditor.settings.title", "Frontend CV ");
 		expect(saveCvMock).toHaveBeenCalledTimes(2);
 		expect(invalidateMock).not.toHaveBeenCalled();
 
-		await change("cvEditor.cvTitle.label", "Backend CV");
+		await change("cvEditor.settings.title", "Backend CV");
 		expect(invalidateMock).toHaveBeenCalledTimes(1);
 
 		await change("cvEditor.identity.field.firstName", "Ada");
@@ -983,7 +990,7 @@ describe("CvEditorPage", () => {
 		saveCvMock.mockImplementation(async (next: Cv) => next);
 		const { host, unmount } = renderEditor(sampleCv());
 
-		fireEvent.change(within(host).getByLabelText("cvEditor.cvTitle.label"), {
+		fireEvent.change(within(host).getByLabelText("cvEditor.settings.title"), {
 			target: { value: "Backend CV" },
 		});
 		await act(async () => {
@@ -991,6 +998,34 @@ describe("CvEditorPage", () => {
 		});
 
 		expect(saveCvMock).toHaveBeenCalledTimes(1);
+		expect(invalidateMock).toHaveBeenCalledTimes(1);
+	});
+
+	it("saves a picked CV locale, keeps the typed text, and refreshes the route", async () => {
+		saveCvMock.mockImplementation(async (next: Cv) => next);
+		const { host } = renderEditor(sampleCv());
+		vi.useFakeTimers({
+			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
+		});
+		const locale = within(host).getByLabelText(
+			"cvEditor.settings.locale",
+		) as HTMLSelectElement;
+		expect(locale.value).toBe("en");
+		expect(within(host).getByText("cvEditor.settings.localeHint")).toBeTruthy();
+		expect(within(host).getByText("cvEditor.settings.heading")).toBeTruthy();
+		expect(within(host).queryByText("cvEditor.meta")).toBeNull();
+
+		fireEvent.change(locale, { target: { value: "fr" } });
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(1000);
+		});
+
+		expect(saveCvMock).toHaveBeenCalledTimes(1);
+		expect(saveCvMock.mock.calls[0]?.[0].locale).toBe("fr");
+		expect(saveCvMock.mock.calls[0]?.[0].content.identity.firstName).toBe(
+			"Ada",
+		);
+		expect(saveCvMock.mock.calls[0]?.[0].content).not.toHaveProperty("locale");
 		expect(invalidateMock).toHaveBeenCalledTimes(1);
 	});
 

@@ -151,6 +151,33 @@ describe("ReactPdfCanadianDocument", () => {
 		expect(texts).toContain("Langues");
 	});
 
+	it("relabels an already rendered preview when the CV locale changes, not the typed text", () => {
+		const content = {
+			...createEmptyCvContent(),
+			experiences: [
+				{
+					id: "exp-1",
+					jobTitle: "Engineer",
+					company: "Acme",
+					location: "",
+					startMonth: "2020-01",
+					endMonth: "",
+					isCurrent: true,
+					description: "<p>Shipped features</p>",
+				},
+			],
+		};
+		const instance = pdf(documentOf(sampleCv({ content })));
+		instance.updateContainer(documentOf(sampleCv({ content, locale: "fr" })));
+
+		const texts = pdfNodeTexts(instance.container.document);
+		expect(texts).toContain("Expériences");
+		expect(texts).toContain("De janv. 2020 à Présent");
+		expect(texts).not.toContain("Experiences");
+		expect(texts).toContain("Engineer");
+		expect(texts).toContain("Shipped features");
+	});
+
 	it("follows saved section order including custom sections", () => {
 		const tree = documentOf(
 			sampleCv({
