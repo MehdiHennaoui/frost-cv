@@ -30,10 +30,11 @@ Read during **code review**, not as always-on implementation context. Mechanical
 ## List / router side effects
 
 - Route files stay thin: load data, render the page. Invalidate / navigate after mutations live in page-local hooks (e.g. `useCvListNavigation`), not callback props from the route.
+- A component that copies loader data into its own state needs fresh data on every reopen. Test it by navigating inside the app, without a page reload.
 
 ## Editor sections
 
 - Slice `pages/cv-editor`: FSD segments stay `ui/` and `model/`. Page shell only at `ui/cv-editor-page.tsx`; group other files in concern subfolders under those segments (`ui/<concern>/`, `model/<concern>/`). New concerns are fine; do not name them `shared` or `lib`, and do not add barrels inside segments (public API is `pages/cv-editor/index.ts` only). Enforced by `pnpm lint:cv-editor-layout`.
 - Debounced persist: `src/shared/lib/autosave.ts` (`createAutosave`). TipTap body height: `useResizableContentHeight` under `pages/cv-editor/model/` (concern folder via Glob).
 - Autosave / flush tests: follow [docs/agents/testing-autosave.md](docs/agents/testing-autosave.md).
-- Section e2e tracers: follow [docs/agents/testing-e2e.md](docs/agents/testing-e2e.md) (retire skips in `e2e/sections-pending.spec.ts` when the real spec ships).
+- Section e2e tracers: follow [docs/agents/testing-e2e.md](docs/agents/testing-e2e.md).

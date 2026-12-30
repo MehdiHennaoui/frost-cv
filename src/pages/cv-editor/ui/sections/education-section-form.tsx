@@ -53,7 +53,7 @@ export function EducationSectionForm({ reorder }: EducationSectionFormProps) {
 	return (
 		<form.Field name="education" mode="array">
 			{(field) => (
-				<Card id="education" size="sm">
+				<Card id="education" size="sm" data-section>
 					<CardHeader className="flex flex-row items-center justify-between gap-2">
 						<CardTitle className="flex min-w-0 items-center gap-2">
 							<GraduationCapIcon aria-hidden className="size-4 shrink-0" />

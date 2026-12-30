@@ -53,7 +53,7 @@ export function LanguagesSectionForm({ reorder }: LanguagesSectionFormProps) {
 	return (
 		<form.Field name="languages" mode="array">
 			{(field) => (
-				<Card id="languages" size="sm">
+				<Card id="languages" size="sm" data-section>
 					<CardHeader className="flex flex-row items-center justify-between gap-2">
 						<CardTitle className="flex min-w-0 items-center gap-2">
 							<LanguagesIcon aria-hidden className="size-4 shrink-0" />

@@ -36,7 +36,7 @@ export function CustomSectionForm({
 	}
 
 	return (
-		<Card id={sectionId} size="sm">
+		<Card id={sectionId} size="sm" data-section>
 			<CardHeader className="flex flex-row items-center justify-between gap-2">
 				<CardTitle className="flex min-w-0 items-center gap-2">
 					<LayoutListIcon aria-hidden className="size-4 shrink-0" />

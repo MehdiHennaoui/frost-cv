@@ -9,7 +9,7 @@ Pattern used by the CV editor header (ticket 06) and expected for later section 
 
 ## Fake timers
 
-- Call `vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] })` **after** any real async setup (seed DB, render).
+- Call `vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] })` **after** any real async setup (e.g. seeding the DB). A synchronous `render` can come before or after.
 - Leave Promises / microtasks real so mocked `save` can resolve.
 - Avoid `waitFor` under full fake timers (polling never advances). Prefer `advanceTimersByTimeAsync` then assert, or wrap flush in `act`.
 

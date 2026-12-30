@@ -56,7 +56,7 @@ export function ExperiencesSectionForm({
 	return (
 		<form.Field name="experiences" mode="array">
 			{(field) => (
-				<Card id="experiences" size="sm">
+				<Card id="experiences" size="sm" data-section>
 					<CardHeader className="flex flex-row items-center justify-between gap-2">
 						<CardTitle className="flex min-w-0 items-center gap-2">
 							<BriefcaseIcon aria-hidden className="size-4 shrink-0" />

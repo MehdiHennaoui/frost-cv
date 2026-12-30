@@ -71,6 +71,6 @@ export async function reloadEditor(page: Page) {
 
 export function sidebarSectionTitles(sidebar: Locator) {
 	return sidebar.locator(
-		"[data-slot=card] > [data-slot=card-header] [data-slot=card-title]",
+		"[data-section] > [data-slot=card-header] [data-slot=card-title]",
 	);
 }

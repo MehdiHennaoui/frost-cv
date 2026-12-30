@@ -32,7 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: pnpm lint
+      - run: pnpm check
+      - run: pnpm lint:cv-editor-layout
 
   lint-fsd:
     runs-on: ubuntu-24.04
