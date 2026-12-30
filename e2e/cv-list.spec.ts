@@ -10,7 +10,10 @@ test.describe("CV list", () => {
 		await page.getByRole("button", { name: "Create CV" }).click();
 
 		await expect(page).toHaveURL(/\/cvs\/[^/]+/);
-		await page.getByRole("link", { name: "Back to CV list" }).click();
+		await page
+			.getByTestId("app-sidebar-portal")
+			.getByRole("link", { name: "Back to CV list" })
+			.click();
 		await expect(page).toHaveURL(/\/cvs\/?$/);
 		await expect(
 			page.getByRole("link", { name: "E2E List Create CV" }),

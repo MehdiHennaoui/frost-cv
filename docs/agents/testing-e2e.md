@@ -17,6 +17,7 @@
 - One happy-path tracer per shipped list mutation or editor section; prefer role/label + English UI copy
 - Do **not** re-assert debounce ms or Zod edge cases in E2E
 - Canadian preview is a React PDF iframe — assert the shell (`data-react-pdf-preview` + iframe) and sidebar/persist values; PDF text layout belongs in unit tests (`ReactPdfCanadianDocument`)
+- Headless Chromium also downloads the PDF preview: filter `waitForEvent("download")` by filename
 - Lefthook pre-commit runs `pnpm test:e2e` when staged files match `src/**` or `e2e/**`
 
 ## Checking the rendered PDF by hand

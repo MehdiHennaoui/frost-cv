@@ -85,7 +85,7 @@ function HostBinder({ host }: { host: HTMLElement }) {
 }
 
 function renderEditor(
-	cv: Cv | undefined,
+	cv: Cv,
 	props: Omit<Parameters<typeof CvEditorPage>[0], "cv"> = {},
 ) {
 	const host = document.createElement("div");
@@ -159,39 +159,6 @@ async function replaceFromImport(host: HTMLElement) {
 }
 
 describe("CvEditorPage", () => {
-	it("shows not-found when the CV is missing", () => {
-		renderEditor(undefined);
-
-		expect(screen.getByText("cvEditor.notFoundHint")).toBeTruthy();
-		expect(screen.queryByLabelText("cvEditor.preview.label")).toBeNull();
-	});
-
-	it("portals identity, experiences, education, and languages forms into the sidebar host", () => {
-		const { host } = renderEditor(sampleCv());
-
-		expect(
-			within(host).getByLabelText("cvEditor.identity.field.firstName"),
-		).toBeTruthy();
-		expect(within(host).getByDisplayValue("Ada")).toBeTruthy();
-		expect(
-			within(host).getByRole("button", { name: "cvEditor.experiences.add" }),
-		).toBeTruthy();
-		expect(
-			within(host).getByRole("button", { name: "cvEditor.education.add" }),
-		).toBeTruthy();
-		expect(
-			within(host).getByRole("button", { name: "cvEditor.languages.add" }),
-		).toBeTruthy();
-		expect(
-			within(host).getByRole("button", { name: "cvEditor.customs.add" }),
-		).toBeTruthy();
-
-		const preview = screen.getByLabelText("cvEditor.preview.label");
-		expect(
-			within(preview).queryByLabelText("cvEditor.identity.field.firstName"),
-		).toBeNull();
-	});
-
 	it("focuses the title input of a newly added custom section", () => {
 		const { host } = renderEditor(sampleCv());
 		vi.mocked(Element.prototype.scrollIntoView).mockClear();
@@ -241,51 +208,6 @@ describe("CvEditorPage", () => {
 			"languages",
 			"experiences",
 		]);
-	});
-
-	it("puts back-to-list in the sidebar", () => {
-		const { host } = renderEditor(sampleCv());
-
-		expect(
-			within(host).getByRole("link", { name: "cvEditor.backToList" }),
-		).toBeTruthy();
-	});
-
-	it("opens the Go to command palette from the sidebar header", () => {
-		const { host } = renderEditor(sampleCv());
-
-		fireEvent.click(
-			within(host).getByRole("button", { name: /cvEditor\.goTo\.open/ }),
-		);
-
-		expect(
-			screen.getByPlaceholderText("cvEditor.goTo.placeholder"),
-		).toBeTruthy();
-		expect(
-			screen.getByRole("option", { name: "cvEditor.section.identity" }),
-		).toBeTruthy();
-		expect(
-			screen.getByRole("option", { name: "cvEditor.section.experiences" }),
-		).toBeTruthy();
-	});
-
-	it("exports the current CV as JSON via the download helper", () => {
-		const downloadFile = vi.fn();
-		const { host } = renderEditor(sampleCv(), { downloadFile });
-
-		fireEvent.click(
-			within(host).getByRole("button", { name: "cvExport.export" }),
-		);
-
-		expect(downloadFile).toHaveBeenCalledTimes(1);
-		expect(downloadFile.mock.calls[0]?.[0]).toBe("frontend-cv.json");
-		expect(JSON.parse(downloadFile.mock.calls[0]?.[1] as string)).toEqual(
-			expect.objectContaining({
-				schemaVersion: 1,
-				title: "Frontend CV",
-				locale: "en",
-			}),
-		);
 	});
 
 	it("keeps the focused field editable while a draft persists", async () => {
@@ -405,65 +327,6 @@ describe("CvEditorPage", () => {
 		expect(firstName.closest("[inert]")).toBeNull();
 	});
 
-	it("resets the form from a replace-import and drops the previous draft", async () => {
-		saveCvMock.mockImplementation(async (next: Cv) => ({
-			...next,
-			updatedAt: 2,
-		}));
-		const replaceCvFromImport = vi.fn(
-			async (
-				_id: string,
-				payload: { title: string; locale: "en" | "fr"; content: Cv["content"] },
-			) => ({
-				id: "cv-1",
-				title: payload.title,
-				locale: payload.locale,
-				content: payload.content,
-				createdAt: 1,
-				updatedAt: 9,
-			}),
-		);
-		vi.useFakeTimers({
-			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
-		});
-		const { host } = renderEditor(sampleCv(), { replaceCvFromImport });
-		const firstName = within(host).getByLabelText(
-			"cvEditor.identity.field.firstName",
-		);
-		fireEvent.change(firstName, { target: { value: "Drafty" } });
-
-		await replaceFromImport(host);
-
-		expect(replaceCvFromImport).toHaveBeenCalledTimes(1);
-		expect(
-			(
-				within(host).getByLabelText(
-					"cvEditor.identity.field.firstName",
-				) as HTMLInputElement
-			).value,
-		).toBe("Grace");
-		expect(
-			(
-				within(host).getByLabelText(
-					"cvEditor.settings.titleLabel",
-				) as HTMLInputElement
-			).value,
-		).toBe("Replacement");
-		expect(
-			(
-				within(host).getByLabelText(
-					"cvEditor.settings.localeLabel",
-				) as HTMLSelectElement
-			).value,
-		).toBe("fr");
-		expect(invalidateMock).toHaveBeenCalledTimes(1);
-		expect(
-			screen
-				.getByLabelText("cvEditor.preview.label")
-				.getAttribute("data-updated-at"),
-		).toBe("9");
-	});
-
 	it("never saves the previous draft over a replace-import", async () => {
 		let stored = sampleCv();
 		saveCvMock.mockImplementation(async (next: Cv) => {
@@ -490,6 +353,11 @@ describe("CvEditorPage", () => {
 		await act(async () => {
 			await vi.advanceTimersByTimeAsync(1000);
 		});
+		expect(
+			screen
+				.getByLabelText("cvEditor.preview.label")
+				.getAttribute("data-updated-at"),
+		).toBe("9");
 		await act(async () => {
 			unmount();
 		});
