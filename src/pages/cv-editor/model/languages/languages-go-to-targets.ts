@@ -1,5 +1,5 @@
 import type { CvContent } from "@/entities/cv";
-import type { GoToTarget } from "../nav/go-to-targets";
+import type { GoToTarget } from "../nav/go-to-target";
 import { languageScanLabel, languagesOf } from "./language-fields";
 
 export function languagesGoToTargets(

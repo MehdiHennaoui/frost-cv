@@ -9,14 +9,7 @@ import { languagesGoToTargets } from "../languages/languages-go-to-targets";
 import { customSectionOf } from "../sections/custom-section-fields";
 import { educationOf } from "../sections/education-fields";
 import { experiencesOf } from "../sections/experience-fields";
-
-export type GoToTarget = {
-	id: string;
-	label: string;
-	kind: "section" | "entry";
-	groupId: string;
-	groupLabel: string;
-};
+import type { GoToTarget } from "./go-to-target";
 
 export type GoToSectionLabels = {
 	cvSettings: string;
