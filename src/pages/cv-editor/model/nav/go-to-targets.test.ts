@@ -4,6 +4,7 @@ import { createEmptyCvContent, customSectionKey } from "@/entities/cv";
 import { buildGoToTargets } from "./go-to-targets";
 
 const labels = {
+	cvTitle: "CV title",
 	identity: "Identity",
 	experiences: "Experiences",
 	education: "Education",
@@ -12,7 +13,7 @@ const labels = {
 };
 
 describe("buildGoToTargets", () => {
-	it("lists identity, sections in order, and entry scan labels under list sections", () => {
+	it("lists the CV title, identity, sections in order, and entry scan labels under list sections", () => {
 		const content = {
 			...createEmptyCvContent(),
 			experiences: [
@@ -53,6 +54,13 @@ describe("buildGoToTargets", () => {
 		};
 
 		expect(buildGoToTargets(content, labels)).toEqual([
+			{
+				id: "cv-title",
+				label: "CV title",
+				kind: "section",
+				groupId: "cv-title",
+				groupLabel: "CV title",
+			},
 			{
 				id: "identity",
 				label: "Identity",

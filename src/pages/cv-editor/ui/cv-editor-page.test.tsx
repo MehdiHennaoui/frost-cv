@@ -908,10 +908,10 @@ describe("CvEditorPage", () => {
 
 	it("saves the CV title trimmed, outside the content, keeping the typed text", async () => {
 		saveCvMock.mockImplementation(async (next: Cv) => next);
+		const { host } = renderEditor(sampleCv());
 		vi.useFakeTimers({
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
-		const { host } = renderEditor(sampleCv());
 		const title = within(host).getByLabelText(
 			"cvEditor.cvTitle.label",
 		) as HTMLInputElement;
@@ -932,10 +932,10 @@ describe("CvEditorPage", () => {
 		"",
 		"   ",
 	])("shows a required error for the title %j and blocks the whole save", async (blank) => {
+		const { host } = renderEditor(sampleCv());
 		vi.useFakeTimers({
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
-		const { host } = renderEditor(sampleCv());
 
 		fireEvent.change(within(host).getByLabelText("cvEditor.cvTitle.label"), {
 			target: { value: blank },
@@ -954,10 +954,10 @@ describe("CvEditorPage", () => {
 
 	it("refreshes the route only when a save changes the title", async () => {
 		saveCvMock.mockImplementation(async (next: Cv) => next);
+		const { host } = renderEditor(sampleCv());
 		vi.useFakeTimers({
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
-		const { host } = renderEditor(sampleCv());
 		const change = async (label: string, value: string) => {
 			fireEvent.change(within(host).getByLabelText(label), {
 				target: { value },

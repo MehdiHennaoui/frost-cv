@@ -46,11 +46,10 @@ function addUnorderedMonthIssues(
 	});
 }
 
-/** CV content schema plus the CV title and editor month format / range messages. */
 export const editorFormSchema = cvContentSchema
 	.safeExtend({ title: createCvInputSchema.shape.title })
-	.superRefine((content, ctx) => {
-		for (const [index, entry] of content.experiences.entries()) {
+	.superRefine((values, ctx) => {
+		for (const [index, entry] of values.experiences.entries()) {
 			const path = ["experiences", index] as const;
 			addMonthFormatIssue(entry.startMonth, ctx, [...path, "startMonth"]);
 			addMonthFormatIssue(entry.endMonth, ctx, [...path, "endMonth"]);
@@ -61,7 +60,7 @@ export const editorFormSchema = cvContentSchema
 				[...path],
 			);
 		}
-		for (const [index, entry] of content.education.entries()) {
+		for (const [index, entry] of values.education.entries()) {
 			const path = ["education", index] as const;
 			addMonthFormatIssue(entry.startMonth, ctx, [...path, "startMonth"]);
 			addMonthFormatIssue(entry.endMonth, ctx, [...path, "endMonth"]);

@@ -45,7 +45,7 @@ export {
 	type ParseLibraryExportResult,
 	parseCvExportDocument,
 	parseLibraryExportDocument,
-	slugifyCvFilenamePart,
+	slugifyFilename,
 	toCvExportDocument,
 	toLibraryExportDocument,
 } from "./model/cv-export";

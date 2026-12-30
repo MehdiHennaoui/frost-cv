@@ -1,5 +1,6 @@
 import {
 	BriefcaseIcon,
+	FileTextIcon,
 	GraduationCapIcon,
 	LanguagesIcon,
 	LayoutListIcon,
@@ -36,6 +37,9 @@ type GoToCommandProps = {
 };
 
 function sectionIcon(groupId: string): LucideIcon {
+	if (groupId === "cv-title") {
+		return FileTextIcon;
+	}
 	if (groupId === "identity") {
 		return UserIcon;
 	}
@@ -58,6 +62,7 @@ export function GoToCommand({ content, disabled = false }: GoToCommandProps) {
 	const targets = useMemo(
 		() =>
 			buildGoToTargets(content, {
+				cvTitle: t("cvEditor.cvTitle.label"),
 				identity: t("cvEditor.section.identity"),
 				experiences: t("cvEditor.section.experiences"),
 				education: t("cvEditor.section.education"),

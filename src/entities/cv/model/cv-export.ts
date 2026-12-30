@@ -40,7 +40,7 @@ export function toCvExportDocument(cv: Cv): CvExportDocument {
 }
 
 /** Lowercase ASCII slug; empty input yields "". */
-export function slugifyCvFilenamePart(value: string): string {
+export function slugifyFilename(value: string): string {
 	return value
 		.normalize("NFD")
 		.replace(/\p{M}/gu, "")
@@ -50,7 +50,7 @@ export function slugifyCvFilenamePart(value: string): string {
 }
 
 export function cvDownloadStem(cv: Cv): string {
-	return slugifyCvFilenamePart(cv.title) || "frost-cv";
+	return slugifyFilename(cv.title) || "frost-cv";
 }
 
 export function cvExportFilename(cv: Cv): string {

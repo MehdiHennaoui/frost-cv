@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { useAppTranslation } from "@/shared/i18n";
 import { Field, FieldError, FieldLabel } from "@/shared/ui/field";
 import { Input } from "@/shared/ui/input";
@@ -9,7 +11,7 @@ import { RichTextEditor } from "./rich-text-editor";
 type EditorBoundFieldProps = {
 	name: string;
 	id: string;
-	label: string;
+	label: ReactNode;
 	control?: "text" | "month" | "richtext";
 };
 

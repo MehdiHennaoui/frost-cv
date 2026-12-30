@@ -7,7 +7,7 @@
 **Status:** resolved
 
 - [x] A "CV title" / "Titre du CV" card with one text input sits above Identity
-- [x] The card is not a Section: not reorderable, absent from Go to, not drawn in the CV preview pages
+- [x] The card is not a Section: not reorderable, listed first in Go to, not drawn in the CV preview pages
 - [x] A title change autosaves like other fields (about 1s after typing, and when leaving the editor), trimmed on save
 - [x] An empty or whitespace-only title shows a required error under the field and blocks the whole save, like any other invalid field
 - [x] After a save, the page header shows the new title without a reload, and so does the Library list

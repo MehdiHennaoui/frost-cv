@@ -19,6 +19,7 @@ export type GoToTarget = {
 };
 
 export type GoToSectionLabels = {
+	cvTitle: string;
 	identity: string;
 	experiences: string;
 	education: string;
@@ -31,7 +32,15 @@ export function buildGoToTargets(
 	content: CvContent,
 	labels: GoToSectionLabels,
 ): GoToTarget[] {
-	const targets: GoToTarget[] = [];
+	const targets: GoToTarget[] = [
+		{
+			id: "cv-title",
+			label: labels.cvTitle,
+			kind: "section",
+			groupId: "cv-title",
+			groupLabel: labels.cvTitle,
+		},
+	];
 
 	for (const key of sectionOrderOf(content)) {
 		if (key === "identity") {
