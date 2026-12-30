@@ -12,9 +12,11 @@ These rules apply on every task, for any agent. Source of truth: `.agents/rules/
 - [Git branch naming](.agents/rules/git-branch-naming.md)
 - [Lean context](.agents/rules/lean-context.md)
 - [Lint after edits](.agents/rules/lint-after-edits.md)
+- [Meaningful names](.agents/rules/meaningful-names.md)
 - [No em dash in product UI](.agents/rules/no-em-dash.md)
 - [React conditional render](.agents/rules/react-conditional-render.md)
 - [shadcn UI only](.agents/rules/shadcn-ui-only.md)
+- [Top-down file order](.agents/rules/top-down-file-order.md)
 
 ## Review standards
 
