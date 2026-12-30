@@ -1,6 +1,6 @@
 # React PDF document (production)
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

@@ -1,6 +1,6 @@
 # Library export / import
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

@@ -38,3 +38,4 @@ Read during **code review**, not as always-on implementation context. Mechanical
 - Debounced persist: `src/shared/lib/autosave.ts` (`createAutosave`). TipTap body height: `useResizableContentHeight` under `pages/cv-editor/model/` (concern folder via Glob).
 - Autosave / flush tests: follow [docs/agents/testing-autosave.md](docs/agents/testing-autosave.md).
 - Section e2e tracers: follow [docs/agents/testing-e2e.md](docs/agents/testing-e2e.md).
+- A CV field that changes the CV preview needs a test that updates an already rendered document (`instance.updateContainer`). A first render does not prove the update.
