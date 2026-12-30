@@ -27,7 +27,7 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 	const saveChain = useRef(Promise.resolve());
 
 	function saveIfChanged(formApi: SaveFormApi) {
-		const values = formApi.state.values;
+		const { values, isFormValid } = formApi.state;
 		const next = JSON.stringify(values);
 
 		// Compare inside the chain: prevFormValue is stale while a save is in flight.
@@ -37,7 +37,7 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 				if (next === prevFormValue.current) {
 					return;
 				}
-				if (!formApi.state.isFormValid) {
+				if (!isFormValid) {
 					console.error("cv editor save skipped: invalid form");
 					if (!invalidToastShown.current) {
 						invalidToastShown.current = true;

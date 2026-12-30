@@ -281,6 +281,53 @@ describe("editor form autosave", () => {
 		});
 	});
 
+	it("stores a queued valid edit when an invalid month is typed before it runs", async () => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const editor = renderEditor({
+			experiences: [experienceWith("2020-01", "2021-06")],
+		});
+		editor.holdNextSave();
+
+		type("identity.firstName", "X");
+		await waitForDebounce();
+		type("identity.firstName", "Grace");
+		await waitForDebounce();
+		type("experiences[0].endMonth", "2019-01");
+		await editor.releaseSave();
+		type("experiences[0].endMonth", "2021-06");
+		await waitForDebounce();
+		await act(async () => {
+			editor.unmount();
+		});
+
+		expect(editor.stored().content.identity).toMatchObject({
+			firstName: "Grace",
+		});
+	});
+
+	it("never sends a queued invalid value that is corrected before it runs", async () => {
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const editor = renderEditor({
+			experiences: [experienceWith("2020-01", "2021-06")],
+		});
+		editor.holdNextSave();
+
+		type("identity.firstName", "X");
+		await waitForDebounce();
+		type("experiences[0].endMonth", "2019-01");
+		await waitForDebounce();
+		type("experiences[0].endMonth", "2021-07");
+		await editor.releaseSave();
+
+		expect(saveCvMock).not.toHaveBeenCalledWith(
+			expect.objectContaining({
+				content: expect.objectContaining({
+					experiences: [expect.objectContaining({ endMonth: "2019-01" })],
+				}),
+			}),
+		);
+	});
+
 	it("keeps and stores text typed during a save", async () => {
 		const editor = renderEditor();
 		editor.holdNextSave();
