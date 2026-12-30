@@ -4,12 +4,13 @@ Local skills live under `.agents/skills/` (and `.claude/skills/` symlinks). Befo
 
 ## Project rules (always apply)
 
-These rules apply on every task, for any agent. Source of truth: `.agents/rules/`. Read each file and follow it.
+These rules apply on every task, for any agent. Source of truth: `.agents/rules/`. Agents whose context already includes these rules (for example Claude Code, via the CLAUDE.md imports) do not need to open them again; other agents read each file and follow it.
 
 - [Comments only when tricky](.agents/rules/comments-only-when-tricky.md)
 - [English only](.agents/rules/english-only.md)
 - [FSD CLI scaffolding](.agents/rules/fsd-cli.md)
 - [Git branch naming](.agents/rules/git-branch-naming.md)
+- [Lean context](.agents/rules/lean-context.md)
 - [Lint after edits](.agents/rules/lint-after-edits.md)
 - [No em dash in product UI](.agents/rules/no-em-dash.md)
 - [React conditional render](.agents/rules/react-conditional-render.md)
