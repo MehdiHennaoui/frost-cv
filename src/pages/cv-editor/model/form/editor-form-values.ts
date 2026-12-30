@@ -6,10 +6,10 @@ import {
 	customSectionKey,
 	DEFAULT_SECTION_ORDER,
 	isCustomSectionKey,
+	type LanguageEntry,
 	type SectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
-import type { LanguageEntry } from "../languages/language-fields";
 import { languagesOf } from "../languages/language-fields";
 import type { CustomSection } from "../sections/custom-section-fields";
 import { customSectionsOf } from "../sections/custom-section-fields";

@@ -1,9 +1,7 @@
 import {
 	FoldVerticalIcon,
-	GripVerticalIcon,
 	LanguagesIcon,
 	PlusIcon,
-	Trash2Icon,
 	UnfoldVerticalIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -11,21 +9,18 @@ import type { ReactNode } from "react";
 import { useAppTranslation } from "@/shared/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { FieldGroup } from "@/shared/ui/field";
-import { appendEntry } from "../../model/entries/append-entry";
-import { entryScanLabel } from "../../model/entries/entry-scan-label";
-import { removeEditorEntry } from "../../model/entries/remove-editor-entry";
 import { useEntryCollapse } from "../../model/entries/use-entry-collapse";
 import { useExpandEntryForHash } from "../../model/entries/use-expand-entry-for-hash";
+import { useSectionEntries } from "../../model/entries/use-section-entries";
+import { useEditorForm } from "../../model/form/editor-form-context";
 import {
-	useEditorForm,
-	useEditorValues,
-} from "../../model/form/editor-form-context";
-import { createEmptyLanguage } from "../../model/languages/language-fields";
+	createEmptyLanguage,
+	languageScanLabel,
+} from "../../model/languages/language-fields";
 import { useLocationHash } from "../../model/nav/use-location-hash";
 import { EditorBoundField } from "../editors/editor-bound-field";
 import { CollapsibleEntryChrome } from "../entries/collapsible-entry-chrome";
-import { useEntryDeleteConfirm } from "../entries/entry-delete-confirm-context";
-import { PositionMenu } from "../entries/position-menu";
+import { EntryActions } from "../entries/entry-actions";
 import { ReorderList } from "../entries/reorder-list";
 import { IconTooltipButton } from "../shell/icon-tooltip-button";
 
@@ -38,8 +33,8 @@ const TEXT_FIELDS = ["language", "level"] as const;
 export function LanguagesEditor({ reorder }: LanguagesEditorProps) {
 	const { t } = useAppTranslation();
 	const form = useEditorForm();
-	const { requestEntryDelete } = useEntryDeleteConfirm();
-	const entries = useEditorValues().languages;
+	const { entries, addEntry, moveEntry, removeEntry } =
+		useSectionEntries("languages");
 	const { isExpanded, toggle, expand, toggleAll } = useEntryCollapse();
 	const hash = useLocationHash();
 	useExpandEntryForHash(
@@ -52,18 +47,18 @@ export function LanguagesEditor({ reorder }: LanguagesEditorProps) {
 
 	return (
 		<form.Field name="languages" mode="array">
-			{(field) => (
+			{() => (
 				<Card id="languages" size="sm" data-section>
 					<CardHeader className="flex flex-row items-center justify-between gap-2">
 						<CardTitle className="flex min-w-0 items-center gap-2">
 							<LanguagesIcon aria-hidden className="size-4 shrink-0" />
-							{t("cvEditor.section.languages")}
+							{sectionName}
 						</CardTitle>
 						<div className="flex shrink-0 items-center gap-1">
 							<IconTooltipButton
 								label={t("cvEditor.languages.add")}
 								onClick={() => {
-									appendEntry(field, createEmptyLanguage(), expand);
+									addEntry(createEmptyLanguage(), expand);
 								}}
 							>
 								<PlusIcon />
@@ -90,82 +85,46 @@ export function LanguagesEditor({ reorder }: LanguagesEditorProps) {
 						{entries.length > 0 && (
 							<ReorderList
 								items={entries}
-								onMove={(id, toIndex) => {
-									const fromIndex = entries.findIndex(
-										(entry) => entry.id === id,
-									);
-									if (fromIndex < 0 || fromIndex === toIndex) {
-										return;
-									}
-									field.moveValue(fromIndex, toIndex);
-								}}
+								onMove={moveEntry}
 								renderItem={(entry, index, drag) => (
 									<CollapsibleEntryChrome
 										id={entry.id}
 										expanded={isExpanded(entry.id)}
 										onToggle={() => toggle(entry.id)}
-										scanLabel={entryScanLabel(
-											index + 1,
-											[entry.language],
-											sectionName,
-										)}
+										scanLabel={languageScanLabel(entry, index, sectionName)}
 										expandLabel={t("cvEditor.entry.expand")}
 										collapseLabel={t("cvEditor.entry.collapse")}
 										actions={
-											<>
-												<IconTooltipButton
-													label={t("cvEditor.languages.delete")}
-													onClick={() => {
-														requestEntryDelete({
-															title: t("cvEditor.languages.deleteTitle"),
-															description: t(
-																"cvEditor.languages.deleteDescription",
-																{
-																	title:
-																		entry.language ||
-																		entry.level ||
-																		t("cvEditor.languages.untitled"),
-																},
-															),
-															cancelLabel: t("cvEditor.languages.deleteCancel"),
-															confirmLabel: t(
-																"cvEditor.languages.deleteConfirm",
-															),
-															onConfirm: () => {
-																removeEditorEntry(form, "languages", entry.id);
+											<EntryActions
+												labels={{
+													delete: t("cvEditor.languages.delete"),
+													deleteConfirm: {
+														title: t("cvEditor.languages.deleteTitle"),
+														description: t(
+															"cvEditor.languages.deleteDescription",
+															{
+																title:
+																	entry.language ||
+																	entry.level ||
+																	t("cvEditor.languages.untitled"),
 															},
-														});
-													}}
-												>
-													<Trash2Icon />
-												</IconTooltipButton>
-												<PositionMenu
-													label={t("cvEditor.languages.position")}
-													index={index}
-													count={entries.length}
-													onMove={(toIndex) => {
-														const fromIndex = entries.findIndex(
-															(item) => item.id === entry.id,
-														);
-														if (fromIndex < 0 || fromIndex === toIndex) {
-															return;
-														}
-														field.moveValue(fromIndex, toIndex);
-													}}
-													optionLabel={(position) =>
+														),
+														cancelLabel: t("cvEditor.languages.deleteCancel"),
+														confirmLabel: t("cvEditor.languages.deleteConfirm"),
+													},
+													position: t("cvEditor.languages.position"),
+													positionOption: (position) =>
 														t("cvEditor.languages.positionOption", {
 															n: position + 1,
-														})
-													}
-												/>
-												<IconTooltipButton
-													label={t("cvEditor.languages.drag")}
-													{...drag.attributes}
-													{...drag.listeners}
-												>
-													<GripVerticalIcon />
-												</IconTooltipButton>
-											</>
+														}),
+													drag: t("cvEditor.languages.drag"),
+												}}
+												index={index}
+												count={entries.length}
+												drag={drag}
+												onMove={(toIndex) => moveEntry(entry.id, toIndex)}
+												onDelete={() => removeEntry(entry.id)}
+											/>
 										}
 									>
 										<FieldGroup className="gap-3">

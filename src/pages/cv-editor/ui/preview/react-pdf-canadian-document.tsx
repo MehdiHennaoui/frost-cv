@@ -20,6 +20,7 @@ import {
 	experiencesOf,
 } from "../../model/sections/experience-fields";
 import { identityFieldsOf } from "../../model/sections/identity-fields";
+import { languagesPreview } from "../languages/languages-preview";
 import { previewStyles as styles } from "./preview-styles";
 import { tipTapHtmlToReactPdf } from "./tiptap-html-to-react-pdf";
 
@@ -61,7 +62,6 @@ export function ReactPdfCanadianDocument({
 	const identity = identityFieldsOf(cv.content);
 	const experiences = experiencesOf(cv.content);
 	const education = educationOf(cv.content);
-	const languages = languagesOf(cv.content);
 	const presentLabel = cvT("cvEditor.preview.present");
 	const fullName = [identity.firstName, identity.lastName]
 		.filter(Boolean)
@@ -72,7 +72,9 @@ export function ReactPdfCanadianDocument({
 		order.join(","),
 		experiences.map((entry) => entry.id).join(","),
 		education.map((entry) => entry.id).join(","),
-		languages.map((entry) => entry.id).join(","),
+		languagesOf(cv.content)
+			.map((entry) => entry.id)
+			.join(","),
 	].join("|");
 	const contacts = [
 		identity.email,
@@ -175,27 +177,7 @@ export function ReactPdfCanadianDocument({
 						}
 
 						if (key === "languages") {
-							return (
-								<View key={key} style={styles.section}>
-									<Text style={styles.sectionTitle}>
-										{cvT(`cvEditor.section.${key}`)}
-									</Text>
-									{languages.length === 0 ? (
-										<Text style={styles.empty}>
-											{cvT("cvEditor.preview.sectionEmpty")}
-										</Text>
-									) : (
-										languages.map((entry) => (
-											<View key={entry.id} style={styles.row}>
-												<Text style={styles.bold}>
-													{entry.language ? `${entry.language}: ` : ""}
-												</Text>
-												<Text>{entry.level ? `${entry.level}` : ""}</Text>
-											</View>
-										))
-									)}
-								</View>
-							);
+							return languagesPreview(cv);
 						}
 
 						if (isCustomSectionKey(key)) {

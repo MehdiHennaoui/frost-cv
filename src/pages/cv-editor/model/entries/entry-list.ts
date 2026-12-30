@@ -4,6 +4,20 @@ export function readString(value: unknown): string {
 	return typeof value === "string" ? value : "";
 }
 
+/** Stored entries can lack fields: a missing or mistyped one takes its empty value. */
+export function readEntry<T extends Record<string, string | boolean>>(
+	raw: unknown,
+	empty: T,
+): T {
+	const stored = Object(raw) as Record<string, unknown>;
+	return Object.fromEntries(
+		Object.entries(empty).map(([key, emptyValue]) => [
+			key,
+			typeof stored[key] === typeof emptyValue ? stored[key] : emptyValue,
+		]),
+	) as T;
+}
+
 /** Moves an entry to `toIndex` (0-based). No-op if the id or index is invalid. */
 export function moveEntryTo<T extends { id: string }>(
 	list: T[],

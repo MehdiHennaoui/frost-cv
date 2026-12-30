@@ -83,11 +83,4 @@ export const previewStyles = StyleSheet.create({
 		...text("xs"),
 		color: "#737373",
 	},
-	row: {
-		flexDirection: "row",
-		alignItems: "flex-start",
-	},
-	bold: {
-		fontWeight: "bold",
-	},
 });

@@ -1,12 +1,6 @@
-import type { CvContent } from "@/entities/cv";
-import { entriesOf, readString } from "../entries/entry-list";
-
-export type LanguageEntry = {
-	id: string;
-	language: string;
-	/** Free-text proficiency; not a fixed enum. */
-	level: string;
-};
+import type { CvContent, LanguageEntry } from "@/entities/cv";
+import { entriesOf, readEntry } from "../entries/entry-list";
+import { entryScanLabel } from "../entries/entry-scan-label";
 
 const EMPTY: LanguageEntry = {
 	id: "",
@@ -14,16 +8,8 @@ const EMPTY: LanguageEntry = {
 	level: "",
 };
 
-function readLanguage(raw: unknown): LanguageEntry {
-	if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-		return { ...EMPTY };
-	}
-	const entry = raw as Record<string, unknown>;
-	return {
-		id: readString(entry.id),
-		language: readString(entry.language),
-		level: readString(entry.level),
-	};
+export function languagesOf(content: CvContent): LanguageEntry[] {
+	return entriesOf(content, "languages", (raw) => readEntry(raw, EMPTY));
 }
 
 export function createEmptyLanguage(): LanguageEntry {
@@ -33,6 +19,10 @@ export function createEmptyLanguage(): LanguageEntry {
 	};
 }
 
-export function languagesOf(content: CvContent): LanguageEntry[] {
-	return entriesOf(content, "languages", readLanguage);
+export function languageScanLabel(
+	entry: LanguageEntry,
+	index: number,
+	sectionName: string,
+): string {
+	return entryScanLabel(index + 1, [entry.language], sectionName);
 }
