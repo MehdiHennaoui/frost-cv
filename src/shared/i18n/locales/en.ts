@@ -7,7 +7,9 @@ export const en = {
 	},
 	notFound: {
 		title: "Page not found",
-		home: "Back to your CVs",
+		heading: "We can't find this page",
+		hint: "The link may be wrong, or the page is no longer available.",
+		home: "Back to home",
 	},
 	theme: {
 		toggle: "Toggle theme",
@@ -133,8 +135,6 @@ export const en = {
 		month: {
 			invalid: "Use an empty month or YYYY-MM.",
 		},
-		notFound: "CV not found",
-		notFoundHint: "This CV is missing or was deleted.",
 		backToList: "Back to CV list",
 		edit: {
 			label: "CV editor",

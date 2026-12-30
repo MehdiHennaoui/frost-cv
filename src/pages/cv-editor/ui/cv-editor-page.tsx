@@ -25,8 +25,7 @@ import { useAppTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib/cn";
 import { downloadTextFile } from "@/shared/lib/download-text-file";
 import { SidebarPortal } from "@/shared/lib/sidebar-portal";
-import { Button, buttonVariants } from "@/shared/ui/button";
-import { Link } from "@/shared/ui/link";
+import { Button } from "@/shared/ui/button";
 import { Spinner } from "@/shared/ui/spinner";
 import { focusFirstInput } from "../model/focus/focus-first-input";
 import {
@@ -69,7 +68,7 @@ import { ReplaceCvImportDialog } from "./shell/replace-cv-import-dialog";
 type MovableSectionKey = Exclude<SectionKey, "identity">;
 
 type CvEditorPageProps = {
-	cv: Cv | undefined;
+	cv: Cv;
 	replaceCvFromImport?: (id: string, payload: CvImportPayload) => Promise<Cv>;
 	downloadFile?: (filename: string, text: string) => void;
 };
@@ -394,19 +393,6 @@ export function CvEditorPage({
 	replaceCvFromImport = replaceCvFromImportInDb,
 	downloadFile = downloadTextFile,
 }: CvEditorPageProps) {
-	const { t } = useAppTranslation();
-
-	if (!cv) {
-		return (
-			<main className="mx-auto flex max-w-6xl flex-col gap-4 p-4 md:p-8">
-				<p className="text-muted-foreground">{t("cvEditor.notFoundHint")}</p>
-				<Link to="/cvs" className={buttonVariants({ variant: "outline" })}>
-					{t("cvEditor.backToList")}
-				</Link>
-			</main>
-		);
-	}
-
 	return (
 		<CvSavePendingProvider>
 			<CvEditorLoaded

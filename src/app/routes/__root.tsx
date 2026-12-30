@@ -2,8 +2,8 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-import { useAppTranslation, useUiLocale } from "@/shared/i18n";
-import { Link } from "@/shared/ui/link";
+import { NotFoundPage } from "@/pages/not-found";
+import { useUiLocale } from "@/shared/i18n";
 import { Toaster } from "@/shared/ui/toast";
 import { AppLayout } from "../app-layout";
 import appCss from "../styles.css?url";
@@ -31,24 +31,8 @@ export const Route = createRootRoute({
 		],
 	}),
 	shellComponent: RootDocument,
-	notFoundComponent: NotFound,
+	notFoundComponent: NotFoundPage,
 });
-
-function NotFound() {
-	const { t } = useAppTranslation();
-
-	return (
-		<div className="mx-auto flex max-w-lg flex-col gap-3 p-8">
-			<h2 className="font-semibold text-lg">{t("notFound.title")}</h2>
-			<Link
-				to="/cvs"
-				className="text-primary text-sm underline-offset-4 hover:underline"
-			>
-				{t("notFound.home")}
-			</Link>
-		</div>
-	);
-}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	const lang = useUiLocale();

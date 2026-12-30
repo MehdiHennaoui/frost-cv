@@ -4,14 +4,19 @@ import { expect, type Page, test } from "@playwright/test";
 import { flushEditorPersist, reloadEditor } from "./helpers/preview";
 
 test.describe("CV editor", () => {
-	test("shows the not-found message for an unknown CV URL", async ({
-		page,
-	}) => {
+	test("shows the not-found page for an unknown CV URL", async ({ page }) => {
 		await page.goto("/cvs/unknown-cv");
 
 		await expect(
-			page.getByText("This CV is missing or was deleted."),
+			page.getByRole("heading", { name: "We can't find this page" }),
 		).toBeVisible({ timeout: 15_000 });
+		await expect(
+			page.getByRole("heading", { level: 1, name: "Page not found" }),
+		).toBeVisible();
+		await expect(
+			page.getByRole("button", { name: "Toggle sidebar" }),
+		).toHaveCount(0);
+		await expect(page).toHaveURL(/\/cvs\/unknown-cv$/);
 	});
 
 	test("jumps to a section chosen in the Go to palette", async ({ page }) => {

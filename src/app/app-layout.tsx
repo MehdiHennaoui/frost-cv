@@ -31,6 +31,13 @@ type AppLayoutProps = {
 	children: React.ReactNode;
 };
 
+// A loader's notFound() keeps its route in `matches`; the router flags the root match instead.
+function useIsNotFound(): boolean {
+	return useRouterState({
+		select: (state) => state.matches.some((match) => match._notFound),
+	});
+}
+
 function useIsCvEditorRoute(): boolean {
 	return useRouterState({
 		select: (state) =>
@@ -38,7 +45,7 @@ function useIsCvEditorRoute(): boolean {
 	});
 }
 
-function useRoutePageTitle(): string {
+function useRoutePageTitle(isNotFound: boolean): string {
 	const { t } = useAppTranslation();
 	const leaf = useRouterState({
 		select: (state) => state.matches.at(-1),
@@ -51,6 +58,7 @@ function useRoutePageTitle(): string {
 			routeId: leaf.routeId,
 			status: leaf.status,
 			pageTitle: loaderData?.pageTitle,
+			isNotFound,
 		},
 		(key) => t(key),
 	);
@@ -60,8 +68,10 @@ function AppShell({ children }: { children: React.ReactNode }) {
 	useStoredUiLocale();
 	const { t } = useAppTranslation();
 	const { setHost } = useSidebarPortalHost();
-	const isCvEditor = useIsCvEditorRoute();
-	const title = useRoutePageTitle();
+	const isNotFound = useIsNotFound();
+	const isCvEditorRoute = useIsCvEditorRoute();
+	const isCvEditor = isCvEditorRoute && !isNotFound;
+	const title = useRoutePageTitle(isNotFound);
 	const toggleSidebarLabel = t("appLayout.toggleSidebar");
 
 	return (

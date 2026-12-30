@@ -9,7 +9,9 @@ export const fr = {
 	},
 	notFound: {
 		title: "Page introuvable",
-		home: "Retour à vos CV",
+		heading: "Cette page est introuvable",
+		hint: "Le lien est peut-être erroné, ou la page n'est plus disponible.",
+		home: "Retour à l'accueil",
 	},
 	theme: {
 		toggle: "Changer le thème",
@@ -137,8 +139,6 @@ export const fr = {
 		month: {
 			invalid: "Utilisez un mois vide ou au format AAAA-MM.",
 		},
-		notFound: "CV introuvable",
-		notFoundHint: "Ce CV est absent ou a été supprimé.",
 		backToList: "Retour à la liste des CV",
 		edit: {
 			label: "Éditeur de CV",

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, isNotFound, notFound } from "@tanstack/react-router";
 
 import { getCv } from "@/entities/cv";
 import { CvEditorPage } from "@/pages/cv-editor";
@@ -11,8 +11,18 @@ export const Route = createFileRoute("/cvs_/$cvId")({
 	// The editor keeps the first CV it gets, so a cached one would overwrite newer saves.
 	gcTime: 0,
 	loader: async ({ params }) => {
-		const cv = await getCv(params.cvId);
-		return { cv, pageTitle: cv?.title };
+		try {
+			const cv = await getCv(params.cvId);
+			if (!cv) {
+				throw notFound();
+			}
+			return { cv, pageTitle: cv.title };
+		} catch (error) {
+			if (!isNotFound(error)) {
+				console.error(error);
+			}
+			throw notFound();
+		}
 	},
 	pendingComponent: CvEditorPending,
 	component: CvEditorRoute,

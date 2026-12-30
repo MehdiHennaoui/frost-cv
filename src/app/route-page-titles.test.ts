@@ -27,13 +27,13 @@ describe("resolveRoutePageTitle", () => {
 		).toBe("Frontend CV");
 	});
 
-	it("shows not found only after the loader finishes without a title", () => {
+	it("uses the not-found title on a 404, whatever the matched route", () => {
 		expect(
 			resolveRoutePageTitle(
-				{ routeId: "/cvs_/$cvId", status: "success" },
+				{ routeId: "/cvs_/$cvId", status: "success", isNotFound: true },
 				translate,
 			),
-		).toBe("cvEditor.notFound");
+		).toBe("notFound.title");
 	});
 
 	it("keeps the list heading while the list loader is pending", () => {
