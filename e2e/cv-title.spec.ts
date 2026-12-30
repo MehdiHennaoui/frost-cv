@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("CV title", () => {
+test.describe("CV settings", () => {
 	test("renames a CV from the editor, in the header and the Library", async ({
 		page,
 	}) => {

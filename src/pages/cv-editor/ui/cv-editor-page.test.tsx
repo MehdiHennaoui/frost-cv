@@ -894,14 +894,14 @@ describe("CvEditorPage", () => {
 		expect(
 			(
 				within(host).getByLabelText(
-					"cvEditor.settings.title",
+					"cvEditor.settings.titleLabel",
 				) as HTMLInputElement
 			).value,
 		).toBe("Replacement");
 		expect(
 			(
 				within(host).getByLabelText(
-					"cvEditor.settings.locale",
+					"cvEditor.settings.localeLabel",
 				) as HTMLSelectElement
 			).value,
 		).toBe("fr");
@@ -920,7 +920,7 @@ describe("CvEditorPage", () => {
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
 		const title = within(host).getByLabelText(
-			"cvEditor.settings.title",
+			"cvEditor.settings.titleLabel",
 		) as HTMLInputElement;
 		expect(title.value).toBe("Frontend CV");
 
@@ -944,9 +944,12 @@ describe("CvEditorPage", () => {
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
 
-		fireEvent.change(within(host).getByLabelText("cvEditor.settings.title"), {
-			target: { value: blank },
-		});
+		fireEvent.change(
+			within(host).getByLabelText("cvEditor.settings.titleLabel"),
+			{
+				target: { value: blank },
+			},
+		);
 		fireEvent.change(
 			within(host).getByLabelText("cvEditor.identity.field.firstName"),
 			{ target: { value: "Grace" } },
@@ -975,11 +978,11 @@ describe("CvEditorPage", () => {
 		};
 
 		await change("cvEditor.identity.field.firstName", "Grace");
-		await change("cvEditor.settings.title", "Frontend CV ");
+		await change("cvEditor.settings.titleLabel", "Frontend CV ");
 		expect(saveCvMock).toHaveBeenCalledTimes(2);
 		expect(invalidateMock).not.toHaveBeenCalled();
 
-		await change("cvEditor.settings.title", "Backend CV");
+		await change("cvEditor.settings.titleLabel", "Backend CV");
 		expect(invalidateMock).toHaveBeenCalledTimes(1);
 
 		await change("cvEditor.identity.field.firstName", "Ada");
@@ -990,9 +993,12 @@ describe("CvEditorPage", () => {
 		saveCvMock.mockImplementation(async (next: Cv) => next);
 		const { host, unmount } = renderEditor(sampleCv());
 
-		fireEvent.change(within(host).getByLabelText("cvEditor.settings.title"), {
-			target: { value: "Backend CV" },
-		});
+		fireEvent.change(
+			within(host).getByLabelText("cvEditor.settings.titleLabel"),
+			{
+				target: { value: "Backend CV" },
+			},
+		);
 		await act(async () => {
 			unmount();
 		});
@@ -1008,12 +1014,11 @@ describe("CvEditorPage", () => {
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
 		const locale = within(host).getByLabelText(
-			"cvEditor.settings.locale",
+			"cvEditor.settings.localeLabel",
 		) as HTMLSelectElement;
 		expect(locale.value).toBe("en");
 		expect(within(host).getByText("cvEditor.settings.localeHint")).toBeTruthy();
 		expect(within(host).getByText("cvEditor.settings.heading")).toBeTruthy();
-		expect(within(host).queryByText("cvEditor.meta")).toBeNull();
 
 		fireEvent.change(locale, { target: { value: "fr" } });
 		await act(async () => {

@@ -30,13 +30,13 @@ export function CvSettingsForm() {
 					<EditorBoundField
 						name="title"
 						id="cv-title-input"
-						label={t("cvEditor.settings.title")}
+						label={t("cvEditor.settings.titleLabel")}
 					/>
 					<form.Field name="locale">
 						{(field) => (
 							<Field>
 								<FieldLabel htmlFor="cv-locale-select">
-									{t("cvEditor.settings.locale")}
+									{t("cvEditor.settings.localeLabel")}
 								</FieldLabel>
 								<NativeSelect
 									id="cv-locale-select"

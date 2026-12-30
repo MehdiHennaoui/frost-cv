@@ -63,8 +63,8 @@ export function GoToCommand({ content, disabled = false }: GoToCommandProps) {
 		() =>
 			buildGoToTargets(content, {
 				cvSettings: t("cvEditor.settings.heading"),
-				cvTitle: t("cvEditor.settings.title"),
-				cvLocale: t("cvEditor.settings.locale"),
+				cvTitle: t("cvEditor.settings.titleLabel"),
+				cvLocale: t("cvEditor.settings.localeLabel"),
 				identity: t("cvEditor.section.identity"),
 				experiences: t("cvEditor.section.experiences"),
 				education: t("cvEditor.section.education"),

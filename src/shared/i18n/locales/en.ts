@@ -121,8 +121,8 @@ export const en = {
 		saving: "Saving CV…",
 		settings: {
 			heading: "CV settings",
-			title: "CV title",
-			locale: "CV locale",
+			titleLabel: "CV title",
+			localeLabel: "CV locale",
 			localeHint:
 				"Changes section headings and dates. Your text is not translated.",
 		},

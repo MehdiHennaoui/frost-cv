@@ -125,8 +125,8 @@ export const fr = {
 		saving: "Enregistrement du CV…",
 		settings: {
 			heading: "Réglages du CV",
-			title: "Titre du CV",
-			locale: "Langue du CV",
+			titleLabel: "Titre du CV",
+			localeLabel: "Langue du CV",
 			localeHint:
 				"Change les titres de section et les dates. Votre texte n'est pas traduit.",
 		},
