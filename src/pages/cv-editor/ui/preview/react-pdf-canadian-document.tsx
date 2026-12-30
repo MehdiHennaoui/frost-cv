@@ -1,4 +1,4 @@
-import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { Document, Page, Text, View } from "@react-pdf/renderer";
 import { Fragment } from "react";
 
 import type { Cv } from "@/entities/cv";
@@ -9,6 +9,7 @@ import {
 	sectionOrderOf,
 } from "@/entities/cv";
 import { i18n } from "@/shared/i18n";
+import { languagesOf } from "../../model/languages/language-fields";
 import { customSectionOf } from "../../model/sections/custom-section-fields";
 import {
 	educationDateRangeLabel,
@@ -19,99 +20,8 @@ import {
 	experiencesOf,
 } from "../../model/sections/experience-fields";
 import { identityFieldsOf } from "../../model/sections/identity-fields";
-import { languagesOf } from "../../model/sections/language-fields";
-import { space, text } from "./pdf-text";
+import { previewStyles as styles } from "./preview-styles";
 import { tipTapHtmlToReactPdf } from "./tiptap-html-to-react-pdf";
-
-const styles = StyleSheet.create({
-	page: {
-		...text("sm"),
-		paddingTop: space[4],
-		paddingBottom: space[4],
-		paddingHorizontal: space[4],
-		fontFamily: "Helvetica",
-		color: "#000",
-	},
-	header: {
-		marginBottom: space[4],
-	},
-	headerCentered: {
-		alignItems: "center",
-		marginBottom: space[2],
-	},
-	name: {
-		...text("2xl"),
-		fontFamily: "Helvetica-Bold",
-		letterSpacing: -0.3,
-		marginBottom: space[1],
-		textAlign: "center",
-	},
-	jobTitle: {
-		...text("base"),
-		marginBottom: space[1],
-		textAlign: "center",
-	},
-	contacts: {
-		...text("xs"),
-		color: "#404040",
-		textAlign: "center",
-	},
-	description: {
-		marginTop: 0,
-		marginBottom: 0,
-	},
-	section: {
-		marginBottom: space[2],
-	},
-	sectionTitle: {
-		...text("sm"),
-		fontFamily: "Helvetica-Bold",
-		borderBottomWidth: 1,
-		borderBottomColor: "#000",
-		paddingBottom: space[1],
-		marginBottom: space[3],
-	},
-	entryGap: {
-		height: space[1],
-	},
-	entryRow: {
-		flexDirection: "row",
-		justifyContent: "space-between",
-		alignItems: "flex-start",
-		marginBottom: 2,
-	},
-	entryTitleWrap: {
-		flexGrow: 1,
-		flexShrink: 1,
-		flexBasis: 0,
-		paddingRight: space[3],
-	},
-	entryTitle: {
-		...text("sm"),
-		fontFamily: "Helvetica-Bold",
-	},
-	entrySubtitle: {
-		...text("xs"),
-		fontFamily: "Helvetica",
-		color: "#525252",
-	},
-	muted: {
-		...text("sm"),
-		color: "#525252",
-		flexShrink: 0,
-	},
-	empty: {
-		...text("xs"),
-		color: "#737373",
-	},
-	row: {
-		flexDirection: "row",
-		alignItems: "flex-start",
-	},
-	bold: {
-		fontWeight: "bold",
-	},
-});
 
 /** Prefer filling leftover page space over moving a whole block (react-pdf default is 2). */
 const flowText = { orphans: 1, widows: 1 } as const;

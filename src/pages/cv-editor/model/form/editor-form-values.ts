@@ -9,6 +9,8 @@ import {
 	type SectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
+import type { LanguageEntry } from "../languages/language-fields";
+import { languagesOf } from "../languages/language-fields";
 import type { CustomSection } from "../sections/custom-section-fields";
 import { customSectionsOf } from "../sections/custom-section-fields";
 import type { EducationEntry } from "../sections/education-fields";
@@ -17,8 +19,6 @@ import type { ExperienceEntry } from "../sections/experience-fields";
 import { experiencesOf } from "../sections/experience-fields";
 import type { IdentityFields } from "../sections/identity-fields";
 import { identityFieldsOf } from "../sections/identity-fields";
-import type { LanguageEntry } from "../sections/language-fields";
-import { languagesOf } from "../sections/language-fields";
 
 export type EditorFormValues = {
 	title: string;

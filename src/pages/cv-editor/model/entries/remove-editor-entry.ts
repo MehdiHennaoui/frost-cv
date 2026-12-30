@@ -1,5 +1,5 @@
-import type { EditorFormValues } from "../../model/form/editor-form-values";
-import type { EditorFormApi } from "../../model/form/use-editor-form-autosave";
+import type { EditorFormValues } from "../form/editor-form-values";
+import type { EditorFormApi } from "../form/use-editor-form-autosave";
 
 type EntryListKey = {
 	[K in keyof EditorFormValues]: EditorFormValues[K] extends { id: string }[]

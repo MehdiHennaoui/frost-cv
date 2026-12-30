@@ -5,10 +5,10 @@ import {
 	sectionOrderOf,
 } from "@/entities/cv";
 import { entryScanLabel } from "../entries/entry-scan-label";
+import { languagesOf } from "../languages/language-fields";
 import { customSectionOf } from "../sections/custom-section-fields";
 import { educationOf } from "../sections/education-fields";
 import { experiencesOf } from "../sections/experience-fields";
-import { languagesOf } from "../sections/language-fields";
 
 export type GoToTarget = {
 	id: string;
