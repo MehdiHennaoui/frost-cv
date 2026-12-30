@@ -78,6 +78,7 @@ function Editor({ initialCv }: { initialCv: Cv }) {
 				<Fields />
 			</EditorForm>
 			<button type="button">outside the form</button>
+			<output data-testid="shown-cv">{JSON.stringify(cv)}</output>
 		</EditorFormProvider>
 	);
 }
@@ -130,6 +131,9 @@ function renderEditor(content: Partial<CvContent> = {}) {
 		...view,
 		initialCv,
 		stored: () => stored,
+		/** The CV the page shows: what it last received through onPersisted. */
+		shownCv: (): Cv =>
+			JSON.parse(screen.getByTestId("shown-cv").textContent ?? ""),
 		/** Later saves still complete at once, so an unchained one would overtake. */
 		holdNextSave() {
 			holdNext = true;
@@ -357,6 +361,7 @@ describe("editor form autosave", () => {
 		});
 		expect(input("identity.firstName").value).toBe("Grace");
 		expect(editor.stored()).toBe(editor.initialCv);
+		expect(editor.shownCv()).toEqual(editor.initialCv);
 	});
 
 	it("retries a failed save when focus leaves the editor", async () => {
@@ -399,6 +404,7 @@ describe("editor form autosave", () => {
 		await waitForDebounce();
 
 		expect(editor.stored()).toBe(editor.initialCv);
+		expect(editor.shownCv()).toEqual(editor.initialCv);
 		expect(toast.add).toHaveBeenCalledTimes(1);
 		expect(toast.add).toHaveBeenCalledWith({
 			type: "error",
@@ -468,8 +474,6 @@ describe("editor form autosave", () => {
 	it("saves a picked CV locale outside the content", async () => {
 		const editor = renderEditor();
 		expect(input(LOCALE).value).toBe("en");
-		expect(screen.getByText("cvEditor.settings.heading")).toBeTruthy();
-		expect(screen.getByText("cvEditor.settings.localeHint")).toBeTruthy();
 
 		type(LOCALE, "fr");
 		await waitForDebounce();

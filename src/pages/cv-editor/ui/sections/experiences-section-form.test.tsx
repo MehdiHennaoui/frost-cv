@@ -440,11 +440,15 @@ describe("ExperiencesSectionForm", () => {
 	});
 
 	it("keeps a description on its experience when that entry is reordered", async () => {
-		saveCvMock.mockImplementation(async (next: Cv) => next);
+		let stored = twoExperiencesCv();
+		saveCvMock.mockImplementation(async (next: Cv) => {
+			stored = next;
+			return next;
+		});
 		vi.useFakeTimers({
 			toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"],
 		});
-		renderExperiences(twoExperiencesCv());
+		renderExperiences(stored);
 		fireEvent.click(
 			screen.getByRole("button", { name: "cvEditor.entry.expandAll" }),
 		);
@@ -472,8 +476,7 @@ describe("ExperiencesSectionForm", () => {
 		await act(async () => {
 			await vi.advanceTimersByTimeAsync(1000);
 		});
-		expect(saveCvMock).toHaveBeenCalledTimes(1);
-		expect(saveCvMock.mock.calls[0]?.[0].content.experiences).toMatchObject([
+		expect(stored.content.experiences).toMatchObject([
 			{ id: "exp-2", description: "" },
 			{ id: "exp-1", description: "<p>Still first</p>" },
 		]);

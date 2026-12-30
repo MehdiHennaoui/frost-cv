@@ -23,7 +23,7 @@ Read during **code review**, not as always-on implementation context. Mechanical
 
 ## Tests
 
-- Tests assert behavior, not implementation. Litmus test: if the code is rewritten with the same result, the test still passes.
+- Before writing any test, open [docs/agents/testing-e2e.md](docs/agents/testing-e2e.md): which level, and what a test may assert.
 
 ## FSD public APIs
 
@@ -41,5 +41,4 @@ Read during **code review**, not as always-on implementation context. Mechanical
 - Slice `pages/cv-editor`: FSD segments stay `ui/` and `model/`. Page shell only at `ui/cv-editor-page.tsx`; group other files in concern subfolders under those segments (`ui/<concern>/`, `model/<concern>/`). New concerns are fine; do not name them `shared` or `lib`, and do not add barrels inside segments (public API is `pages/cv-editor/index.ts` only). Enforced by `pnpm lint:cv-editor-layout`.
 - Debounced persist: `src/shared/lib/autosave.ts` (`createAutosave`). TipTap body height: `useResizableContentHeight` under `pages/cv-editor/model/` (concern folder via Glob).
 - Autosave / flush tests: follow [docs/agents/testing-autosave.md](docs/agents/testing-autosave.md).
-- Section e2e tracers: follow [docs/agents/testing-e2e.md](docs/agents/testing-e2e.md).
 - A CV field that changes the CV preview needs a test that updates an already rendered document (`instance.updateContainer`). A first render does not prove the update.

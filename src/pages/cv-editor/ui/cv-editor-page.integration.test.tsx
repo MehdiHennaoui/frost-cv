@@ -122,6 +122,20 @@ function sampleCv(overrides: Partial<Cv> = {}): Cv {
 	};
 }
 
+function expectSaveBlockedControls(host: HTMLElement, disabled: boolean) {
+	for (const name of [
+		"cvEditor.sections.position",
+		"cvEditor.sections.drag",
+		"cvEditor.customs.add",
+		"cvExport.export",
+		"cvExport.replace",
+	]) {
+		for (const control of within(host).getAllByRole("button", { name })) {
+			expect((control as HTMLButtonElement).disabled).toBe(disabled);
+		}
+	}
+}
+
 /** Picks a file in the replace dialog and confirms. */
 async function replaceFromImport(host: HTMLElement) {
 	fireEvent.click(
@@ -161,7 +175,6 @@ async function replaceFromImport(host: HTMLElement) {
 describe("CvEditorPage", () => {
 	it("focuses the title input of a newly added custom section", () => {
 		const { host } = renderEditor(sampleCv());
-		vi.mocked(Element.prototype.scrollIntoView).mockClear();
 
 		fireEvent.click(
 			within(host).getByRole("button", { name: "cvEditor.customs.add" }),
@@ -169,12 +182,6 @@ describe("CvEditorPage", () => {
 
 		const title = within(host).getByLabelText("cvEditor.customs.field.title");
 		expect(document.activeElement).toBe(title);
-		const section = title.closest('[data-slot="card"]');
-		expect(section).not.toBeNull();
-		expect(section?.scrollIntoView).toHaveBeenCalledWith({
-			block: "center",
-			behavior: "smooth",
-		});
 	});
 
 	it("flushes a new section order when the editor unmounts", async () => {
@@ -273,34 +280,14 @@ describe("CvEditorPage", () => {
 		});
 
 		expect(within(host).getByText("cvEditor.saving")).toBeTruthy();
-		for (const name of [
-			"cvEditor.sections.position",
-			"cvEditor.sections.drag",
-			"cvEditor.customs.add",
-			"cvExport.export",
-			"cvExport.replace",
-		]) {
-			for (const control of within(host).getAllByRole("button", { name })) {
-				expect((control as HTMLButtonElement).disabled).toBe(true);
-			}
-		}
+		expectSaveBlockedControls(host, true);
 
 		await act(async () => {
 			release(saveCvMock.mock.calls[0]?.[0] as Cv);
 		});
 
 		expect(within(host).queryByText("cvEditor.saving")).toBeNull();
-		for (const name of [
-			"cvEditor.sections.position",
-			"cvEditor.sections.drag",
-			"cvEditor.customs.add",
-			"cvExport.export",
-			"cvExport.replace",
-		]) {
-			for (const control of within(host).getAllByRole("button", { name })) {
-				expect((control as HTMLButtonElement).disabled).toBe(false);
-			}
-		}
+		expectSaveBlockedControls(host, false);
 	});
 
 	it("blocks editing while replace-import is open", () => {
@@ -386,11 +373,7 @@ describe("CvEditorPage", () => {
 			fireEvent.click(screen.getAllByRole("menuitem")[2]);
 		});
 		await act(async () => {
-			await vi.advanceTimersByTimeAsync(999);
-		});
-		expect(saveCvMock).not.toHaveBeenCalled();
-		await act(async () => {
-			await vi.advanceTimersByTimeAsync(1);
+			await vi.advanceTimersByTimeAsync(1000);
 		});
 
 		expect(stored.content.sectionOrder).toEqual([
@@ -418,7 +401,6 @@ describe("CvEditorPage", () => {
 
 		await change("cvEditor.identity.field.firstName", "Grace");
 		await change("cvEditor.settings.titleLabel", "Frontend CV ");
-		expect(saveCvMock).toHaveBeenCalledTimes(2);
 		expect(invalidateMock).not.toHaveBeenCalled();
 
 		await change("cvEditor.settings.titleLabel", "Backend CV");

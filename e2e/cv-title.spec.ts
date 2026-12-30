@@ -36,6 +36,14 @@ test.describe("CV settings", () => {
 		await expect(page).toHaveURL(/\/cvs\/[^/]+/);
 
 		const sidebar = page.getByTestId("app-sidebar-portal");
+		await expect(
+			sidebar.getByText("CV settings", { exact: true }),
+		).toBeVisible();
+		await expect(
+			sidebar.getByText(
+				"Changes section headings and dates. Your text is not translated.",
+			),
+		).toBeVisible();
 		await sidebar.getByLabel("CV locale").selectOption("fr");
 		// Leave before the debounce, so the locale is saved by the leave flush.
 		await page.getByRole("link", { name: "Back to CV list" }).click();

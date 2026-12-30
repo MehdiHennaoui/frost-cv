@@ -1,20 +1,20 @@
-# When to add E2E vs unit tests
+# Which test to write
 
-## Three levels
-
-- Unit: business rules, without the page.
-- Page integration (`*.integration.test.tsx`): only wiring between several components.
-- E2E: user journeys, not variants.
+Tests assert behavior, not implementation. Litmus test: if the code is rewritten with the same result, the test still passes.
 
 ## Unit (Vitest / jsdom)
 
-- Debounce timing, Zod validation, field mappers, pure preview formatting
+- Business rules, without the page: debounce timing, Zod validation, field mappers, pure preview formatting
 - Component behavior with mocked `saveCv` / TipTap stand-ins (see `testing-autosave.md`)
+
+## Page integration (`*.integration.test.tsx`)
+
+- Only wiring between components that depends on timing, or on states a real browser cannot reliably provoke
 
 ## E2E (Playwright, `e2e/`)
 
-- Flows unit tests cannot prove: IndexedDB persist across navigations, sidebar portal wiring, preview lag after real blur/flush
-- One happy-path tracer per shipped list mutation or editor section; prefer role/label + English UI copy
+- User journeys, not variants: one happy path per shipped editor section and list mutation; prefer role/label + English UI copy
+- What needs the real app: IndexedDB persist across navigations, sidebar portal wiring, preview lag after real blur/flush
 - Do **not** re-assert debounce ms or Zod edge cases in E2E
 - Canadian preview is a React PDF iframe — assert the shell (`data-react-pdf-preview` + iframe) and sidebar/persist values; PDF text layout belongs in unit tests (`ReactPdfCanadianDocument`)
 - Headless Chromium also downloads the PDF preview: filter `waitForEvent("download")` by filename
