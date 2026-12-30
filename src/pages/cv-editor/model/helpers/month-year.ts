@@ -1,12 +1,4 @@
-import { z } from "zod";
-
 import type { CvLocale } from "@/entities/cv";
-
-/** Empty or `YYYY-MM` from `<input type="month">`. */
-export const monthYearSchema = z.union([
-	z.literal(""),
-	z.string().regex(/^\d{4}-\d{2}$/),
-]);
 
 /** Current calendar month as `YYYY-MM` (for `<input type="month" max>`). */
 export function currentMonthValue(now = new Date()): string {
@@ -33,39 +25,6 @@ type MonthRangeFields = {
 	endMonth: string;
 	isCurrent?: boolean;
 };
-
-/** True when both months are set and end is before start (skipped for current roles). */
-export function isMonthRangeOrderedInvalid(entry: MonthRangeFields): boolean {
-	if (entry.isCurrent) {
-		return false;
-	}
-	if (!entry.startMonth || !entry.endMonth) {
-		return false;
-	}
-	return entry.startMonth > entry.endMonth;
-}
-
-/** Returns `messageKey` when end is before start; otherwise null. */
-export function monthRangeError<T extends string>(
-	entry: MonthRangeFields,
-	messageKey: T,
-): T | null {
-	return isMonthRangeOrderedInvalid(entry) ? messageKey : null;
-}
-
-export function entriesHaveValidMonthRanges(
-	entries: MonthRangeFields[],
-): boolean {
-	return entries.every((entry) => {
-		if (!monthYearSchema.safeParse(entry.startMonth).success) {
-			return false;
-		}
-		if (!monthYearSchema.safeParse(entry.endMonth).success) {
-			return false;
-		}
-		return !isMonthRangeOrderedInvalid(entry);
-	});
-}
 
 type MonthDateRangeLabelOptions = {
 	locale: CvLocale;

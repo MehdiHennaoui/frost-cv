@@ -1,16 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { createEmptyCvContent } from "@/entities/cv";
-import {
-	entriesEqual,
-	entriesOf,
-	moveEntryTo,
-	removeEntry,
-	withContentEntries,
-} from "./entry-list";
+import { entriesOf, moveEntryTo, withContentEntries } from "./entry-list";
 
-describe("moveEntryTo / removeEntry", () => {
-	it("reorders to an index and removes by id", () => {
+describe("moveEntryTo", () => {
+	it("reorders to an index", () => {
 		const list = [
 			{ id: "a", label: "A" },
 			{ id: "b", label: "B" },
@@ -20,15 +14,6 @@ describe("moveEntryTo / removeEntry", () => {
 		expect(moveEntryTo(list, "b", 0).map((e) => e.id)).toEqual(["b", "a", "c"]);
 		expect(moveEntryTo(list, "a", 2).map((e) => e.id)).toEqual(["b", "c", "a"]);
 		expect(moveEntryTo(list, "a", 0)).toEqual(list);
-		expect(removeEntry(list, "b").map((e) => e.id)).toEqual(["a", "c"]);
-	});
-});
-
-describe("entriesEqual", () => {
-	it("compares entry lists by value", () => {
-		const a = [{ id: "1", name: "x" }];
-		expect(entriesEqual(a, [{ ...a[0] }])).toBe(true);
-		expect(entriesEqual(a, [{ ...a[0], name: "y" }])).toBe(false);
 	});
 });
 

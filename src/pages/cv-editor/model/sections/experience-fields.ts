@@ -1,15 +1,6 @@
 import type { CvContent, CvLocale } from "@/entities/cv";
-import {
-	entriesEqual,
-	entriesOf,
-	readString,
-	withContentEntries,
-} from "../entries/entry-list";
-import {
-	entriesHaveValidMonthRanges,
-	monthDateRangeLabel,
-	monthRangeError,
-} from "../helpers/month-year";
+import { entriesOf, readString } from "../entries/entry-list";
+import { monthDateRangeLabel } from "../helpers/month-year";
 
 export type ExperienceEntry = {
 	id: string;
@@ -33,8 +24,6 @@ const EMPTY: ExperienceEntry = {
 	isCurrent: false,
 	description: "",
 };
-
-const END_BEFORE_START = "cvEditor.experiences.errors.endBeforeStart" as const;
 
 function readExperience(raw: unknown): ExperienceEntry {
 	if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
@@ -62,28 +51,6 @@ export function createEmptyExperience(): ExperienceEntry {
 
 export function experiencesOf(content: CvContent): ExperienceEntry[] {
 	return entriesOf(content, "experiences", readExperience);
-}
-
-export function withExperiences(
-	content: CvContent,
-	experiences: ExperienceEntry[],
-): CvContent {
-	return withContentEntries(content, "experiences", experiences, (entry) => ({
-		...entry,
-		endMonth: entry.isCurrent ? "" : entry.endMonth,
-	}));
-}
-
-export const experiencesEqual = entriesEqual<ExperienceEntry>;
-
-export function experienceDateRangeError(entry: ExperienceEntry) {
-	return monthRangeError(entry, END_BEFORE_START);
-}
-
-export function experiencesHaveValidDateRanges(
-	entries: ExperienceEntry[],
-): boolean {
-	return entriesHaveValidMonthRanges(entries);
 }
 
 export function experienceDateRangeLabel(

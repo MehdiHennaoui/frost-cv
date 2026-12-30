@@ -2,18 +2,16 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createEmptyCvContent, sectionOrderOf } from "@/entities/cv";
 import {
+	editorContentFromValues,
+	editorFormValuesOf,
+} from "../form/editor-form-values";
+import {
 	addCustomSection,
-	customSectionEqual,
 	customSectionOf,
 	customSectionsOf,
-	removeCustomSection,
-	withCustomSection,
 } from "./custom-section-fields";
 
 const ID_A = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" as ReturnType<
-	typeof crypto.randomUUID
->;
-const ID_B = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" as ReturnType<
 	typeof crypto.randomUUID
 >;
 
@@ -37,7 +35,7 @@ describe("customSectionsOf", () => {
 	});
 });
 
-describe("addCustomSection / removeCustomSection", () => {
+describe("addCustomSection", () => {
 	it("appends a section and a top-level custom:<id> order entry", () => {
 		vi.spyOn(crypto, "randomUUID").mockReturnValue(ID_A);
 		const content = createEmptyCvContent();
@@ -57,33 +55,9 @@ describe("addCustomSection / removeCustomSection", () => {
 			`custom:${ID_A}`,
 		]);
 	});
-
-	it("removes the section and its order slot without dropping others", () => {
-		vi.spyOn(crypto, "randomUUID")
-			.mockReturnValueOnce(ID_A)
-			.mockReturnValueOnce(ID_B);
-		let content = createEmptyCvContent();
-		content = addCustomSection(content).content;
-		content = addCustomSection(content).content;
-		content = {
-			...content,
-			experiences: [],
-		};
-
-		const next = removeCustomSection(content, ID_A);
-		expect(customSectionsOf(next).map((section) => section.id)).toEqual([ID_B]);
-		expect(sectionOrderOf(next)).toEqual([
-			"identity",
-			"experiences",
-			"education",
-			"languages",
-			`custom:${ID_B}`,
-		]);
-		expect(next.experiences).toEqual([]);
-	});
 });
 
-describe("withCustomSection", () => {
+describe("saving a Custom Section", () => {
 	it("patches one section without dropping siblings", () => {
 		const content = {
 			...createEmptyCvContent(),
@@ -101,11 +75,14 @@ describe("withCustomSection", () => {
 			],
 		};
 
-		const next = withCustomSection(content, {
+		const values = editorFormValuesOf({ title: "CV", locale: "en", content });
+		values.customSections[0] = {
 			id: "a",
 			title: "Skills",
 			description: "<p>Go</p>",
-		});
+		};
+
+		const next = editorContentFromValues(content, values);
 
 		expect(customSectionOf(next, "a")).toEqual({
 			id: "a",
@@ -113,20 +90,5 @@ describe("withCustomSection", () => {
 			description: "<p>Go</p>",
 		});
 		expect(customSectionOf(next, "b")?.title).toBe("B");
-	});
-
-	it("compares sections by fields", () => {
-		expect(
-			customSectionEqual(
-				{ id: "a", title: "T", description: "D" },
-				{ id: "a", title: "T", description: "D" },
-			),
-		).toBe(true);
-		expect(
-			customSectionEqual(
-				{ id: "a", title: "T", description: "D" },
-				{ id: "a", title: "T", description: "X" },
-			),
-		).toBe(false);
 	});
 });

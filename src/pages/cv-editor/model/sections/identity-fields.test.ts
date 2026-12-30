@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import {
-	identityFieldsEqual,
-	identityFieldsOf,
-	withIdentity,
-} from "./identity-fields";
+	editorContentFromValues,
+	editorFormValuesOf,
+} from "../form/editor-form-values";
+import { identityFieldsOf } from "./identity-fields";
 
 describe("identityFieldsOf", () => {
 	it("reads string fields from persisted identity", () => {
@@ -24,11 +24,17 @@ describe("identityFieldsOf", () => {
 	});
 });
 
-describe("withIdentity", () => {
+describe("saving Identity", () => {
 	it("replaces identity and keeps other content keys", () => {
-		const next = withIdentity(
-			{ identity: {}, experiences: [{ id: "1" }], sectionOrder: ["identity"] },
-			{
+		const content = {
+			identity: {},
+			experiences: [{ id: "1" }],
+			sectionOrder: ["identity"],
+		};
+
+		const next = editorContentFromValues(content, {
+			...editorFormValuesOf({ title: "CV", locale: "en", content }),
+			identity: {
 				firstName: "Ada",
 				lastName: "Lovelace",
 				jobTitle: "Analyst",
@@ -40,9 +46,9 @@ describe("withIdentity", () => {
 				website: "",
 				description: "<p>Hi</p>",
 			},
-		);
+		});
 
-		expect(next.experiences).toEqual([{ id: "1" }]);
+		expect(next.experiences).toMatchObject([{ id: "1" }]);
 		expect(next.identity).toEqual({
 			firstName: "Ada",
 			lastName: "Lovelace",
@@ -55,15 +61,5 @@ describe("withIdentity", () => {
 			website: "",
 			description: "<p>Hi</p>",
 		});
-	});
-});
-
-describe("identityFieldsEqual", () => {
-	it("compares field-by-field", () => {
-		const a = identityFieldsOf({ identity: { firstName: "Ada" } });
-		const b = identityFieldsOf({ identity: { firstName: "Ada" } });
-		const c = identityFieldsOf({ identity: { firstName: "Grace" } });
-		expect(identityFieldsEqual(a, b)).toBe(true);
-		expect(identityFieldsEqual(a, c)).toBe(false);
 	});
 });

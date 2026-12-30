@@ -1,14 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import { createEmptyCvContent } from "@/entities/cv";
+import { editorFormSchema } from "../form/editor-form-schema";
+import type { EditorFormValues } from "../form/editor-form-values";
+import {
+	editorContentFromValues,
+	editorFormValuesOf,
+} from "../form/editor-form-values";
 import {
 	createEmptyExperience,
-	experienceDateRangeError,
 	experienceDateRangeLabel,
-	experiencesEqual,
-	experiencesHaveValidDateRanges,
 	experiencesOf,
-	withExperiences,
 } from "./experience-fields";
 
 describe("experiencesOf", () => {
@@ -63,28 +65,25 @@ describe("experiencesOf", () => {
 	});
 });
 
-describe("withExperiences", () => {
+describe("saving Experiences", () => {
 	it("writes experiences without dropping other content", () => {
 		const content = createEmptyCvContent();
 		content.identity = { firstName: "Ada" };
 		const entry = createEmptyExperience();
 		entry.jobTitle = "Dev";
 
-		const next = withExperiences(content, [entry]);
+		const next = editorContentFromValues(content, {
+			...editorFormValuesOf({ title: "CV", locale: "en", content }),
+			experiences: [entry],
+		});
 
-		expect(next.identity).toEqual({ firstName: "Ada" });
+		expect(next.identity).toMatchObject({ firstName: "Ada" });
 		expect(next.experiences).toEqual([entry]);
 		expect(next.education).toEqual([]);
 	});
 });
 
-describe("experiencesEqual / dates", () => {
-	it("compares entry lists by value", () => {
-		const a = [createEmptyExperience()];
-		expect(experiencesEqual(a, [{ ...a[0] }])).toBe(true);
-		expect(experiencesEqual(a, [{ ...a[0], jobTitle: "x" }])).toBe(false);
-	});
-
+describe("experience dates", () => {
 	it("formats ranges using the CV locale and present label", () => {
 		expect(
 			experienceDateRangeLabel(
@@ -118,10 +117,24 @@ describe("experiencesEqual / dates", () => {
 			startMonth: "2021-06",
 			endMonth: "2020-01",
 		};
-		expect(experienceDateRangeError(entry)).toBe(
+		const result = validate({ experiences: [entry] });
+		expect(result.error?.issues[0]?.message).toBe(
 			"cvEditor.experiences.errors.endBeforeStart",
 		);
-		expect(experiencesHaveValidDateRanges([entry])).toBe(false);
-		expect(experienceDateRangeError({ ...entry, isCurrent: true })).toBeNull();
+		expect(result.success).toBe(false);
+		expect(
+			validate({ experiences: [{ ...entry, isCurrent: true }] }).success,
+		).toBe(true);
 	});
 });
+
+function validate(entries: Partial<EditorFormValues>) {
+	return editorFormSchema.safeParse({
+		...editorFormValuesOf({
+			title: "CV",
+			locale: "en",
+			content: createEmptyCvContent(),
+		}),
+		...entries,
+	});
+}

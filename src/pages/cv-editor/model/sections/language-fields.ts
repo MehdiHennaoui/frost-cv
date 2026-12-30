@@ -1,10 +1,5 @@
 import type { CvContent } from "@/entities/cv";
-import {
-	entriesEqual,
-	entriesOf,
-	readString,
-	withContentEntries,
-} from "../entries/entry-list";
+import { entriesOf, readString } from "../entries/entry-list";
 
 export type LanguageEntry = {
 	id: string;
@@ -41,12 +36,3 @@ export function createEmptyLanguage(): LanguageEntry {
 export function languagesOf(content: CvContent): LanguageEntry[] {
 	return entriesOf(content, "languages", readLanguage);
 }
-
-export function withLanguages(
-	content: CvContent,
-	languages: LanguageEntry[],
-): CvContent {
-	return withContentEntries(content, "languages", languages);
-}
-
-export const languageEqual = entriesEqual<LanguageEntry>;

@@ -25,24 +25,6 @@ export function moveEntryTo<T extends { id: string }>(
 	return next;
 }
 
-export function removeEntry<T extends { id: string }>(
-	list: T[],
-	id: string,
-): T[] {
-	return list.filter((entry) => entry.id !== id);
-}
-
-export function entriesEqual<T extends object>(a: T[], b: T[]): boolean {
-	if (a.length !== b.length) {
-		return false;
-	}
-	return a.every((entry, index) => {
-		const other = b[index];
-		const keys = Object.keys(entry) as Array<keyof T>;
-		return keys.every((key) => entry[key] === other[key]);
-	});
-}
-
 /** Reads a typed entry list from a CV content key. */
 export function entriesOf<T>(
 	content: CvContent,
@@ -61,10 +43,9 @@ export function withContentEntries<T>(
 	content: CvContent,
 	key: string,
 	entries: T[],
-	mapEntry: (entry: T) => T = (entry) => ({ ...entry }),
 ): CvContent {
 	return {
 		...content,
-		[key]: entries.map(mapEntry),
+		[key]: entries.map((entry) => ({ ...entry })),
 	};
 }
