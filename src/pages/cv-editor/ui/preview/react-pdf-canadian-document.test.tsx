@@ -5,6 +5,9 @@ import { describe, expect, it } from "vitest";
 import { type Cv, createEmptyCvContent } from "@/entities/cv";
 import { renderPdf } from "./test-rendered-pdf";
 
+/** US Letter, 8.5 x 11 in, in PDF points (72 per inch). */
+const LETTER_MEDIA_BOX = /\/MediaBox\s*\[\s*0\s+0\s+612(\.0)?\s+792(\.0)?\s*\]/;
+
 function sampleCv(overrides: Partial<Cv> = {}): Cv {
 	return {
 		id: "cv-1",
@@ -26,9 +29,7 @@ describe("ReactPdfCanadianDocument", () => {
 
 		const blob = await document.toBlob();
 		const bytes = Buffer.from(await blob.arrayBuffer()).toString("latin1");
-		expect(bytes).toMatch(
-			/\/MediaBox\s*\[\s*0\s+0\s+612(\.0)?\s+792(\.0)?\s*\]/,
-		);
+		expect(bytes).toMatch(LETTER_MEDIA_BOX);
 	});
 
 	it("renders experiences with Present and TipTap body text", () => {
