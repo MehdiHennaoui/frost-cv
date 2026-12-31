@@ -5,18 +5,11 @@ import {
 	sectionOrderOf,
 } from "@/entities/cv";
 import { entryScanLabel } from "../entries/entry-scan-label";
+import { languagesGoToTargets } from "../languages/languages-go-to-targets";
 import { customSectionOf } from "../sections/custom-section-fields";
 import { educationOf } from "../sections/education-fields";
 import { experiencesOf } from "../sections/experience-fields";
-import { languagesOf } from "../sections/language-fields";
-
-export type GoToTarget = {
-	id: string;
-	label: string;
-	kind: "section" | "entry";
-	groupId: string;
-	groupLabel: string;
-};
+import type { GoToTarget } from "./go-to-target";
 
 export type GoToSectionLabels = {
 	cvSettings: string;
@@ -115,23 +108,7 @@ export function buildGoToTargets(
 		}
 
 		if (key === "languages") {
-			const groupLabel = labels.languages;
-			targets.push({
-				id: "languages",
-				label: groupLabel,
-				kind: "section",
-				groupId: "languages",
-				groupLabel,
-			});
-			languagesOf(content).forEach((entry, index) => {
-				targets.push({
-					id: entry.id,
-					label: entryScanLabel(index + 1, [entry.language], groupLabel),
-					kind: "entry",
-					groupId: "languages",
-					groupLabel,
-				});
-			});
+			targets.push(...languagesGoToTargets(content, labels.languages));
 			continue;
 		}
 

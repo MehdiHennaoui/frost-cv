@@ -25,10 +25,8 @@ import {
 	CommandSeparator,
 } from "@/shared/ui/command";
 import { splitEntryScanLabel } from "../../model/entries/entry-scan-label";
-import {
-	buildGoToTargets,
-	type GoToTarget,
-} from "../../model/nav/go-to-targets";
+import type { GoToTarget } from "../../model/nav/go-to-target";
+import { buildGoToTargets } from "../../model/nav/go-to-targets";
 import { setLocationHash } from "../../model/nav/use-location-hash";
 
 type GoToCommandProps = {

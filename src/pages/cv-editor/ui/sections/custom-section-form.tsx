@@ -5,13 +5,13 @@ import { customSectionKey } from "@/entities/cv";
 import { useAppTranslation } from "@/shared/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { FieldGroup } from "@/shared/ui/field";
+import { removeEditorEntry } from "../../model/entries/remove-editor-entry";
 import {
 	useEditorForm,
 	useEditorValues,
 } from "../../model/form/editor-form-context";
 import { EditorBoundField } from "../editors/editor-bound-field";
 import { useEntryDeleteConfirm } from "../entries/entry-delete-confirm-context";
-import { removeEditorEntry } from "../entries/remove-editor-entry";
 import { IconTooltipButton } from "../shell/icon-tooltip-button";
 
 type CustomSectionFormProps = {

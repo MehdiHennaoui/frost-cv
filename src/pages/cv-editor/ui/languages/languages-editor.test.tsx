@@ -16,14 +16,14 @@ import {
 	EditorFormProvider,
 } from "../../model/form/editor-form-context";
 import { EntryDeleteConfirmProvider } from "../entries/entry-delete-confirm-context";
-import { LanguagesSectionForm } from "./languages-section-form";
+import { LanguagesEditor } from "./languages-editor";
 
 function renderLanguages(cv: Cv, onPersisted = vi.fn()) {
 	return render(
 		<EditorFormProvider cv={cv} onPersisted={onPersisted}>
 			<EntryDeleteConfirmProvider>
 				<EditorForm>
-					<LanguagesSectionForm />
+					<LanguagesEditor />
 				</EditorForm>
 			</EntryDeleteConfirmProvider>
 		</EditorFormProvider>,
@@ -72,7 +72,7 @@ function expandFirstEntry() {
 	);
 }
 
-describe("LanguagesSectionForm", () => {
+describe("LanguagesEditor", () => {
 	it("debounces language persistence by 1s", async () => {
 		const cv = sampleCv();
 		const onPersisted = vi.fn();

@@ -10,7 +10,7 @@ import {
 	waitFor,
 	within,
 } from "@testing-library/react";
-import { isValidElement, type ReactNode, useEffect } from "react";
+import { useEffect } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { type Cv, createEmptyCvContent, getCv, putCv } from "@/entities/cv";
@@ -19,27 +19,12 @@ import {
 	useSidebarPortalHost,
 } from "@/shared/lib/sidebar-portal";
 import { CvEditorPage } from "../cv-editor-page";
-import { ReactPdfCanadianDocument } from "../preview/react-pdf-canadian-document";
-
-function textsOf(node: ReactNode): string[] {
-	if (typeof node === "string") {
-		return [node];
-	}
-	if (Array.isArray(node)) {
-		return node.flatMap(textsOf);
-	}
-	if (!isValidElement<{ children?: ReactNode }>(node)) {
-		return [];
-	}
-	return textsOf(node.props.children);
-}
+import { renderPdf } from "../preview/rendered-pdf.test-helper";
 
 // PDFViewer cannot run in jsdom: list the texts of the document it would get.
 vi.mock("../preview/react-pdf-preview", () => ({
 	ReactPdfPreview: ({ cv }: { cv: Cv }) => (
-		<output aria-label="preview">
-			{textsOf(ReactPdfCanadianDocument({ cv })).join("\n")}
-		</output>
+		<output aria-label="preview">{renderPdf(cv).texts().join("\n")}</output>
 	),
 }));
 

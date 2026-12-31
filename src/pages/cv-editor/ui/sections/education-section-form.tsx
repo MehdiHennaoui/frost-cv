@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { FieldGroup } from "@/shared/ui/field";
 import { appendEntry } from "../../model/entries/append-entry";
 import { entryScanLabel } from "../../model/entries/entry-scan-label";
+import { removeEditorEntry } from "../../model/entries/remove-editor-entry";
 import { useEntryCollapse } from "../../model/entries/use-entry-collapse";
 import { useExpandEntryForHash } from "../../model/entries/use-expand-entry-for-hash";
 import {
@@ -25,7 +26,6 @@ import { EditorBoundField } from "../editors/editor-bound-field";
 import { CollapsibleEntryChrome } from "../entries/collapsible-entry-chrome";
 import { useEntryDeleteConfirm } from "../entries/entry-delete-confirm-context";
 import { PositionMenu } from "../entries/position-menu";
-import { removeEditorEntry } from "../entries/remove-editor-entry";
 import { ReorderList } from "../entries/reorder-list";
 import { IconTooltipButton } from "../shell/icon-tooltip-button";
 

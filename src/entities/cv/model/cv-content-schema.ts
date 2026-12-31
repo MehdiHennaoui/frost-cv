@@ -46,6 +46,8 @@ const languageSchema = z.object({
 	level: z.string(),
 });
 
+export type LanguageEntry = z.infer<typeof languageSchema>;
+
 const customSectionSchema = z.object({
 	id: z.string().min(1),
 	title: z.string(),
