@@ -19,7 +19,7 @@ import {
 	useSidebarPortalHost,
 } from "@/shared/lib/sidebar-portal";
 import { CvEditorPage } from "../cv-editor-page";
-import { renderPdf } from "../preview/test-rendered-pdf";
+import { renderPdf } from "../preview/rendered-pdf.test-helper";
 
 // PDFViewer cannot run in jsdom: list the texts of the document it would get.
 vi.mock("../preview/react-pdf-preview", () => ({
