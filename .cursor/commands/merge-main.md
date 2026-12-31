@@ -1,8 +1,8 @@
 ---
-description: Merge this branch into main, then delete it locally and on the remote
+description: Squash this branch into one commit on main, then delete it locally and on the remote
 ---
 
-Merge the current feature branch into `main`, push `main`, then delete that feature branch locally and on `origin`.
+Squash the current feature branch into one commit on `main`, push `main`, then delete that feature branch locally and on `origin`.
 
 ## Before you start
 
@@ -14,31 +14,37 @@ Merge the current feature branch into `main`, push `main`, then delete that feat
    - Only ask the user what to do if something looks unsafe to commit (secrets, unrelated junk, or an ambiguous mix of work). Do **not** stop just because the tree is dirty with ordinary leftover feature work.
 4. After that commit (or if the tree was already clean), continue. Do not stash as the default path.
 
-Do not force-push. Do not delete `main` / `master`. Do not use `git branch -D` unless a normal `-d` fails because the branch was already fully merged and you verified that.
+Do not force-push. Do not delete `main` / `master`. Use `git branch -D` only after the check in "Delete the feature branch".
 
-## Merge
+## Squash and merge
 
-Prefer an open PR when one exists:
+The whole branch lands on `main` as **one commit**.
 
-1. `gh pr view --json number,state,mergeable,url` for the current branch.
-2. If there is an open mergeable PR: `gh pr merge --merge` (or `--squash` only if the user asked for squash). Wait until it completes.
-3. `git fetch origin` and `git checkout main` then `git pull`.
+1. Bring the branch up to date: `git fetch origin`. If `git log HEAD..origin/main --oneline` lists commits, run `git merge origin/main`. On conflicts, stop and ask the user.
+2. Push the branch (`git push -u origin HEAD`), so the remote matches what you squash.
+3. Read `git log origin/main..HEAD` and write one message for the whole branch: a Conventional Commits subject that describes the result, then a short body with the main changes. Do not paste the list of commits. Keep the `Co-Authored-By` lines, without duplicates.
 
-If there is **no** PR:
+If the branch has an open PR (`gh pr view --json number,state,mergeable,url`):
 
-1. `git fetch origin`
-2. `git checkout main` and `git pull`
-3. `git merge <feature-branch>`
-4. `git push origin main`
+1. If it is not mergeable, stop and say why.
+2. Run `gh pr merge --squash --subject "<subject> (#<number>)" --body "<body>"`. Check that the PR state is `MERGED`.
+3. Run `git checkout main`, then `git pull --ff-only`.
+
+If there is no PR:
+
+1. Run `git checkout main`, then `git pull --ff-only`.
+2. Run `git merge --squash <feature-branch>`, then `git commit` with the message. Run hooks, never `--no-verify`.
+3. Run `git push origin main`.
 
 ## Delete the feature branch
 
-After `main` has the merge and is pushed:
+After `main` has the squashed commit and is pushed:
 
-1. `git branch -d <feature-branch>` (local)
-2. `git push origin --delete <feature-branch>` (remote), if the remote branch still exists
-3. `git fetch --prune`
-4. Stay on `main` and show `git status -sb` plus a one-line confirmation of what was merged and deleted.
+1. Run `git diff --stat main <feature-branch>`. It must be empty: this proves that `main` has all the work. If it is not, stop, delete nothing and show the difference.
+2. Run `git branch -D <feature-branch>`. `-d` can refuse here, because a squash does not keep the branch commits.
+3. `git push origin --delete <feature-branch>` (remote), if the remote branch still exists
+4. `git fetch --prune`
+5. Stay on `main` and show `git status -sb` plus a one-line confirmation of what was merged and deleted.
 
 ## Do not
 
