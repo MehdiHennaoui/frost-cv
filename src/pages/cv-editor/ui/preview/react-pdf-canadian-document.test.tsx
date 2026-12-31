@@ -1,11 +1,9 @@
 /** @vitest-environment jsdom */
 
-import { Page, pdf } from "@react-pdf/renderer";
-import { isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
 import { type Cv, createEmptyCvContent } from "@/entities/cv";
-import { ReactPdfCanadianDocument } from "./react-pdf-canadian-document";
+import { renderPdf } from "./test-rendered-pdf";
 
 function sampleCv(overrides: Partial<Cv> = {}): Cv {
 	return {
@@ -19,66 +17,14 @@ function sampleCv(overrides: Partial<Cv> = {}): Cv {
 	};
 }
 
-function documentOf(cv: Cv) {
-	return ReactPdfCanadianDocument({ cv });
-}
-
-function reactPdfTexts(node: ReactNode): string[] {
-	if (node == null || typeof node === "boolean") {
-		return [];
-	}
-	if (typeof node === "string" || typeof node === "number") {
-		return [String(node)];
-	}
-	if (Array.isArray(node)) {
-		return node.flatMap(reactPdfTexts);
-	}
-	if (!isValidElement(node)) {
-		return [];
-	}
-	return reactPdfTexts(
-		(node as ReactElement<{ children?: ReactNode }>).props.children,
-	);
-}
-
-function reactPdfPageSizes(node: ReactNode): Array<string | number[]> {
-	const sizes: Array<string | number[]> = [];
-	const walk = (current: ReactNode) => {
-		if (current == null || typeof current === "boolean") {
-			return;
-		}
-		if (Array.isArray(current)) {
-			for (const child of current) {
-				walk(child);
-			}
-			return;
-		}
-		if (!isValidElement(current)) {
-			return;
-		}
-		const el = current as ReactElement<{
-			size?: string | number[];
-			children?: ReactNode;
-		}>;
-		if (el.type === Page && el.props.size != null) {
-			sizes.push(el.props.size);
-		}
-		walk(el.props.children);
-	};
-	walk(node);
-	return sizes;
-}
-
 describe("ReactPdfCanadianDocument", () => {
 	it("uses Letter page and draws no page-number chrome into content", async () => {
-		const tree = documentOf(sampleCv());
-		expect(reactPdfPageSizes(tree)).toEqual(["LETTER"]);
-
-		const joined = reactPdfTexts(tree).join("\n");
+		const document = renderPdf(sampleCv());
+		const joined = document.texts().join("\n");
 		expect(joined).not.toMatch(/\bpage\s+\d+\b/i);
 		expect(joined).not.toMatch(/\d+\s*\/\s*\d+/);
 
-		const blob = await pdf(tree).toBlob();
+		const blob = await document.toBlob();
 		const bytes = Buffer.from(await blob.arrayBuffer()).toString("latin1");
 		expect(bytes).toMatch(
 			/\/MediaBox\s*\[\s*0\s+0\s+612(\.0)?\s+792(\.0)?\s*\]/,
@@ -86,7 +32,7 @@ describe("ReactPdfCanadianDocument", () => {
 	});
 
 	it("renders experiences with Present and TipTap body text", () => {
-		const tree = documentOf(
+		const document = renderPdf(
 			sampleCv({
 				content: {
 					...createEmptyCvContent(),
@@ -112,7 +58,7 @@ describe("ReactPdfCanadianDocument", () => {
 			}),
 		);
 
-		const texts = reactPdfTexts(tree);
+		const texts = document.texts();
 		expect(texts).toContain("Ada Lovelace");
 		expect(texts).toContain("Analyst");
 		expect(texts).toContain("engines");
@@ -123,7 +69,7 @@ describe("ReactPdfCanadianDocument", () => {
 	});
 
 	it("uses CV locale labels (Présent / French section titles)", () => {
-		const tree = documentOf(
+		const document = renderPdf(
 			sampleCv({
 				locale: "fr",
 				content: {
@@ -144,7 +90,7 @@ describe("ReactPdfCanadianDocument", () => {
 			}),
 		);
 
-		const texts = reactPdfTexts(tree);
+		const texts = document.texts();
 		expect(texts).toContain("De janv. 2020 à Présent");
 		expect(texts).toContain("Expériences");
 		expect(texts).toContain("Formation");
@@ -167,10 +113,10 @@ describe("ReactPdfCanadianDocument", () => {
 				},
 			],
 		};
-		const instance = pdf(documentOf(sampleCv({ content })));
-		instance.updateContainer(documentOf(sampleCv({ content, locale: "fr" })));
+		const instance = renderPdf(sampleCv({ content }));
+		instance.update(sampleCv({ content, locale: "fr", updatedAt: 2 }));
 
-		const texts = pdfNodeTexts(instance.container.document);
+		const texts = instance.texts();
 		expect(texts).toContain("Expériences");
 		expect(texts).toContain("De janv. 2020 à Présent");
 		expect(texts).not.toContain("Experiences");
@@ -179,7 +125,7 @@ describe("ReactPdfCanadianDocument", () => {
 	});
 
 	it("follows saved section order including custom sections", () => {
-		const tree = documentOf(
+		const document = renderPdf(
 			sampleCv({
 				content: {
 					...createEmptyCvContent(),
@@ -201,7 +147,7 @@ describe("ReactPdfCanadianDocument", () => {
 			}),
 		);
 
-		const texts = reactPdfTexts(tree);
+		const texts = document.texts();
 		const education = texts.indexOf("Education");
 		const languages = texts.indexOf("Languages");
 		const experiences = texts.indexOf("Experiences");
@@ -217,22 +163,25 @@ describe("ReactPdfCanadianDocument", () => {
 	it("keeps section order after an in-place preview update", () => {
 		const initial = sampleCv();
 		const reordered = sampleCv({
+			updatedAt: 2,
 			content: {
 				...createEmptyCvContent(),
 				sectionOrder: ["identity", "languages", "experiences", "education"],
 			},
 		});
-		const instance = pdf(documentOf(initial));
-		instance.updateContainer(documentOf(reordered));
+		const instance = renderPdf(initial);
+		instance.update(reordered);
 
-		const titles = pdfNodeTexts(instance.container.document).filter((text) =>
-			["Experiences", "Education", "Languages"].includes(text),
-		);
+		const titles = instance
+			.texts()
+			.filter((text) =>
+				["Experiences", "Education", "Languages"].includes(text),
+			);
 		expect(titles).toEqual(["Languages", "Experiences", "Education"]);
 	});
 
 	it("names the PDF metadata after the CV title, including after a title-only update", async () => {
-		const instance = pdf(documentOf(sampleCv({ title: "CV Québec 2026" })));
+		const instance = renderPdf(sampleCv({ title: "CV Québec 2026" }));
 		const metadataTitle = async () => {
 			const source = Buffer.from(
 				await (await instance.toBlob()).arrayBuffer(),
@@ -243,7 +192,7 @@ describe("ReactPdfCanadianDocument", () => {
 
 		expect(await metadataTitle()).toBe("cv-quebec-2026");
 
-		instance.updateContainer(documentOf(sampleCv({ title: "Backend CV" })));
+		instance.update(sampleCv({ title: "Backend CV", updatedAt: 2 }));
 
 		expect(await metadataTitle()).toBe("backend-cv");
 	});
@@ -276,30 +225,12 @@ describe("ReactPdfCanadianDocument", () => {
 			...content,
 			experiences: [experiences[1], experiences[0]],
 		};
-		const instance = pdf(documentOf(sampleCv({ content })));
-		instance.updateContainer(documentOf(sampleCv({ content: swapped })));
+		const instance = renderPdf(sampleCv({ content }));
+		instance.update(sampleCv({ content: swapped, updatedAt: 2 }));
 
-		const titles = pdfNodeTexts(instance.container.document).filter(
-			(text) => text === "First" || text === "Second",
-		);
+		const titles = instance
+			.texts()
+			.filter((text) => text === "First" || text === "Second");
 		expect(titles).toEqual(["Second", "First"]);
 	});
 });
-
-function pdfNodeTexts(node: {
-	value?: string;
-	children?: Array<{ value?: string; children?: unknown[] }>;
-}): string[] {
-	if (!node) {
-		return [];
-	}
-	if (typeof node.value === "string") {
-		return [node.value];
-	}
-	if (!Array.isArray(node.children)) {
-		return [];
-	}
-	return node.children.flatMap((child) =>
-		pdfNodeTexts(child as { value?: string; children?: never[] }),
-	);
-}

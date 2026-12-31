@@ -15,13 +15,12 @@ const styles = StyleSheet.create({
 	},
 });
 
-/** Plain function (not a component) so react-pdf / tests see View/Text in the tree. */
-export function languagesPreview(cv: Cv) {
+export function LanguagesPreview({ cv }: { cv: Cv }) {
 	const cvT = i18n.getFixedT(cv.locale);
 	const entries = languagesOf(cv.content);
 
 	return (
-		<View key="languages" style={previewStyles.section}>
+		<View style={previewStyles.section}>
 			<Text style={previewStyles.sectionTitle}>
 				{cvT("cvEditor.section.languages")}
 			</Text>

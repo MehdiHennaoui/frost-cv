@@ -9,7 +9,6 @@ import {
 	sectionOrderOf,
 } from "@/entities/cv";
 import { i18n } from "@/shared/i18n";
-import { languagesOf } from "../../model/languages/language-fields";
 import { customSectionOf } from "../../model/sections/custom-section-fields";
 import {
 	educationDateRangeLabel,
@@ -20,7 +19,7 @@ import {
 	experiencesOf,
 } from "../../model/sections/experience-fields";
 import { identityFieldsOf } from "../../model/sections/identity-fields";
-import { languagesPreview } from "../languages/languages-preview";
+import { LanguagesPreview } from "../languages/languages-preview";
 import { previewStyles as styles } from "./preview-styles";
 import { tipTapHtmlToReactPdf } from "./tiptap-html-to-react-pdf";
 
@@ -30,30 +29,6 @@ const flowText = { orphans: 1, widows: 1 } as const;
 type ReactPdfCanadianDocumentProps = {
 	cv: Cv;
 };
-
-/** Plain function (not a component) so react-pdf / tests see View/Text in the tree. */
-function entryHeadingRow(title: string, range: string, subtitle = "") {
-	return (
-		<View style={styles.entryRow} wrap={false}>
-			<View style={styles.entryTitleWrap}>
-				<Text style={styles.entryTitle} {...flowText}>
-					{title}
-					{subtitle ? (
-						<>
-							{" "}
-							<Text style={styles.entrySubtitle}>{subtitle}</Text>
-						</>
-					) : null}
-				</Text>
-			</View>
-			{range ? (
-				<Text style={styles.muted} {...flowText}>
-					{range}
-				</Text>
-			) : null}
-		</View>
-	);
-}
 
 export function ReactPdfCanadianDocument({
 	cv,
@@ -67,15 +42,6 @@ export function ReactPdfCanadianDocument({
 		.filter(Boolean)
 		.join(" ");
 	const order = sectionOrderOf(cv.content);
-	// react-pdf's update keeps a moved child in its old slot. A new key rebuilds the tree.
-	const documentKey = [
-		order.join(","),
-		experiences.map((entry) => entry.id).join(","),
-		education.map((entry) => entry.id).join(","),
-		languagesOf(cv.content)
-			.map((entry) => entry.id)
-			.join(","),
-	].join("|");
 	const contacts = [
 		identity.email,
 		identity.phone,
@@ -88,7 +54,8 @@ export function ReactPdfCanadianDocument({
 
 	return (
 		<Document
-			key={documentKey}
+			// react-pdf duplicates moved nodes when it updates in place, so rebuild on every save.
+			key={cv.updatedAt}
 			title={cvDownloadStem(cv)}
 			author={fullName || undefined}
 		>
@@ -135,7 +102,11 @@ export function ReactPdfCanadianDocument({
 												.join(", ");
 											return (
 												<Fragment key={entry.id}>
-													{entryHeadingRow(title, range, subtitle)}
+													<EntryHeading
+														title={title}
+														range={range}
+														subtitle={subtitle}
+													/>
 													{tipTapHtmlToReactPdf(entry.description)}
 													<View style={styles.entryGap} break />
 												</Fragment>
@@ -166,7 +137,11 @@ export function ReactPdfCanadianDocument({
 												.join(", ");
 											return (
 												<Fragment key={entry.id}>
-													{entryHeadingRow(title, range, subtitle)}
+													<EntryHeading
+														title={title}
+														range={range}
+														subtitle={subtitle}
+													/>
 													<View style={styles.entryGap} />
 												</Fragment>
 											);
@@ -177,7 +152,7 @@ export function ReactPdfCanadianDocument({
 						}
 
 						if (key === "languages") {
-							return languagesPreview(cv);
+							return <LanguagesPreview key={key} cv={cv} />;
 						}
 
 						if (isCustomSectionKey(key)) {
@@ -207,5 +182,36 @@ export function ReactPdfCanadianDocument({
 					})}
 			</Page>
 		</Document>
+	);
+}
+
+function EntryHeading({
+	title,
+	range,
+	subtitle,
+}: {
+	title: string;
+	range: string;
+	subtitle: string;
+}) {
+	return (
+		<View style={styles.entryRow} wrap={false}>
+			<View style={styles.entryTitleWrap}>
+				<Text style={styles.entryTitle} {...flowText}>
+					{title}
+					{subtitle ? (
+						<>
+							{" "}
+							<Text style={styles.entrySubtitle}>{subtitle}</Text>
+						</>
+					) : null}
+				</Text>
+			</View>
+			{range ? (
+				<Text style={styles.muted} {...flowText}>
+					{range}
+				</Text>
+			) : null}
+		</View>
 	);
 }
