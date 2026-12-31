@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human
+**Status:** resolved
 
 - [x] Languages has one concern folder with the same name in both editor segments
 - [x] The Language entry type is inferred from the CV content schema and exported by the CV entity
@@ -16,4 +16,4 @@
 - [x] Pure moves are in their own commit
 - [x] The editor behaves as before: labels, DOM ids, focus after add, expand on hash, autosave and validation
 - [x] Existing assertions are unchanged, and lint, typecheck and tests pass
-- [ ] The user has approved this pattern in review before it is applied to other Sections
+- [x] The user has approved this pattern in review before it is applied to other Sections
