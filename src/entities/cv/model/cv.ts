@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { APP_LOCALES, type AppLocale } from "@/shared/i18n";
+import { EMPTY_IDENTITY } from "./identity-schema";
 
 export type CvContent = Record<string, unknown>;
 
@@ -39,18 +40,7 @@ export type CreateCvInput = z.infer<typeof createCvInputSchema>;
 
 export function createEmptyCvContent(): CvContent {
 	return {
-		identity: {
-			firstName: "",
-			lastName: "",
-			jobTitle: "",
-			email: "",
-			phone: "",
-			postalCode: "",
-			linkedin: "",
-			github: "",
-			website: "",
-			description: "",
-		},
+		identity: { ...EMPTY_IDENTITY },
 		experiences: [],
 		education: [],
 		languages: [],

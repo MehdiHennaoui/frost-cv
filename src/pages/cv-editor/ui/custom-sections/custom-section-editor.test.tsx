@@ -15,14 +15,14 @@ import {
 	EditorFormProvider,
 } from "../../model/form/editor-form-context";
 import { EntryDeleteConfirmProvider } from "../entries/entry-delete-confirm-context";
-import { CustomSectionForm } from "./custom-section-form";
+import { CustomSectionEditor } from "./custom-section-editor";
 
 function renderCustom(cv: Cv, onPersisted = vi.fn()) {
 	return render(
 		<EditorFormProvider cv={cv} onPersisted={onPersisted}>
 			<EntryDeleteConfirmProvider>
 				<EditorForm>
-					<CustomSectionForm sectionId="c1" />
+					<CustomSectionEditor sectionId="c1" />
 				</EditorForm>
 			</EntryDeleteConfirmProvider>
 		</EditorFormProvider>,
@@ -94,7 +94,7 @@ function sampleCv(): Cv {
 	};
 }
 
-describe("CustomSectionForm", () => {
+describe("CustomSectionEditor", () => {
 	it("debounces custom section persistence by 1s", async () => {
 		const cv = sampleCv();
 		const onPersisted = vi.fn();

@@ -181,6 +181,33 @@ describe("ReactPdfCanadianDocument", () => {
 		expect(titles).toEqual(["Languages", "Experiences", "Education"]);
 	});
 
+	it("updates Identity and a Custom Section in an already rendered preview", () => {
+		const contentWith = (firstName: string, title: string, body: string) => {
+			const empty = createEmptyCvContent();
+			return {
+				...empty,
+				identity: { firstName },
+				customSections: [{ id: "c1", title, description: `<p>${body}</p>` }],
+				sectionOrder: ["identity", "custom:c1"],
+			};
+		};
+		const instance = renderPdf(
+			sampleCv({ content: contentWith("Ada", "Skills", "Rust") }),
+		);
+		instance.update(
+			sampleCv({
+				content: contentWith("Grace", "Awards", "COBOL"),
+				updatedAt: 2,
+			}),
+		);
+
+		const texts = instance.texts();
+		expect(texts).toEqual(expect.arrayContaining(["Grace", "Awards", "COBOL"]));
+		expect(texts).not.toContain("Ada");
+		expect(texts).not.toContain("Skills");
+		expect(texts).not.toContain("Rust");
+	});
+
 	it("names the PDF metadata after the CV title, including after a title-only update", async () => {
 		const instance = renderPdf(sampleCv({ title: "CV Québec 2026" }));
 		const metadataTitle = async () => {

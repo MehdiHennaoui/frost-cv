@@ -15,14 +15,14 @@ import {
 	EditorFormProvider,
 } from "../../model/form/editor-form-context";
 import { EntryDeleteConfirmProvider } from "../entries/entry-delete-confirm-context";
-import { IdentityHeaderForm } from "./identity-header-form";
+import { IdentityEditor } from "./identity-editor";
 
 function renderIdentity(cv: Cv, onPersisted = vi.fn()) {
 	return render(
 		<EditorFormProvider cv={cv} onPersisted={onPersisted}>
 			<EntryDeleteConfirmProvider>
 				<EditorForm>
-					<IdentityHeaderForm />
+					<IdentityEditor />
 				</EditorForm>
 			</EntryDeleteConfirmProvider>
 		</EditorFormProvider>,
@@ -78,7 +78,7 @@ function sampleCv(): Cv {
 	};
 }
 
-describe("IdentityHeaderForm", () => {
+describe("IdentityEditor", () => {
 	it("debounces identity persistence by 1s", async () => {
 		const cv = sampleCv();
 		const onPersisted = vi.fn();

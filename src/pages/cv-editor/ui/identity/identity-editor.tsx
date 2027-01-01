@@ -17,7 +17,7 @@ const TEXT_FIELDS = [
 	"website",
 ] as const;
 
-export function IdentityHeaderForm() {
+export function IdentityEditor() {
 	const { t } = useAppTranslation();
 
 	return (

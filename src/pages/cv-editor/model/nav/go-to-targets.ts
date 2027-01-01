@@ -4,10 +4,11 @@ import {
 	isCustomSectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
+import { customSectionGoToTargets } from "../custom-sections/custom-section-go-to-targets";
 import { educationGoToTargets } from "../education/education-go-to-targets";
 import { experiencesGoToTargets } from "../experiences/experiences-go-to-targets";
+import { identityGoToTargets } from "../identity/identity-go-to-targets";
 import { languagesGoToTargets } from "../languages/languages-go-to-targets";
-import { customSectionOf } from "../sections/custom-section-fields";
 import type { GoToTarget } from "./go-to-target";
 
 export type GoToSectionLabels = {
@@ -45,14 +46,7 @@ export function buildGoToTargets(
 
 	for (const key of sectionOrderOf(content)) {
 		if (key === "identity") {
-			const label = labels.identity;
-			targets.push({
-				id: "identity",
-				label,
-				kind: "section",
-				groupId: "identity",
-				groupLabel: label,
-			});
+			targets.push(...identityGoToTargets(labels.identity));
 			continue;
 		}
 
@@ -72,16 +66,13 @@ export function buildGoToTargets(
 		}
 
 		if (isCustomSectionKey(key)) {
-			const id = customSectionIdFromKey(key);
-			const section = customSectionOf(content, id);
-			const groupLabel = section?.title.trim() || labels.untitledCustom;
-			targets.push({
-				id,
-				label: groupLabel,
-				kind: "section",
-				groupId: id,
-				groupLabel,
-			});
+			targets.push(
+				...customSectionGoToTargets(
+					content,
+					customSectionIdFromKey(key),
+					labels.untitledCustom,
+				),
+			);
 		}
 	}
 

@@ -1,47 +1,21 @@
 import {
+	type CustomSection,
 	type CvContent,
 	customSectionKey,
+	cvContentSchema,
 	sectionOrderOf,
 } from "@/entities/cv";
 import {
+	emptyEntryOf,
 	entriesOf,
-	readString,
+	readEntry,
 	withContentEntries,
 } from "../entries/entry-list";
 
-export type CustomSection = {
-	id: string;
-	title: string;
-	description: string;
-};
-
-const EMPTY: CustomSection = {
-	id: "",
-	title: "",
-	description: "",
-};
-
-function readCustomSection(raw: unknown): CustomSection {
-	if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-		return { ...EMPTY };
-	}
-	const entry = raw as Record<string, unknown>;
-	return {
-		id: readString(entry.id),
-		title: readString(entry.title),
-		description: readString(entry.description),
-	};
-}
-
-export function createEmptyCustomSection(): CustomSection {
-	return {
-		...EMPTY,
-		id: crypto.randomUUID(),
-	};
-}
+const EMPTY = emptyEntryOf(cvContentSchema.shape.customSections.element);
 
 export function customSectionsOf(content: CvContent): CustomSection[] {
-	return entriesOf(content, "customSections", readCustomSection);
+	return entriesOf(content, "customSections", (raw) => readEntry(raw, EMPTY));
 }
 
 export function customSectionOf(
@@ -51,11 +25,19 @@ export function customSectionOf(
 	return customSectionsOf(content).find((section) => section.id === id);
 }
 
+/** The title to show, which falls back to a placeholder while it is blank. */
+export function customSectionTitle(
+	section: CustomSection | undefined,
+	untitledName: string,
+): string {
+	return section?.title.trim() || untitledName;
+}
+
 export function addCustomSection(content: CvContent): {
 	content: CvContent;
 	section: CustomSection;
 } {
-	const section = createEmptyCustomSection();
+	const section = { ...EMPTY, id: crypto.randomUUID() };
 	const customSections = [...customSectionsOf(content), section];
 	const sectionOrder = [
 		...sectionOrderOf(content),

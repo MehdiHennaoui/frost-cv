@@ -4,12 +4,12 @@ import {
 	editorContentFromValues,
 	editorFormValuesOf,
 } from "../form/editor-form-values";
-import { identityFieldsOf } from "./identity-fields";
+import { identityOf } from "./identity-fields";
 
-describe("identityFieldsOf", () => {
+describe("identityOf", () => {
 	it("reads string fields from persisted identity", () => {
 		expect(
-			identityFieldsOf({
+			identityOf({
 				identity: { firstName: "Ada", lastName: "Lovelace", jobTitle: 1 },
 			}),
 		).toMatchObject({
@@ -20,7 +20,7 @@ describe("identityFieldsOf", () => {
 	});
 
 	it("returns empty fields when identity is missing", () => {
-		expect(identityFieldsOf({}).firstName).toBe("");
+		expect(identityOf({}).firstName).toBe("");
 	});
 });
 

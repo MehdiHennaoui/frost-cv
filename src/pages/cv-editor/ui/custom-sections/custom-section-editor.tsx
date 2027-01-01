@@ -5,6 +5,7 @@ import { customSectionKey } from "@/entities/cv";
 import { useAppTranslation } from "@/shared/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { FieldGroup } from "@/shared/ui/field";
+import { customSectionTitle } from "../../model/custom-sections/custom-section-fields";
 import { removeEditorEntry } from "../../model/entries/remove-editor-entry";
 import {
 	useEditorForm,
@@ -14,22 +15,22 @@ import { EditorBoundField } from "../editors/editor-bound-field";
 import { useEntryDeleteConfirm } from "../entries/entry-delete-confirm-context";
 import { IconTooltipButton } from "../shell/icon-tooltip-button";
 
-type CustomSectionFormProps = {
+type CustomSectionEditorProps = {
 	sectionId: string;
 	reorder?: ReactNode;
 };
 
-export function CustomSectionForm({
+export function CustomSectionEditor({
 	sectionId,
 	reorder,
-}: CustomSectionFormProps) {
+}: CustomSectionEditorProps) {
 	const { t } = useAppTranslation();
 	const form = useEditorForm();
 	const { requestEntryDelete } = useEntryDeleteConfirm();
 	const sections = useEditorValues().customSections;
 	const index = sections.findIndex((section) => section.id === sectionId);
 	const section = index >= 0 ? sections[index] : undefined;
-	const heading = section?.title.trim() || t("cvEditor.customs.untitled");
+	const heading = customSectionTitle(section, t("cvEditor.customs.untitled"));
 
 	if (!section) {
 		return null;

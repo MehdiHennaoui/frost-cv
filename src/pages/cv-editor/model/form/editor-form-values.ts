@@ -1,4 +1,5 @@
 import {
+	type CustomSection,
 	type Cv,
 	type CvContent,
 	type CvLocale,
@@ -7,23 +8,22 @@ import {
 	DEFAULT_SECTION_ORDER,
 	type EducationEntry,
 	type ExperienceEntry,
+	type Identity,
 	isCustomSectionKey,
 	type LanguageEntry,
 	type SectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
+import { customSectionsOf } from "../custom-sections/custom-section-fields";
 import { educationOf } from "../education/education-fields";
 import { experiencesOf } from "../experiences/experience-fields";
+import { identityOf } from "../identity/identity-fields";
 import { languagesOf } from "../languages/language-fields";
-import type { CustomSection } from "../sections/custom-section-fields";
-import { customSectionsOf } from "../sections/custom-section-fields";
-import type { IdentityFields } from "../sections/identity-fields";
-import { identityFieldsOf } from "../sections/identity-fields";
 
 export type EditorFormValues = {
 	title: string;
 	locale: CvLocale;
-	identity: IdentityFields;
+	identity: Identity;
 	experiences: ExperienceEntry[];
 	education: EducationEntry[];
 	languages: LanguageEntry[];
@@ -40,7 +40,7 @@ export function editorFormValuesOf({
 	return {
 		title,
 		locale,
-		identity: identityFieldsOf(content),
+		identity: identityOf(content),
 		experiences: experiencesOf(content),
 		education: educationOf(content),
 		languages: languagesOf(content),

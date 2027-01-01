@@ -27,6 +27,10 @@ import { downloadTextFile } from "@/shared/lib/download-text-file";
 import { SidebarPortal } from "@/shared/lib/sidebar-portal";
 import { Button } from "@/shared/ui/button";
 import { Spinner } from "@/shared/ui/spinner";
+import {
+	addCustomSection,
+	customSectionsOf,
+} from "../model/custom-sections/custom-section-fields";
 import { focusFirstInput } from "../model/focus/focus-first-input";
 import {
 	EditorForm,
@@ -45,20 +49,16 @@ import {
 	useWithCvSavePending,
 } from "../model/save/cv-save-pending";
 import { useRefreshOnRouteDataChange } from "../model/save/use-refresh-on-route-data-change";
-import {
-	addCustomSection,
-	customSectionsOf,
-} from "../model/sections/custom-section-fields";
 import { moveSection } from "../model/sections/section-order";
+import { CustomSectionEditor } from "./custom-sections/custom-section-editor";
 import { EducationEditor } from "./education/education-editor";
 import { EntryDeleteConfirmProvider } from "./entries/entry-delete-confirm-context";
 import { PositionMenu } from "./entries/position-menu";
 import { ReorderList } from "./entries/reorder-list";
 import { ExperiencesEditor } from "./experiences/experiences-editor";
+import { IdentityEditor } from "./identity/identity-editor";
 import { LanguagesEditor } from "./languages/languages-editor";
 import { ReactPdfPreview } from "./preview/react-pdf-preview";
-import { CustomSectionForm } from "./sections/custom-section-form";
-import { IdentityHeaderForm } from "./sections/identity-header-form";
 import { CvSettingsForm } from "./settings/cv-settings-form";
 import { BackToListLink } from "./shell/back-to-list-link";
 import { GoToCommand } from "./shell/go-to-command";
@@ -132,7 +132,7 @@ function SectionBlock({
 	}
 	if (isCustomSectionKey(sectionKey)) {
 		return (
-			<CustomSectionForm
+			<CustomSectionEditor
 				sectionId={customSectionIdFromKey(sectionKey)}
 				reorder={reorder}
 			/>
@@ -281,7 +281,7 @@ function EditorSidebarContent({
 				<p className="font-medium text-xs">{t("cvEditor.edit.label")}</p>
 				<EditorForm>
 					<CvSettingsForm />
-					<IdentityHeaderForm />
+					<IdentityEditor />
 					<EditorSidebarSections />
 				</EditorForm>
 			</div>

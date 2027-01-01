@@ -6,19 +6,7 @@ import {
 	isCustomSectionKey,
 	type SectionKey,
 } from "./cv";
-
-const identitySchema = z.object({
-	firstName: z.string(),
-	lastName: z.string(),
-	jobTitle: z.string(),
-	email: z.string(),
-	phone: z.string(),
-	postalCode: z.string(),
-	linkedin: z.string(),
-	github: z.string(),
-	website: z.string(),
-	description: z.string(),
-});
+import { identitySchema } from "./identity-schema";
 
 const experienceSchema = z.object({
 	id: z.string().min(1),
@@ -57,6 +45,8 @@ const customSectionSchema = z.object({
 	title: z.string(),
 	description: z.string(),
 });
+
+export type CustomSection = z.infer<typeof customSectionSchema>;
 
 const builtinSectionKeySchema = z.enum(DEFAULT_SECTION_ORDER);
 

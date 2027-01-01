@@ -30,6 +30,7 @@ export {
 	sectionOrderOf,
 } from "./model/cv";
 export {
+	type CustomSection,
 	cvContentSchema,
 	type EducationEntry,
 	type ExperienceEntry,
@@ -54,3 +55,4 @@ export {
 	toCvExportDocument,
 	toLibraryExportDocument,
 } from "./model/cv-export";
+export { EMPTY_IDENTITY, type Identity } from "./model/identity-schema";

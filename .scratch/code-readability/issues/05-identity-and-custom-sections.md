@@ -4,13 +4,13 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Identity and Custom Sections each have one concern folder with the same name in both segments
-- [ ] Their types are inferred from the schema
-- [ ] The empty Identity is defined once
-- [ ] Each provides its part of the CV preview and its Go to targets
-- [ ] Identity stays first and cannot be reordered. Adding or deleting a Custom Section still updates the Section order
-- [ ] Pure moves are in their own commit
-- [ ] The editor behaves as before: labels, DOM ids, focus after add, expand on hash, autosave and validation
-- [ ] Existing assertions are unchanged, and lint, typecheck and tests pass
+- [x] Identity and Custom Sections each have one concern folder with the same name in both segments
+- [x] Their types are inferred from the schema
+- [x] The empty Identity is defined once
+- [x] Each provides its part of the CV preview and its Go to targets
+- [x] Identity stays first and cannot be reordered. Adding or deleting a Custom Section still updates the Section order
+- [x] Pure moves are in their own commit
+- [x] The editor behaves as before: labels, DOM ids, focus after add, expand on hash, autosave and validation
+- [x] Existing assertions are unchanged, and lint, typecheck and tests pass

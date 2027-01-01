@@ -1,4 +1,4 @@
-import { Document, Page, Text, View } from "@react-pdf/renderer";
+import { Document, Page } from "@react-pdf/renderer";
 
 import type { Cv } from "@/entities/cv";
 import {
@@ -7,14 +7,13 @@ import {
 	isCustomSectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
-import { i18n } from "@/shared/i18n";
-import { customSectionOf } from "../../model/sections/custom-section-fields";
-import { identityFieldsOf } from "../../model/sections/identity-fields";
+import { fullNameOf, identityOf } from "../../model/identity/identity-fields";
+import { CustomSectionPreview } from "../custom-sections/custom-section-preview";
 import { EducationPreview } from "../education/education-preview";
 import { ExperiencesPreview } from "../experiences/experiences-preview";
+import { IdentityPreview } from "../identity/identity-preview";
 import { LanguagesPreview } from "../languages/languages-preview";
 import { previewStyles as styles } from "./preview-styles";
-import { tipTapHtmlToReactPdf } from "./tiptap-html-to-react-pdf";
 
 type ReactPdfCanadianDocumentProps = {
 	cv: Cv;
@@ -23,21 +22,8 @@ type ReactPdfCanadianDocumentProps = {
 export function ReactPdfCanadianDocument({
 	cv,
 }: ReactPdfCanadianDocumentProps) {
-	const cvT = i18n.getFixedT(cv.locale);
-	const identity = identityFieldsOf(cv.content);
-	const fullName = [identity.firstName, identity.lastName]
-		.filter(Boolean)
-		.join(" ");
+	const fullName = fullNameOf(identityOf(cv.content));
 	const order = sectionOrderOf(cv.content);
-	const contacts = [
-		identity.email,
-		identity.phone,
-		identity.postalCode,
-		identity.linkedin,
-		identity.github,
-		identity.website,
-	].filter(Boolean);
-	const description = tipTapHtmlToReactPdf(identity.description);
 
 	return (
 		<Document
@@ -47,20 +33,7 @@ export function ReactPdfCanadianDocument({
 			author={fullName || undefined}
 		>
 			<Page size="LETTER" style={styles.page}>
-				<View style={styles.header}>
-					<View style={styles.headerCentered}>
-						<Text style={styles.name}>
-							{fullName || cvT("cvEditor.preview.unnamed")}
-						</Text>
-						{identity.jobTitle && (
-							<Text style={styles.jobTitle}>{identity.jobTitle}</Text>
-						)}
-						{contacts.length > 0 && (
-							<Text style={styles.contacts}>{contacts.join(" | ")}</Text>
-						)}
-					</View>
-					{description && <View style={styles.description}>{description}</View>}
-				</View>
+				<IdentityPreview cv={cv} />
 
 				{order
 					.filter((key) => key !== "identity")
@@ -78,25 +51,12 @@ export function ReactPdfCanadianDocument({
 						}
 
 						if (isCustomSectionKey(key)) {
-							const section = customSectionOf(
-								cv.content,
-								customSectionIdFromKey(key),
-							);
-							if (!section) {
-								return null;
-							}
-							const body = tipTapHtmlToReactPdf(section.description);
 							return (
-								<View key={key} style={styles.section}>
-									<Text style={styles.sectionTitle}>
-										{section.title.trim() || cvT("cvEditor.customs.untitled")}
-									</Text>
-									{body ?? (
-										<Text style={styles.empty}>
-											{cvT("cvEditor.preview.sectionEmpty")}
-										</Text>
-									)}
-								</View>
+								<CustomSectionPreview
+									key={key}
+									cv={cv}
+									sectionId={customSectionIdFromKey(key)}
+								/>
 							);
 						}
 
