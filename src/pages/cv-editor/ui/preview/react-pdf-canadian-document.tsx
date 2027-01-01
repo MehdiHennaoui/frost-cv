@@ -14,17 +14,12 @@ import {
 	educationDateRangeLabel,
 	educationOf,
 } from "../../model/sections/education-fields";
-import {
-	experienceDateRangeLabel,
-	experiencesOf,
-} from "../../model/sections/experience-fields";
 import { identityFieldsOf } from "../../model/sections/identity-fields";
+import { ExperiencesPreview } from "../experiences/experiences-preview";
 import { LanguagesPreview } from "../languages/languages-preview";
+import { EntryHeading } from "./entry-heading";
 import { previewStyles as styles } from "./preview-styles";
 import { tipTapHtmlToReactPdf } from "./tiptap-html-to-react-pdf";
-
-/** Prefer filling leftover page space over moving a whole block (react-pdf default is 2). */
-const flowText = { orphans: 1, widows: 1 } as const;
 
 type ReactPdfCanadianDocumentProps = {
 	cv: Cv;
@@ -35,9 +30,7 @@ export function ReactPdfCanadianDocument({
 }: ReactPdfCanadianDocumentProps) {
 	const cvT = i18n.getFixedT(cv.locale);
 	const identity = identityFieldsOf(cv.content);
-	const experiences = experiencesOf(cv.content);
 	const education = educationOf(cv.content);
-	const presentLabel = cvT("cvEditor.preview.present");
 	const fullName = [identity.firstName, identity.lastName]
 		.filter(Boolean)
 		.join(" ");
@@ -79,42 +72,7 @@ export function ReactPdfCanadianDocument({
 					.filter((key) => key !== "identity")
 					.map((key) => {
 						if (key === "experiences") {
-							return (
-								<View key={key} style={styles.section}>
-									<Text style={styles.sectionTitle}>
-										{cvT(`cvEditor.section.${key}`)}
-									</Text>
-									{experiences.length === 0 ? (
-										<Text style={styles.empty}>
-											{cvT("cvEditor.preview.sectionEmpty")}
-										</Text>
-									) : (
-										experiences.map((entry) => {
-											const range = experienceDateRangeLabel(
-												entry,
-												cv.locale,
-												presentLabel,
-											);
-											const title =
-												entry.jobTitle || cvT("cvEditor.experiences.untitled");
-											const subtitle = [entry.company, entry.location]
-												.filter(Boolean)
-												.join(", ");
-											return (
-												<Fragment key={entry.id}>
-													<EntryHeading
-														title={title}
-														range={range}
-														subtitle={subtitle}
-													/>
-													{tipTapHtmlToReactPdf(entry.description)}
-													<View style={styles.entryGap} break />
-												</Fragment>
-											);
-										})
-									)}
-								</View>
-							);
+							return <ExperiencesPreview key={key} cv={cv} />;
 						}
 
 						if (key === "education") {
@@ -182,36 +140,5 @@ export function ReactPdfCanadianDocument({
 					})}
 			</Page>
 		</Document>
-	);
-}
-
-function EntryHeading({
-	title,
-	range,
-	subtitle,
-}: {
-	title: string;
-	range: string;
-	subtitle: string;
-}) {
-	return (
-		<View style={styles.entryRow} wrap={false}>
-			<View style={styles.entryTitleWrap}>
-				<Text style={styles.entryTitle} {...flowText}>
-					{title}
-					{subtitle ? (
-						<>
-							{" "}
-							<Text style={styles.entrySubtitle}>{subtitle}</Text>
-						</>
-					) : null}
-				</Text>
-			</View>
-			{range ? (
-				<Text style={styles.muted} {...flowText}>
-					{range}
-				</Text>
-			) : null}
-		</View>
 	);
 }

@@ -16,14 +16,14 @@ import {
 	EditorFormProvider,
 } from "../../model/form/editor-form-context";
 import { EntryDeleteConfirmProvider } from "../entries/entry-delete-confirm-context";
-import { ExperiencesSectionForm } from "./experiences-section-form";
+import { ExperiencesEditor } from "./experiences-editor";
 
 function renderExperiences(cv: Cv, onPersisted = vi.fn()) {
 	return render(
 		<EditorFormProvider cv={cv} onPersisted={onPersisted}>
 			<EntryDeleteConfirmProvider>
 				<EditorForm>
-					<ExperiencesSectionForm />
+					<ExperiencesEditor />
 				</EditorForm>
 			</EntryDeleteConfirmProvider>
 		</EditorFormProvider>,
@@ -135,7 +135,7 @@ function twoExperiencesCv(): Cv {
 	};
 }
 
-describe("ExperiencesSectionForm", () => {
+describe("ExperiencesEditor", () => {
 	it("starts collapsed with a live scan label and expands the form body", () => {
 		renderExperiences(sampleCv());
 

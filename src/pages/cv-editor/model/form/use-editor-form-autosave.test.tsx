@@ -14,7 +14,7 @@ import { type Cv, type CvContent, createEmptyCvContent } from "@/entities/cv";
 import { toast } from "@/shared/ui/toast";
 import { EditorBoundField } from "../../ui/editors/editor-bound-field";
 import { CvSettingsForm } from "../../ui/settings/cv-settings-form";
-import { createEmptyExperience } from "../sections/experience-fields";
+import { createEmptyExperience } from "../experiences/experience-fields";
 import {
 	EditorForm,
 	EditorFormProvider,

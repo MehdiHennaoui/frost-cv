@@ -31,6 +31,8 @@ const experienceSchema = z.object({
 	description: z.string(),
 });
 
+export type ExperienceEntry = z.infer<typeof experienceSchema>;
+
 const educationSchema = z.object({
 	id: z.string().min(1),
 	school: z.string(),

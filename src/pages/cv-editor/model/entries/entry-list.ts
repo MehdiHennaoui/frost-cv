@@ -1,7 +1,21 @@
+import { z } from "zod";
+
 import type { CvContent } from "@/entities/cv";
 
 export function readString(value: unknown): string {
 	return typeof value === "string" ? value : "";
+}
+
+/** The empty value of each field of an Entry schema, so a field is only described there. */
+export function emptyEntryOf<
+	S extends z.ZodObject<Record<string, z.ZodString | z.ZodBoolean>>,
+>(schema: S): z.infer<S> {
+	return Object.fromEntries(
+		Object.entries(schema.shape).map(([key, field]) => [
+			key,
+			field instanceof z.ZodBoolean ? false : "",
+		]),
+	) as z.infer<S>;
 }
 
 /** Stored entries can lack fields: a missing or mistyped one takes its empty value. */

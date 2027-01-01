@@ -5,10 +5,10 @@ import {
 	sectionOrderOf,
 } from "@/entities/cv";
 import { entryScanLabel } from "../entries/entry-scan-label";
+import { experiencesGoToTargets } from "../experiences/experiences-go-to-targets";
 import { languagesGoToTargets } from "../languages/languages-go-to-targets";
 import { customSectionOf } from "../sections/custom-section-fields";
 import { educationOf } from "../sections/education-fields";
-import { experiencesOf } from "../sections/experience-fields";
 import type { GoToTarget } from "./go-to-target";
 
 export type GoToSectionLabels = {
@@ -58,27 +58,7 @@ export function buildGoToTargets(
 		}
 
 		if (key === "experiences") {
-			const groupLabel = labels.experiences;
-			targets.push({
-				id: "experiences",
-				label: groupLabel,
-				kind: "section",
-				groupId: "experiences",
-				groupLabel,
-			});
-			experiencesOf(content).forEach((entry, index) => {
-				targets.push({
-					id: entry.id,
-					label: entryScanLabel(
-						index + 1,
-						[entry.jobTitle, entry.company],
-						groupLabel,
-					),
-					kind: "entry",
-					groupId: "experiences",
-					groupLabel,
-				});
-			});
+			targets.push(...experiencesGoToTargets(content, labels.experiences));
 			continue;
 		}
 

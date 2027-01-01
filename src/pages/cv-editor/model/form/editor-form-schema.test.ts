@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createEmptyCvContent } from "@/entities/cv";
-import { createEmptyExperience } from "../sections/experience-fields";
+import { createEmptyExperience } from "../experiences/experience-fields";
 import { editorFormSchema } from "./editor-form-schema";
 import { editorFormValuesOf } from "./editor-form-values";
 

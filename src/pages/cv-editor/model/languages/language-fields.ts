@@ -1,12 +1,12 @@
-import type { CvContent, LanguageEntry } from "@/entities/cv";
-import { entriesOf, readEntry } from "../entries/entry-list";
+import {
+	type CvContent,
+	cvContentSchema,
+	type LanguageEntry,
+} from "@/entities/cv";
+import { emptyEntryOf, entriesOf, readEntry } from "../entries/entry-list";
 import { entryScanLabel } from "../entries/entry-scan-label";
 
-const EMPTY: LanguageEntry = {
-	id: "",
-	language: "",
-	level: "",
-};
+const EMPTY = emptyEntryOf(cvContentSchema.shape.languages.element);
 
 export function languagesOf(content: CvContent): LanguageEntry[] {
 	return entriesOf(content, "languages", (raw) => readEntry(raw, EMPTY));
