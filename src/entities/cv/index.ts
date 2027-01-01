@@ -31,6 +31,7 @@ export {
 } from "./model/cv";
 export {
 	cvContentSchema,
+	type EducationEntry,
 	type ExperienceEntry,
 	type LanguageEntry,
 } from "./model/cv-content-schema";

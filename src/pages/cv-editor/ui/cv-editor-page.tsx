@@ -50,6 +50,7 @@ import {
 	customSectionsOf,
 } from "../model/sections/custom-section-fields";
 import { moveSection } from "../model/sections/section-order";
+import { EducationEditor } from "./education/education-editor";
 import { EntryDeleteConfirmProvider } from "./entries/entry-delete-confirm-context";
 import { PositionMenu } from "./entries/position-menu";
 import { ReorderList } from "./entries/reorder-list";
@@ -57,7 +58,6 @@ import { ExperiencesEditor } from "./experiences/experiences-editor";
 import { LanguagesEditor } from "./languages/languages-editor";
 import { ReactPdfPreview } from "./preview/react-pdf-preview";
 import { CustomSectionForm } from "./sections/custom-section-form";
-import { EducationSectionForm } from "./sections/education-section-form";
 import { IdentityHeaderForm } from "./sections/identity-header-form";
 import { CvSettingsForm } from "./settings/cv-settings-form";
 import { BackToListLink } from "./shell/back-to-list-link";
@@ -125,7 +125,7 @@ function SectionBlock({
 		return <ExperiencesEditor reorder={reorder} />;
 	}
 	if (sectionKey === "education") {
-		return <EducationSectionForm reorder={reorder} />;
+		return <EducationEditor reorder={reorder} />;
 	}
 	if (sectionKey === "languages") {
 		return <LanguagesEditor reorder={reorder} />;

@@ -1,5 +1,4 @@
 import { Document, Page, Text, View } from "@react-pdf/renderer";
-import { Fragment } from "react";
 
 import type { Cv } from "@/entities/cv";
 import {
@@ -10,14 +9,10 @@ import {
 } from "@/entities/cv";
 import { i18n } from "@/shared/i18n";
 import { customSectionOf } from "../../model/sections/custom-section-fields";
-import {
-	educationDateRangeLabel,
-	educationOf,
-} from "../../model/sections/education-fields";
 import { identityFieldsOf } from "../../model/sections/identity-fields";
+import { EducationPreview } from "../education/education-preview";
 import { ExperiencesPreview } from "../experiences/experiences-preview";
 import { LanguagesPreview } from "../languages/languages-preview";
-import { EntryHeading } from "./entry-heading";
 import { previewStyles as styles } from "./preview-styles";
 import { tipTapHtmlToReactPdf } from "./tiptap-html-to-react-pdf";
 
@@ -30,7 +25,6 @@ export function ReactPdfCanadianDocument({
 }: ReactPdfCanadianDocumentProps) {
 	const cvT = i18n.getFixedT(cv.locale);
 	const identity = identityFieldsOf(cv.content);
-	const education = educationOf(cv.content);
 	const fullName = [identity.firstName, identity.lastName]
 		.filter(Boolean)
 		.join(" ");
@@ -76,37 +70,7 @@ export function ReactPdfCanadianDocument({
 						}
 
 						if (key === "education") {
-							return (
-								<View key={key} style={styles.section}>
-									<Text style={styles.sectionTitle}>
-										{cvT(`cvEditor.section.${key}`)}
-									</Text>
-									{education.length === 0 ? (
-										<Text style={styles.empty}>
-											{cvT("cvEditor.preview.sectionEmpty")}
-										</Text>
-									) : (
-										education.map((entry) => {
-											const range = educationDateRangeLabel(entry, cv.locale);
-											const title =
-												entry.degree || cvT("cvEditor.education.untitled");
-											const subtitle = [entry.school, entry.location]
-												.filter(Boolean)
-												.join(", ");
-											return (
-												<Fragment key={entry.id}>
-													<EntryHeading
-														title={title}
-														range={range}
-														subtitle={subtitle}
-													/>
-													<View style={styles.entryGap} />
-												</Fragment>
-											);
-										})
-									)}
-								</View>
-							);
+							return <EducationPreview key={key} cv={cv} />;
 						}
 
 						if (key === "languages") {

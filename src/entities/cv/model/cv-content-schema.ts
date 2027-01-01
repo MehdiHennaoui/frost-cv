@@ -42,6 +42,8 @@ const educationSchema = z.object({
 	endMonth: z.string(),
 });
 
+export type EducationEntry = z.infer<typeof educationSchema>;
+
 const languageSchema = z.object({
 	id: z.string().min(1),
 	language: z.string(),

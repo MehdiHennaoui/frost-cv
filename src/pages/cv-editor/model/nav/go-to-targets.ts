@@ -4,11 +4,10 @@ import {
 	isCustomSectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
-import { entryScanLabel } from "../entries/entry-scan-label";
+import { educationGoToTargets } from "../education/education-go-to-targets";
 import { experiencesGoToTargets } from "../experiences/experiences-go-to-targets";
 import { languagesGoToTargets } from "../languages/languages-go-to-targets";
 import { customSectionOf } from "../sections/custom-section-fields";
-import { educationOf } from "../sections/education-fields";
 import type { GoToTarget } from "./go-to-target";
 
 export type GoToSectionLabels = {
@@ -63,27 +62,7 @@ export function buildGoToTargets(
 		}
 
 		if (key === "education") {
-			const groupLabel = labels.education;
-			targets.push({
-				id: "education",
-				label: groupLabel,
-				kind: "section",
-				groupId: "education",
-				groupLabel,
-			});
-			educationOf(content).forEach((entry, index) => {
-				targets.push({
-					id: entry.id,
-					label: entryScanLabel(
-						index + 1,
-						[entry.degree, entry.school],
-						groupLabel,
-					),
-					kind: "entry",
-					groupId: "education",
-					groupLabel,
-				});
-			});
+			targets.push(...educationGoToTargets(content, labels.education));
 			continue;
 		}
 

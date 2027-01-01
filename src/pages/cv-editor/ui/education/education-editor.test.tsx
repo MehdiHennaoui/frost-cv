@@ -16,14 +16,14 @@ import {
 	EditorFormProvider,
 } from "../../model/form/editor-form-context";
 import { EntryDeleteConfirmProvider } from "../entries/entry-delete-confirm-context";
-import { EducationSectionForm } from "./education-section-form";
+import { EducationEditor } from "./education-editor";
 
 function renderEducation(cv: Cv, onPersisted = vi.fn()) {
 	return render(
 		<EditorFormProvider cv={cv} onPersisted={onPersisted}>
 			<EntryDeleteConfirmProvider>
 				<EditorForm>
-					<EducationSectionForm />
+					<EducationEditor />
 				</EditorForm>
 			</EntryDeleteConfirmProvider>
 		</EditorFormProvider>,
@@ -75,7 +75,7 @@ function expandFirstEntry() {
 	);
 }
 
-describe("EducationSectionForm", () => {
+describe("EducationEditor", () => {
 	it("debounces education persistence by 1s", async () => {
 		const cv = sampleCv();
 		const onPersisted = vi.fn();
@@ -148,9 +148,9 @@ describe("EducationSectionForm", () => {
 				screen.getByRole("button", { name: "cvEditor.education.add" }),
 			);
 		});
-		const school = screen.getByLabelText("cvEditor.education.field.school");
-		expect(document.activeElement).toBe(school);
-		const entry = school.closest('[data-slot="collapsible"]');
+		const degree = screen.getByLabelText("cvEditor.education.field.degree");
+		expect(document.activeElement).toBe(degree);
+		const entry = degree.closest('[data-slot="collapsible"]');
 		expect(entry).not.toBeNull();
 		expect(entry?.scrollIntoView).toHaveBeenCalledWith({
 			block: "center",

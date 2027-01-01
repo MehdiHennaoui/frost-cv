@@ -5,18 +5,18 @@ import {
 	customSectionIdFromKey,
 	customSectionKey,
 	DEFAULT_SECTION_ORDER,
+	type EducationEntry,
 	type ExperienceEntry,
 	isCustomSectionKey,
 	type LanguageEntry,
 	type SectionKey,
 	sectionOrderOf,
 } from "@/entities/cv";
+import { educationOf } from "../education/education-fields";
 import { experiencesOf } from "../experiences/experience-fields";
 import { languagesOf } from "../languages/language-fields";
 import type { CustomSection } from "../sections/custom-section-fields";
 import { customSectionsOf } from "../sections/custom-section-fields";
-import type { EducationEntry } from "../sections/education-fields";
-import { educationOf } from "../sections/education-fields";
 import type { IdentityFields } from "../sections/identity-fields";
 import { identityFieldsOf } from "../sections/identity-fields";
 

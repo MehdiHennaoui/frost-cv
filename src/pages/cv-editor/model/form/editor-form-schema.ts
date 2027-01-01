@@ -52,26 +52,17 @@ export const editorFormSchema = cvContentSchema
 		locale: createCvInputSchema.shape.locale,
 	})
 	.superRefine((values, ctx) => {
-		for (const [index, entry] of values.experiences.entries()) {
-			const path = ["experiences", index] as const;
-			addMonthFormatIssue(entry.startMonth, ctx, [...path, "startMonth"]);
-			addMonthFormatIssue(entry.endMonth, ctx, [...path, "endMonth"]);
-			addUnorderedMonthIssues(
-				entry,
-				ctx,
-				"cvEditor.experiences.errors.endBeforeStart",
-				[...path],
-			);
-		}
-		for (const [index, entry] of values.education.entries()) {
-			const path = ["education", index] as const;
-			addMonthFormatIssue(entry.startMonth, ctx, [...path, "startMonth"]);
-			addMonthFormatIssue(entry.endMonth, ctx, [...path, "endMonth"]);
-			addUnorderedMonthIssues(
-				entry,
-				ctx,
-				"cvEditor.education.errors.endBeforeStart",
-				[...path],
-			);
+		for (const listKey of ["experiences", "education"] as const) {
+			for (const [index, entry] of values[listKey].entries()) {
+				const path = [listKey, index] as const;
+				addMonthFormatIssue(entry.startMonth, ctx, [...path, "startMonth"]);
+				addMonthFormatIssue(entry.endMonth, ctx, [...path, "endMonth"]);
+				addUnorderedMonthIssues(
+					entry,
+					ctx,
+					`cvEditor.${listKey}.errors.endBeforeStart`,
+					[...path],
+				);
+			}
 		}
 	});
