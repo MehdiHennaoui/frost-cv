@@ -85,6 +85,11 @@ export function CvListPage({
 		});
 	}
 
+	async function handleDeleted(cvId: string) {
+		handleSelectedChange(cvId, false);
+		await onDeleted();
+	}
+
 	async function handleDuplicateSubmit(input: CreateCvInput) {
 		if (!cvToDuplicate) {
 			throw new Error("duplicateCv.sourceMissing");
@@ -147,7 +152,7 @@ export function CvListPage({
 					cvTitle={cvToDelete.title}
 					onOpenChange={handleDeleteOpenChange}
 					deleteCv={deleteCv}
-					onDeleted={onDeleted}
+					onDeleted={() => handleDeleted(cvToDelete.id)}
 				/>
 			)}
 		</main>

@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 ## Reproduce
 
@@ -30,8 +30,8 @@ From reading the code, not reproduced: a Library import in `replace` mode gives 
 
 ## Acceptance criteria
 
-- [ ] A failing test reproduces the delete scenario before the fix
-- [ ] After a selected CV is deleted, "Export selected" is disabled when no other CV is selected
-- [ ] The "Select all" / "Clear selection" label matches the checked boxes
-- [ ] After a Library import in `replace` mode, no earlier selection remains
-- [ ] Other selected CVs stay selected after one is deleted
+- [x] A failing test reproduces the delete scenario before the fix
+- [x] After a selected CV is deleted, "Export selected" is disabled when no other CV is selected
+- [x] The "Select all" / "Clear selection" label matches the checked boxes
+- [x] After a Library import in `replace` mode, no earlier selection remains
+- [x] Other selected CVs stay selected after one is deleted

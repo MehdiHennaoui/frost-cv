@@ -28,7 +28,7 @@ type ImportLibraryModalProps = {
 		payloads: CvImportPayload[],
 		mode: LibraryImportMode,
 	) => Promise<Cv[]>;
-	onImported: () => void | Promise<void>;
+	onImported: (mode: LibraryImportMode) => void | Promise<void>;
 };
 
 type Step = "mode" | "confirm-replace" | "pick-file";
@@ -108,7 +108,7 @@ export function ImportLibraryModal({
 			toast.add({ type: "success", title: t("libraryImport.importSuccess") });
 			onOpenChange(false);
 			resetState();
-			await onImported();
+			await onImported(mode);
 		} catch {
 			toast.add({ type: "error", title: t("libraryImport.importFailed") });
 		} finally {

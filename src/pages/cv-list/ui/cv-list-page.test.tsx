@@ -1,9 +1,19 @@
 /** @vitest-environment jsdom */
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { Cv } from "@/entities/cv";
+import {
+	type Cv,
+	createEmptyCvContent,
+	libraryExportFile,
+} from "@/entities/cv";
 import { CvListPage } from "./cv-list-page";
 
 vi.mock("../model/use-cv-list-navigation", () => ({
@@ -231,4 +241,89 @@ describe("CvListPage", () => {
 			).disabled,
 		).toBe(true);
 	});
+
+	it("drops the selection of a deleted CV", async () => {
+		const { rerender } = render(
+			<CvListPage cvs={sampleCvs} deleteCv={vi.fn(async () => {})} />,
+		);
+
+		fireEvent.click(screen.getAllByRole("checkbox")[0] as HTMLElement);
+		await deleteFirstCv();
+		rerender(<CvListPage cvs={[sampleCvs[1] as Cv]} />);
+
+		expect(exportSelectedButton().disabled).toBe(true);
+		expect(
+			screen.getByRole("button", { name: "cvList.selectAll" }),
+		).toBeTruthy();
+	});
+
+	it("keeps the other selected CVs selected when one is deleted", async () => {
+		const downloadFile = vi.fn();
+		const deleteCv = vi.fn(async () => {});
+		const { rerender } = render(
+			<CvListPage
+				cvs={sampleCvs}
+				deleteCv={deleteCv}
+				downloadFile={downloadFile}
+			/>,
+		);
+
+		fireEvent.click(screen.getByRole("button", { name: "cvList.selectAll" }));
+		await deleteFirstCv();
+		rerender(
+			<CvListPage cvs={[sampleCvs[1] as Cv]} downloadFile={downloadFile} />,
+		);
+		fireEvent.click(exportSelectedButton());
+
+		expect(JSON.parse(downloadFile.mock.calls[0]?.[1] as string)).toEqual({
+			schemaVersion: 1,
+			cvs: [expect.objectContaining({ title: "CV Québec" })],
+		});
+	});
+
+	it("clears the selection after a library import in replace mode", async () => {
+		const importLibraryCvs = vi.fn(async () => []);
+		render(<CvListPage cvs={sampleCvs} importLibraryCvs={importLibraryCvs} />);
+
+		fireEvent.click(screen.getByRole("button", { name: "cvList.selectAll" }));
+		fireEvent.click(
+			screen.getByRole("button", { name: "cvList.importLibrary" }),
+		);
+		fireEvent.click(
+			screen.getByRole("button", { name: "libraryImport.replace" }),
+		);
+		fireEvent.click(
+			screen.getByRole("button", { name: "libraryImport.confirmReplace" }),
+		);
+		const { text } = libraryExportFile(
+			sampleCvs.map((cv) => ({ ...cv, content: createEmptyCvContent() })),
+		);
+		fireEvent.change(
+			document.querySelector('input[type="file"]') as HTMLInputElement,
+			{ target: { files: [new File([text], "library.json")] } },
+		);
+
+		await waitFor(() => {
+			expect(exportSelectedButton().disabled).toBe(true);
+		});
+		expect(importLibraryCvs).toHaveBeenCalledWith(expect.anything(), "replace");
+	});
 });
+
+async function deleteFirstCv() {
+	fireEvent.click(
+		screen.getAllByRole("button", {
+			name: "cvList.deleteNamed",
+		})[0] as HTMLElement,
+	);
+	fireEvent.click(screen.getByRole("button", { name: "deleteCv.confirm" }));
+	await waitFor(() => {
+		expect(screen.queryByRole("dialog")).toBeNull();
+	});
+}
+
+function exportSelectedButton() {
+	return screen.getByRole("button", {
+		name: "cvList.exportSelected",
+	}) as HTMLButtonElement;
+}

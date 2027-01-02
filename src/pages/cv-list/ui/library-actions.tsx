@@ -73,6 +73,13 @@ export function LibraryActions({
 		onSelectedIdsChange(new Set(cvs.map((cv) => cv.id)));
 	}
 
+	async function handleLibraryImported(mode: LibraryImportMode) {
+		if (mode === "replace") {
+			onSelectedIdsChange(new Set());
+		}
+		await onLibraryImported();
+	}
+
 	function handleExportAll() {
 		exportCvs(cvs);
 	}
@@ -162,7 +169,7 @@ export function LibraryActions({
 				open={isImportLibraryOpen}
 				onOpenChange={setIsImportLibraryOpen}
 				importLibraryCvs={importLibraryCvs}
-				onImported={onLibraryImported}
+				onImported={handleLibraryImported}
 			/>
 		</>
 	);
