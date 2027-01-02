@@ -1,6 +1,6 @@
 import { GripVerticalIcon, Trash2Icon } from "lucide-react";
 
-import { IconTooltipButton } from "../shell/icon-tooltip-button";
+import { IconTooltipButton } from "@/shared/ui/icon-tooltip-button";
 import {
 	type EntryDeleteConfirm,
 	useEntryDeleteConfirm,

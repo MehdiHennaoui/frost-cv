@@ -10,6 +10,7 @@ import { useAppTranslation } from "@/shared/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { Field, FieldGroup, FieldLabel } from "@/shared/ui/field";
+import { IconTooltipButton } from "@/shared/ui/icon-tooltip-button";
 import { useEntryCollapse } from "../../model/entries/use-entry-collapse";
 import { useExpandEntryForHash } from "../../model/entries/use-expand-entry-for-hash";
 import { useSectionEntries } from "../../model/entries/use-section-entries";
@@ -23,7 +24,6 @@ import { EditorBoundField } from "../editors/editor-bound-field";
 import { CollapsibleEntryChrome } from "../entries/collapsible-entry-chrome";
 import { EntryActions } from "../entries/entry-actions";
 import { ReorderList } from "../entries/reorder-list";
-import { IconTooltipButton } from "../shell/icon-tooltip-button";
 
 type ExperiencesEditorProps = {
 	reorder?: ReactNode;

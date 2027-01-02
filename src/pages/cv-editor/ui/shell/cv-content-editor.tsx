@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import type { Cv } from "@/entities/cv";
 import { useAppTranslation } from "@/shared/i18n";
 import { cn } from "@/shared/lib/cn";
+import { IconTooltipButton } from "@/shared/ui/icon-tooltip-button";
 import { Spinner } from "@/shared/ui/spinner";
 import { EditorForm } from "../../model/form/editor-form-context";
 import {
@@ -16,7 +17,6 @@ import { OrderedSectionsEditor } from "../sections/ordered-sections-editor";
 import { CvSettingsForm } from "../settings/cv-settings-form";
 import { BackToListLink } from "./back-to-list-link";
 import { GoToCommand } from "./go-to-command";
-import { IconTooltipButton } from "./icon-tooltip-button";
 
 export function CvContentEditor({
 	cv,

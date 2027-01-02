@@ -14,6 +14,7 @@ import {
 } from "@/entities/cv";
 import { useAppTranslation } from "@/shared/i18n";
 import { Button } from "@/shared/ui/button";
+import { IconTooltipButton } from "@/shared/ui/icon-tooltip-button";
 import {
 	addCustomSection,
 	customSectionsOf,
@@ -31,7 +32,6 @@ import { PositionMenu } from "../entries/position-menu";
 import { ReorderList } from "../entries/reorder-list";
 import { ExperiencesEditor } from "../experiences/experiences-editor";
 import { LanguagesEditor } from "../languages/languages-editor";
-import { IconTooltipButton } from "../shell/icon-tooltip-button";
 
 type MovableSectionKey = Exclude<SectionKey, "identity">;
 

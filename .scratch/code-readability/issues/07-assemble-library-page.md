@@ -4,12 +4,12 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] `CvSummary` shows one CV with its actions, in its own file
-- [ ] `LibraryActions` holds selection, export, import and create, in its own file
-- [ ] The icon button with a tooltip, written several times today, exists once for the Library and the editor
-- [ ] The modals are unchanged
-- [ ] Selecting, creating, duplicating, importing, exporting and deleting CVs work as before
-- [ ] Pure moves are in their own commit
-- [ ] Existing assertions are unchanged, and lint, typecheck and tests pass
+- [x] `CvSummary` shows one CV with its actions, in its own file
+- [x] `LibraryActions` holds selection, export, import and create, in its own file
+- [x] The icon button with a tooltip, written several times today, exists once for the Library and the editor
+- [x] The modals are unchanged
+- [x] Selecting, creating, duplicating, importing, exporting and deleting CVs work as before
+- [x] Pure moves are in their own commit
+- [x] Existing assertions are unchanged, and lint, typecheck and tests pass
