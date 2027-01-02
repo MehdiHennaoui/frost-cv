@@ -26,49 +26,6 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/shared/lib/cn";
 
-const restrictToList: Modifier = ({
-	transform,
-	draggingNodeRect,
-	containerNodeRect,
-}) => {
-	const next = { ...transform, x: 0 };
-	if (!draggingNodeRect || !containerNodeRect) {
-		return next;
-	}
-	const minY = containerNodeRect.top - draggingNodeRect.top;
-	const maxY =
-		containerNodeRect.top +
-		containerNodeRect.height -
-		(draggingNodeRect.top + draggingNodeRect.height);
-	return {
-		...next,
-		y: Math.min(Math.max(next.y, minY), maxY),
-	};
-};
-
-// The handle sits at the top of the card. A clamped tall card cannot move its center onto a shorter card.
-const closestHandle: CollisionDetection = (args) => {
-	const { pointerCoordinates, droppableRects, droppableContainers } = args;
-	if (!pointerCoordinates) {
-		return closestCenter(args);
-	}
-	const collisions: CollisionDescriptor[] = [];
-	for (const droppableContainer of droppableContainers) {
-		const rect = droppableRects.get(droppableContainer.id);
-		if (!rect) {
-			continue;
-		}
-		collisions.push({
-			id: droppableContainer.id,
-			data: {
-				droppableContainer,
-				value: Math.abs(pointerCoordinates.y - rect.top),
-			},
-		});
-	}
-	return collisions.sort((a, b) => a.data.value - b.data.value);
-};
-
 export type ReorderDragHandle = {
 	attributes: DraggableAttributes;
 	listeners: DraggableSyntheticListeners | undefined;
@@ -162,3 +119,46 @@ function ReorderRow({
 		</div>
 	);
 }
+
+const restrictToList: Modifier = ({
+	transform,
+	draggingNodeRect,
+	containerNodeRect,
+}) => {
+	const next = { ...transform, x: 0 };
+	if (!draggingNodeRect || !containerNodeRect) {
+		return next;
+	}
+	const minY = containerNodeRect.top - draggingNodeRect.top;
+	const maxY =
+		containerNodeRect.top +
+		containerNodeRect.height -
+		(draggingNodeRect.top + draggingNodeRect.height);
+	return {
+		...next,
+		y: Math.min(Math.max(next.y, minY), maxY),
+	};
+};
+
+// The handle sits at the top of the card. A clamped tall card cannot move its center onto a shorter card.
+const closestHandle: CollisionDetection = (args) => {
+	const { pointerCoordinates, droppableRects, droppableContainers } = args;
+	if (!pointerCoordinates) {
+		return closestCenter(args);
+	}
+	const collisions: CollisionDescriptor[] = [];
+	for (const droppableContainer of droppableContainers) {
+		const rect = droppableRects.get(droppableContainer.id);
+		if (!rect) {
+			continue;
+		}
+		collisions.push({
+			id: droppableContainer.id,
+			data: {
+				droppableContainer,
+				value: Math.abs(pointerCoordinates.y - rect.top),
+			},
+		});
+	}
+	return collisions.sort((a, b) => a.data.value - b.data.value);
+};

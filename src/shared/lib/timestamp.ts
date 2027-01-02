@@ -1,12 +1,3 @@
-/** Returns true when `value` is a finite Unix timestamp in milliseconds. */
-export function isValidTimestamp(value: number): boolean {
-	if (!Number.isFinite(value) || value <= 0) {
-		return false;
-	}
-	const time = new Date(value).getTime();
-	return Number.isFinite(time);
-}
-
 export function formatUpdatedAt(
 	timestamp: number,
 	locale = "en",
@@ -19,4 +10,13 @@ export function formatUpdatedAt(
 		month: "short",
 		day: "numeric",
 	});
+}
+
+/** Returns true when `value` is a finite Unix timestamp in milliseconds. */
+export function isValidTimestamp(value: number): boolean {
+	if (!Number.isFinite(value) || value <= 0) {
+		return false;
+	}
+	const time = new Date(value).getTime();
+	return Number.isFinite(time);
 }

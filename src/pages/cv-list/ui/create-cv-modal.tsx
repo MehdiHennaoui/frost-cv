@@ -39,31 +39,6 @@ const CREATE_DEFAULT_VALUES: CreateCvInput = {
 	locale: "en",
 };
 
-function parseCvLocale(value: string): CvLocale {
-	const locale = APP_LOCALES.find((option) => option === value);
-	if (!locale) {
-		return "en";
-	}
-	return locale;
-}
-
-function fieldErrorMessages(
-	errors: unknown[],
-	translate: (message: string) => string,
-): Array<{ message: string }> {
-	return errors.flatMap((error) =>
-		// Field errors are string | { message } | unknown — otherwise drops the rest.
-		match(error)
-			.with(P.string.minLength(1), (message) => [
-				{ message: translate(message) },
-			])
-			.with({ message: P.string.minLength(1) }, ({ message }) => [
-				{ message: translate(message) },
-			])
-			.otherwise(() => []),
-	);
-}
-
 export function CreateCvModal({
 	open,
 	onOpenChange,
@@ -251,4 +226,29 @@ export function CreateCvModal({
 			</DialogContent>
 		</Dialog>
 	);
+}
+
+function fieldErrorMessages(
+	errors: unknown[],
+	translate: (message: string) => string,
+): Array<{ message: string }> {
+	return errors.flatMap((error) =>
+		// Field errors are string | { message } | unknown — otherwise drops the rest.
+		match(error)
+			.with(P.string.minLength(1), (message) => [
+				{ message: translate(message) },
+			])
+			.with({ message: P.string.minLength(1) }, ({ message }) => [
+				{ message: translate(message) },
+			])
+			.otherwise(() => []),
+	);
+}
+
+function parseCvLocale(value: string): CvLocale {
+	const locale = APP_LOCALES.find((option) => option === value);
+	if (!locale) {
+		return "en";
+	}
+	return locale;
 }

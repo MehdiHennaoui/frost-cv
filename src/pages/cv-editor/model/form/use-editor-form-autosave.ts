@@ -19,6 +19,8 @@ type SaveFormApi = {
 	};
 };
 
+export type EditorFormApi = ReturnType<typeof useEditorFormAutosave>["form"];
+
 export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 	const { t } = useAppTranslation();
 	const withCvSavePending = useWithCvSavePending();
@@ -104,5 +106,3 @@ export function useEditorFormAutosave(cv: Cv, onPersisted: (cv: Cv) => void) {
 		hydrateFromCv,
 	};
 }
-
-export type EditorFormApi = ReturnType<typeof useEditorFormAutosave>["form"];

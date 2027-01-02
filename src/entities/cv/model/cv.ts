@@ -22,6 +22,8 @@ export type CustomSectionOrderKey = `custom:${string}`;
 
 export type SectionKey = BuiltinSectionKey | CustomSectionOrderKey;
 
+const BUILTIN_KEYS = new Set<string>(DEFAULT_SECTION_ORDER);
+
 export type Cv = {
 	id: string;
 	title: string;
@@ -49,24 +51,20 @@ export function createEmptyCvContent(): CvContent {
 	};
 }
 
-const BUILTIN_KEYS = new Set<string>(DEFAULT_SECTION_ORDER);
+export function sectionOrderOf(content: CvContent): SectionKey[] {
+	const order = content.sectionOrder;
+	if (
+		Array.isArray(order) &&
+		order[0] === "identity" &&
+		order.every(isSectionKey)
+	) {
+		return order;
+	}
 
-export function isCustomSectionKey(
-	value: string,
-): value is CustomSectionOrderKey {
-	return value.startsWith("custom:") && value.length > "custom:".length;
-}
-
-export function customSectionKey(id: string): CustomSectionOrderKey {
-	return `custom:${id}`;
-}
-
-export function customSectionIdFromKey(key: CustomSectionOrderKey): string {
-	return key.slice("custom:".length);
-}
-
-function isBuiltinSectionKey(value: string): value is BuiltinSectionKey {
-	return BUILTIN_KEYS.has(value);
+	return [
+		...DEFAULT_SECTION_ORDER,
+		...customSectionIdsOf(content).map(customSectionKey),
+	];
 }
 
 function isSectionKey(value: unknown): value is SectionKey {
@@ -74,6 +72,16 @@ function isSectionKey(value: unknown): value is SectionKey {
 		typeof value === "string" &&
 		(isBuiltinSectionKey(value) || isCustomSectionKey(value))
 	);
+}
+
+function isBuiltinSectionKey(value: string): value is BuiltinSectionKey {
+	return BUILTIN_KEYS.has(value);
+}
+
+export function isCustomSectionKey(
+	value: string,
+): value is CustomSectionOrderKey {
+	return value.startsWith("custom:") && value.length > "custom:".length;
 }
 
 function customSectionIdsOf(content: CvContent): string[] {
@@ -94,18 +102,10 @@ function customSectionIdsOf(content: CvContent): string[] {
 	return ids;
 }
 
-export function sectionOrderOf(content: CvContent): SectionKey[] {
-	const order = content.sectionOrder;
-	if (
-		Array.isArray(order) &&
-		order[0] === "identity" &&
-		order.every(isSectionKey)
-	) {
-		return order;
-	}
+export function customSectionKey(id: string): CustomSectionOrderKey {
+	return `custom:${id}`;
+}
 
-	return [
-		...DEFAULT_SECTION_ORDER,
-		...customSectionIdsOf(content).map(customSectionKey),
-	];
+export function customSectionIdFromKey(key: CustomSectionOrderKey): string {
+	return key.slice("custom:".length);
 }

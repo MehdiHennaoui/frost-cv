@@ -30,40 +30,6 @@ export type ParseCvExportResult =
 				| "cvExport.invalidSchema";
 	  };
 
-export function toCvExportDocument(cv: Cv): CvExportDocument {
-	return {
-		schemaVersion: CV_EXPORT_SCHEMA_VERSION,
-		title: cv.title,
-		locale: cv.locale,
-		content: cv.content as CvExportDocument["content"],
-	};
-}
-
-/** Lowercase ASCII slug; empty input yields "". */
-export function slugifyFilename(value: string): string {
-	return value
-		.normalize("NFD")
-		.replace(/\p{M}/gu, "")
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "");
-}
-
-export function cvDownloadStem(cv: Cv): string {
-	return slugifyFilename(cv.title) || "frost-cv";
-}
-
-export function cvExportFilename(cv: Cv): string {
-	return `${cvDownloadStem(cv)}.json`;
-}
-
-export function cvExportFile(cv: Cv): { filename: string; text: string } {
-	return {
-		filename: cvExportFilename(cv),
-		text: `${JSON.stringify(toCvExportDocument(cv), null, 2)}\n`,
-	};
-}
-
 export const LIBRARY_EXPORT_SCHEMA_VERSION = 1 as const;
 export const LIBRARY_EXPORT_FILENAME = "frost-cv-library.json";
 
@@ -87,23 +53,10 @@ export type ParseLibraryExportResult =
 			cvLabel: string;
 	  };
 
-function libraryImportCvLabel(entry: unknown, index: number): string {
-	if (entry && typeof entry === "object" && !Array.isArray(entry)) {
-		const title = (entry as { title?: unknown }).title;
-		if (typeof title === "string") {
-			const trimmed = title.trim();
-			if (trimmed.length > 0) {
-				return trimmed;
-			}
-		}
-	}
-	return `CV #${index + 1}`;
-}
-
-export function toLibraryExportDocument(cvs: Cv[]): LibraryExportDocument {
+export function cvExportFile(cv: Cv): { filename: string; text: string } {
 	return {
-		schemaVersion: LIBRARY_EXPORT_SCHEMA_VERSION,
-		cvs: cvs.map(toCvExportDocument),
+		filename: cvExportFilename(cv),
+		text: `${JSON.stringify(toCvExportDocument(cv), null, 2)}\n`,
 	};
 }
 
@@ -198,4 +151,51 @@ export function parseCvExportDocument(text: string): ParseCvExportResult {
 			content: parsed.data.content,
 		},
 	};
+}
+
+export function cvExportFilename(cv: Cv): string {
+	return `${cvDownloadStem(cv)}.json`;
+}
+
+export function cvDownloadStem(cv: Cv): string {
+	return slugifyFilename(cv.title) || "frost-cv";
+}
+
+/** Lowercase ASCII slug; empty input yields "". */
+export function slugifyFilename(value: string): string {
+	return value
+		.normalize("NFD")
+		.replace(/\p{M}/gu, "")
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "");
+}
+
+export function toLibraryExportDocument(cvs: Cv[]): LibraryExportDocument {
+	return {
+		schemaVersion: LIBRARY_EXPORT_SCHEMA_VERSION,
+		cvs: cvs.map(toCvExportDocument),
+	};
+}
+
+export function toCvExportDocument(cv: Cv): CvExportDocument {
+	return {
+		schemaVersion: CV_EXPORT_SCHEMA_VERSION,
+		title: cv.title,
+		locale: cv.locale,
+		content: cv.content as CvExportDocument["content"],
+	};
+}
+
+function libraryImportCvLabel(entry: unknown, index: number): string {
+	if (entry && typeof entry === "object" && !Array.isArray(entry)) {
+		const title = (entry as { title?: unknown }).title;
+		if (typeof title === "string") {
+			const trimmed = title.trim();
+			if (trimmed.length > 0) {
+				return trimmed;
+			}
+		}
+	}
+	return `CV #${index + 1}`;
 }

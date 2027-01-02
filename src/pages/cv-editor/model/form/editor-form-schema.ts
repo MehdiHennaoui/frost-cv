@@ -4,6 +4,27 @@ import { createCvInputSchema, cvContentSchema } from "@/entities/cv";
 
 const MONTH = /^\d{4}-\d{2}$/;
 
+export const editorFormSchema = cvContentSchema
+	.safeExtend({
+		title: createCvInputSchema.shape.title,
+		locale: createCvInputSchema.shape.locale,
+	})
+	.superRefine((values, ctx) => {
+		for (const listKey of ["experiences", "education"] as const) {
+			for (const [index, entry] of values[listKey].entries()) {
+				const path = [listKey, index] as const;
+				addMonthFormatIssue(entry.startMonth, ctx, [...path, "startMonth"]);
+				addMonthFormatIssue(entry.endMonth, ctx, [...path, "endMonth"]);
+				addUnorderedMonthIssues(
+					entry,
+					ctx,
+					`cvEditor.${listKey}.errors.endBeforeStart`,
+					[...path],
+				);
+			}
+		}
+	});
+
 function addMonthFormatIssue(
 	value: string,
 	ctx: z.RefinementCtx,
@@ -45,24 +66,3 @@ function addUnorderedMonthIssues(
 		path: [...pathPrefix, "endMonth"],
 	});
 }
-
-export const editorFormSchema = cvContentSchema
-	.safeExtend({
-		title: createCvInputSchema.shape.title,
-		locale: createCvInputSchema.shape.locale,
-	})
-	.superRefine((values, ctx) => {
-		for (const listKey of ["experiences", "education"] as const) {
-			for (const [index, entry] of values[listKey].entries()) {
-				const path = [listKey, index] as const;
-				addMonthFormatIssue(entry.startMonth, ctx, [...path, "startMonth"]);
-				addMonthFormatIssue(entry.endMonth, ctx, [...path, "endMonth"]);
-				addUnorderedMonthIssues(
-					entry,
-					ctx,
-					`cvEditor.${listKey}.errors.endBeforeStart`,
-					[...path],
-				);
-			}
-		}
-	});

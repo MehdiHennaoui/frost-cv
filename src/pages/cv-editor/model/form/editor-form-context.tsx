@@ -15,14 +15,18 @@ type EditorFormContextValue = {
 	hydrateFromCv: (cv: Cv) => void;
 };
 
+type EditorFormProviderProps = {
+	cv: Cv;
+	onPersisted: (cv: Cv) => void;
+	children: ReactNode;
+};
+
 const EditorFormContext = createContext<EditorFormContextValue | null>(null);
 
-function useEditorFormContext(): EditorFormContextValue {
-	const value = useContext(EditorFormContext);
-	if (!value) {
-		throw new Error("useEditorForm requires EditorFormProvider");
-	}
-	return value;
+/** Re-render when form values change. Autosave is owned by useForm listeners. */
+export function useEditorValues(): EditorFormValues {
+	const form = useEditorForm();
+	return useSelector(form.store, (state) => state.values);
 }
 
 export function useEditorForm(): EditorFormApi {
@@ -32,18 +36,6 @@ export function useEditorForm(): EditorFormApi {
 export function useHydrateEditorForm(): (cv: Cv) => void {
 	return useEditorFormContext().hydrateFromCv;
 }
-
-/** Re-render when form values change. Autosave is owned by useForm listeners. */
-export function useEditorValues(): EditorFormValues {
-	const form = useEditorForm();
-	return useSelector(form.store, (state) => state.values);
-}
-
-type EditorFormProviderProps = {
-	cv: Cv;
-	onPersisted: (cv: Cv) => void;
-	children: ReactNode;
-};
 
 export function EditorFormProvider({
 	cv,
@@ -76,4 +68,12 @@ export function EditorForm({ children }: { children: ReactNode }) {
 			{children}
 		</form>
 	);
+}
+
+function useEditorFormContext(): EditorFormContextValue {
+	const value = useContext(EditorFormContext);
+	if (!value) {
+		throw new Error("useEditorForm requires EditorFormProvider");
+	}
+	return value;
 }

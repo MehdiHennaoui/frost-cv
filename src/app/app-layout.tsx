@@ -31,36 +31,11 @@ type AppLayoutProps = {
 	children: React.ReactNode;
 };
 
-// A loader's notFound() keeps its route in `matches`; the router flags the root match instead.
-function useIsNotFound(): boolean {
-	return useRouterState({
-		select: (state) => state.matches.some((match) => match._notFound),
-	});
-}
-
-function useIsCvEditorRoute(): boolean {
-	return useRouterState({
-		select: (state) =>
-			state.matches.some((match) => match.routeId === "/cvs_/$cvId"),
-	});
-}
-
-function useRoutePageTitle(isNotFound: boolean): string {
-	const { t } = useAppTranslation();
-	const leaf = useRouterState({
-		select: (state) => state.matches.at(-1),
-	});
-
-	const loaderData = leaf?.loaderData as { pageTitle?: string } | undefined;
-
-	return resolveRoutePageTitle(
-		leaf && {
-			routeId: leaf.routeId,
-			status: leaf.status,
-			pageTitle: loaderData?.pageTitle,
-			isNotFound,
-		},
-		(key) => t(key),
+export function AppLayout({ children }: AppLayoutProps) {
+	return (
+		<SidebarPortalProvider>
+			<AppShell>{children}</AppShell>
+		</SidebarPortalProvider>
 	);
 }
 
@@ -128,10 +103,35 @@ function AppShell({ children }: { children: React.ReactNode }) {
 	);
 }
 
-export function AppLayout({ children }: AppLayoutProps) {
-	return (
-		<SidebarPortalProvider>
-			<AppShell>{children}</AppShell>
-		</SidebarPortalProvider>
+// A loader's notFound() keeps its route in `matches`; the router flags the root match instead.
+function useIsNotFound(): boolean {
+	return useRouterState({
+		select: (state) => state.matches.some((match) => match._notFound),
+	});
+}
+
+function useIsCvEditorRoute(): boolean {
+	return useRouterState({
+		select: (state) =>
+			state.matches.some((match) => match.routeId === "/cvs_/$cvId"),
+	});
+}
+
+function useRoutePageTitle(isNotFound: boolean): string {
+	const { t } = useAppTranslation();
+	const leaf = useRouterState({
+		select: (state) => state.matches.at(-1),
+	});
+
+	const loaderData = leaf?.loaderData as { pageTitle?: string } | undefined;
+
+	return resolveRoutePageTitle(
+		leaf && {
+			routeId: leaf.routeId,
+			status: leaf.status,
+			pageTitle: loaderData?.pageTitle,
+			isNotFound,
+		},
+		(key) => t(key),
 	);
 }

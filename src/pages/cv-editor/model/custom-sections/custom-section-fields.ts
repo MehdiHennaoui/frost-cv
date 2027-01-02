@@ -14,10 +14,6 @@ import {
 
 const EMPTY = emptyEntryOf(cvContentSchema.shape.customSections.element);
 
-export function customSectionsOf(content: CvContent): CustomSection[] {
-	return entriesOf(content, "customSections", (raw) => readEntry(raw, EMPTY));
-}
-
 export function customSectionOf(
 	content: CvContent,
 	id: string,
@@ -50,6 +46,10 @@ export function addCustomSection(content: CvContent): {
 		},
 		section,
 	};
+}
+
+export function customSectionsOf(content: CvContent): CustomSection[] {
+	return entriesOf(content, "customSections", (raw) => readEntry(raw, EMPTY));
 }
 
 function withCustomSections(

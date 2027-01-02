@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 
-function readHashId() {
-	return window.location.hash.replace(/^#/, "");
-}
-
 export function useLocationHash() {
 	const [hash, setHash] = useState(readHashId);
 
@@ -32,4 +28,8 @@ export function scrollToHashTarget(id: string) {
 		block: "nearest",
 		behavior: "smooth",
 	});
+}
+
+function readHashId() {
+	return window.location.hash.replace(/^#/, "");
 }

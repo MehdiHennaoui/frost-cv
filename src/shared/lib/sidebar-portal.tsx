@@ -31,6 +31,15 @@ export function SidebarPortalProvider({ children }: { children: ReactNode }) {
 	);
 }
 
+/** Renders children into the app-shell sidebar host via react-dom createPortal. */
+export function SidebarPortal({ children }: { children: ReactNode }) {
+	const { host } = useSidebarPortalHost();
+	if (!host) {
+		return null;
+	}
+	return createPortal(children, host);
+}
+
 export function useSidebarPortalHost(): SidebarPortalContextValue {
 	const context = useContext(SidebarPortalContext);
 	if (!context) {
@@ -39,13 +48,4 @@ export function useSidebarPortalHost(): SidebarPortalContextValue {
 		);
 	}
 	return context;
-}
-
-/** Renders children into the app-shell sidebar host via react-dom createPortal. */
-export function SidebarPortal({ children }: { children: ReactNode }) {
-	const { host } = useSidebarPortalHost();
-	if (!host) {
-		return null;
-	}
-	return createPortal(children, host);
 }

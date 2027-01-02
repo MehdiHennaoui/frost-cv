@@ -4,9 +4,9 @@
 
 **Blocked by:** 06, 07
 
-**Status:** ready-for-agent
+**Status:** resolved
 
-- [ ] Every source file follows the top-down-file-order rule, except generated files and the shadcn wrappers
-- [ ] Only moves inside a file: no rename, no logic change, no new file
-- [ ] A constant that must be ready while the module loads stays where it is
-- [ ] Existing assertions are unchanged, and lint, typecheck and tests pass
+- [x] Every source file follows the top-down-file-order rule, except generated files and the shadcn wrappers
+- [x] Only moves inside a file: no rename, no logic change, no new file
+- [x] A constant that must be ready while the module loads stays where it is
+- [x] Existing assertions are unchanged, and lint, typecheck and tests pass

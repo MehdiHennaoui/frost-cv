@@ -34,25 +34,6 @@ type GoToCommandProps = {
 	disabled?: boolean;
 };
 
-function sectionIcon(groupId: string): LucideIcon {
-	if (groupId === "cv-settings") {
-		return SettingsIcon;
-	}
-	if (groupId === "identity") {
-		return UserIcon;
-	}
-	if (groupId === "experiences") {
-		return BriefcaseIcon;
-	}
-	if (groupId === "education") {
-		return GraduationCapIcon;
-	}
-	if (groupId === "languages") {
-		return LanguagesIcon;
-	}
-	return LayoutListIcon;
-}
-
 export function GoToCommand({ content, disabled = false }: GoToCommandProps) {
 	const { t } = useAppTranslation();
 	const [open, setOpen] = useState(false);
@@ -183,4 +164,23 @@ export function GoToCommand({ content, disabled = false }: GoToCommandProps) {
 			</CommandDialog>
 		</>
 	);
+}
+
+function sectionIcon(groupId: string): LucideIcon {
+	if (groupId === "cv-settings") {
+		return SettingsIcon;
+	}
+	if (groupId === "identity") {
+		return UserIcon;
+	}
+	if (groupId === "experiences") {
+		return BriefcaseIcon;
+	}
+	if (groupId === "education") {
+		return GraduationCapIcon;
+	}
+	if (groupId === "languages") {
+		return LanguagesIcon;
+	}
+	return LayoutListIcon;
 }

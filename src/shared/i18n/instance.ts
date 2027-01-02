@@ -16,12 +16,6 @@ declare module "i18next" {
 	}
 }
 
-function readStoredUiLocale(): UiLocale | null {
-	if (typeof localStorage === "undefined") return null;
-	const stored = localStorage.getItem("i18nextLng");
-	return stored && isUiLocale(stored) ? stored : null;
-}
-
 // Captured before init: the detector cache writes the forced `en` into
 // localStorage and would erase the user's locale before React mounts.
 const storedUiLocale = readStoredUiLocale();
@@ -76,3 +70,9 @@ export function useUiLocale(): UiLocale {
 }
 
 export { i18n };
+
+function readStoredUiLocale(): UiLocale | null {
+	if (typeof localStorage === "undefined") return null;
+	const stored = localStorage.getItem("i18nextLng");
+	return stored && isUiLocale(stored) ? stored : null;
+}

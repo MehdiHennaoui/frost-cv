@@ -5,12 +5,6 @@ export const ROUTE_PAGE_TITLE_KEYS = {
 
 export type RouteWithPageTitle = keyof typeof ROUTE_PAGE_TITLE_KEYS;
 
-export function isRouteWithPageTitle(
-	routeId: string,
-): routeId is RouteWithPageTitle {
-	return Object.hasOwn(ROUTE_PAGE_TITLE_KEYS, routeId);
-}
-
 type RouteTitleKey =
 	| (typeof ROUTE_PAGE_TITLE_KEYS)[RouteWithPageTitle]
 	| "cvEditor.loading"
@@ -48,4 +42,10 @@ export function resolveRoutePageTitle(
 	}
 
 	return "Frost CV";
+}
+
+export function isRouteWithPageTitle(
+	routeId: string,
+): routeId is RouteWithPageTitle {
+	return Object.hasOwn(ROUTE_PAGE_TITLE_KEYS, routeId);
 }

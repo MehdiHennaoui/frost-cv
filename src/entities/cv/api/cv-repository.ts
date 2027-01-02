@@ -14,15 +14,9 @@ type FrostCvDb = Dexie & {
 	cvs: EntityTable<Cv, "id">;
 };
 
-function createDatabase(): FrostCvDb {
-	const db = new Dexie(DB_NAME) as FrostCvDb;
-	db.version(1).stores({
-		cvs: "id, updatedAt, title, locale",
-	});
-	return db;
-}
-
 let db: FrostCvDb = createDatabase();
+
+export type LibraryImportMode = "add" | "replace";
 
 export async function listCvs(): Promise<Cv[]> {
 	const cvs = await db.cvs.orderBy("updatedAt").reverse().toArray();
@@ -128,8 +122,6 @@ export async function replaceCvFromImport(
 	return next;
 }
 
-export type LibraryImportMode = "add" | "replace";
-
 export async function importLibraryCvs(
 	payloads: CvImportPayload[],
 	mode: LibraryImportMode,
@@ -169,4 +161,12 @@ export async function resetCvDatabase(): Promise<void> {
 	db.close();
 	await Dexie.delete(DB_NAME);
 	db = createDatabase();
+}
+
+function createDatabase(): FrostCvDb {
+	const db = new Dexie(DB_NAME) as FrostCvDb;
+	db.version(1).stores({
+		cvs: "id, updatedAt, title, locale",
+	});
+	return db;
 }

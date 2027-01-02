@@ -49,33 +49,6 @@ export function editorFormValuesOf({
 	};
 }
 
-function recordOf(value: unknown): Record<string, unknown> | undefined {
-	if (!value || typeof value !== "object" || Array.isArray(value)) {
-		return undefined;
-	}
-	return value as Record<string, unknown>;
-}
-
-function overlayEntries<T extends { id: string }>(
-	previous: unknown,
-	entries: T[],
-	mapEntry: (
-		base: Record<string, unknown>,
-		entry: T,
-	) => Record<string, unknown>,
-): Record<string, unknown>[] {
-	const byId = new Map<string, Record<string, unknown>>();
-	if (Array.isArray(previous)) {
-		for (const item of previous) {
-			const record = recordOf(item);
-			if (record && typeof record.id === "string") {
-				byId.set(record.id, record);
-			}
-		}
-	}
-	return entries.map((entry) => mapEntry(byId.get(entry.id) ?? {}, entry));
-}
-
 /** Known fields overlay the stored objects so keys the editor does not edit survive a save. */
 export function editorContentFromValues(
 	content: CvContent,
@@ -119,6 +92,33 @@ export function editorContentFromValues(
 		),
 		sectionOrder: [...values.sectionOrder],
 	};
+}
+
+function overlayEntries<T extends { id: string }>(
+	previous: unknown,
+	entries: T[],
+	mapEntry: (
+		base: Record<string, unknown>,
+		entry: T,
+	) => Record<string, unknown>,
+): Record<string, unknown>[] {
+	const byId = new Map<string, Record<string, unknown>>();
+	if (Array.isArray(previous)) {
+		for (const item of previous) {
+			const record = recordOf(item);
+			if (record && typeof record.id === "string") {
+				byId.set(record.id, record);
+			}
+		}
+	}
+	return entries.map((entry) => mapEntry(byId.get(entry.id) ?? {}, entry));
+}
+
+function recordOf(value: unknown): Record<string, unknown> | undefined {
+	if (!value || typeof value !== "object" || Array.isArray(value)) {
+		return undefined;
+	}
+	return value as Record<string, unknown>;
 }
 
 function completeSectionOrder(

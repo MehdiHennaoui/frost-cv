@@ -3,10 +3,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 const MIN_HEIGHT_PX = 96;
 const MAX_HEIGHT_PX = 320;
 
-function clampHeight(height: number): number {
-	return Math.min(MAX_HEIGHT_PX, Math.max(MIN_HEIGHT_PX, height));
-}
-
 /**
  * Sizes a box to its content on first layout / content changes (capped),
  * then keeps a manual CSS resize once the user drags the handle.
@@ -67,4 +63,8 @@ export function useResizableContentHeight(contentKey: string | undefined) {
 			height: heightPx,
 		} as const,
 	};
+}
+
+function clampHeight(height: number): number {
+	return Math.min(MAX_HEIGHT_PX, Math.max(MIN_HEIGHT_PX, height));
 }
